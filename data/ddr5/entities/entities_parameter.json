@@ -1,0 +1,7002 @@
+[
+  {
+    "name": "ABO_Delay",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR71_OP_1_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "ABO_Delay",
+      "config_register": "",
+      "values": [],
+      "unit": "Activates",
+      "description": "Defines the minimum number of activate commands allowed within an interval before the DRAM can reassert ALERT_n for another Alert Back-Off. ALERT_n asserted for other operations such as Write DQ CRC errors is allowed with no timing restrictions. Commands that activate one or more rows in a DRAM include ACT, REFab/REFsb, RFMab/RFMsb, and the MPC function Manual ECS, and any that occur are included in the total ABO_Delay activate count allowed.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Adaptive_Per_Row_Activation_Counting_level",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR71_OP_3_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Adaptive Per Row Activation Counting level",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Controls the counter and/or queue threshold level(s) for Per Row Activation Counting. The threshold level(s) may be changed (reduced) by setting this parameter. Alternate levels are based on the default starting value with reductions approximately Level A = default - 10%, Level B = default - 20%, and Level C = default - 30%. Changing levels requires an ACI or full array refresh to set/reset all counters to a known state below critical threshold levels and to empty the queue.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Bank_Activation_Threshold",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "tREFI1",
+        "entity_type": "Parameter"
+      },
+      {
+        "name": "tRC_min",
+        "entity_type": "Parameter"
+      }
+    ],
+    "attributes": {
+      "name": "Bank Activation Threshold",
+      "config_register": "",
+      "values": [],
+      "unit": "Activations",
+      "description": "Tracks the level of activity that occurs on a per-bank or sub-bank basis. When the Bank Activation Threshold (BAT) is reached, the RFMsb or RFMab command is issued. The example BAT is derived from tREFI1=3.9 µs / tRC,min=52 ns (Table 352).",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "BRC_Support_Level",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR59_OP_3",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "BRC Support Level",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "The BRC support level indicates how many BRC options the DRAM can support",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Burst_Length",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR0_OP_1_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Burst Length",
+      "config_register": "",
+      "values": [],
+      "unit": "transfers",
+      "description": "Defines the number of data transfers per access command and the corresponding burst address sequence for both READ and WRITE operations, supporting standard BC8 (8 transfers) and BL16 (16 transfers) configurations determined by control bits (e.g., C3-C0). For WRITE commands, an optional BL32 mode (32 transfers) is available, including BL16 in BL32 On-The-Fly (OTF) configurations controlled by bits such as C10. The parameter dictates the burst cycle and address ordering, with specific timing implications for BL16 operations within BL32 OTF mode.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Burst_Type",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Burst Type",
+      "config_register": "",
+      "values": [],
+      "unit": "N/A",
+      "description": "Defines the order of data access during burst operations for both read and write cycles. It specifies the burst address sequence order, determining whether addresses follow sequential or interleaved ordering during burst transfers, with Sequential (SEQ) type support indicated where addresses follow a sequential order.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CA_CA_Mismatch_in_a_Device",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "RTTMax",
+        "entity_type": "Parameter"
+      },
+      {
+        "name": "RTTMin",
+        "entity_type": "Parameter"
+      },
+      {
+        "name": "RTTNOM",
+        "entity_type": "Parameter"
+      }
+    ],
+    "attributes": {
+      "name": "CA-CA Mismatch in a Device",
+      "config_register": "",
+      "values": [],
+      "unit": "%",
+      "description": "CA to CA mismatch within device variation for a given component including CS, CK_t and CK_c. Characterized parameter that measures termination resistance variation across command/address pins within the same device.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CAS_Latency",
+    "entity_type": "parameter",
+    "aliases": [
+      "CL"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "CAS Latency",
+      "config_register": "",
+      "values": [],
+      "unit": "nCK",
+      "description": "CAS Latency (Read CL) defines the read command to first data output latency in clock cycles. Supported values vary by speed bin, with two sets ranging from 22 to 82 for DDR5-9200.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CAS_Write_Latency",
+    "entity_type": "parameter",
+    "aliases": [
+      "CWL"
+    ],
+    "governed_by": [
+      {
+        "name": "CL",
+        "entity_type": "Parameter"
+      }
+    ],
+    "attributes": {
+      "name": "CAS Write Latency",
+      "config_register": "",
+      "values": [],
+      "unit": "nCK",
+      "description": "CAS Write Latency",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CLAN",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "BinAN_tAAtarg",
+        "entity_type": "TimingSymbol"
+      },
+      {
+        "name": "BinAN_tRCDtRPtarg",
+        "entity_type": "TimingSymbol"
+      }
+    ],
+    "attributes": {
+      "name": "CL(AN)",
+      "config_register": "",
+      "values": [],
+      "unit": "nCK",
+      "description": "Valid even CAS Latency for AN speed bins, determined by tAAmin, tRCDmin, tRPmin constraints",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CLB",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "BinB_tAAtarg",
+        "entity_type": "TimingSymbol"
+      },
+      {
+        "name": "BinB_tRCDtRPtarg",
+        "entity_type": "TimingSymbol"
+      }
+    ],
+    "attributes": {
+      "name": "CL(B)",
+      "config_register": "",
+      "values": [],
+      "unit": "nCK",
+      "description": "Valid even CAS Latency for AN and B speed bins, determined by tAAmin, tRCDmin, tRPmin constraints. The B and BN bins return the same CL.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CLBN",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "BinBN_tAAtarg",
+        "entity_type": "TimingSymbol"
+      },
+      {
+        "name": "BinBN_tRCDtRPtarg",
+        "entity_type": "TimingSymbol"
+      }
+    ],
+    "attributes": {
+      "name": "CL(BN)",
+      "config_register": "",
+      "values": [],
+      "unit": "nCK",
+      "description": "Valid even CAS Latency for AN, B, and BN speed bins, determined by tAAmin, tRCDmin, tRPmin constraints. The B and BN bins return the same CL.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CLC",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "BinC_tAAtarg",
+        "entity_type": "TimingSymbol"
+      },
+      {
+        "name": "BinC_tRCDtRPtarg",
+        "entity_type": "TimingSymbol"
+      }
+    ],
+    "attributes": {
+      "name": "CL(C)",
+      "config_register": "",
+      "values": [],
+      "unit": "nCK",
+      "description": "Valid even CAS Latency for AN, B, BN, and C speed bins, determined by tAAmin, tRCDmin, tRPmin constraints",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Common_WICA",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Common WICA",
+      "config_register": "",
+      "values": [],
+      "unit": "tCK",
+      "description": "Internal Write Leveling WICA Offset Values for DDR5 SDRAM",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Data_Output_Disable",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR5_OP_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Data Output Disable",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "The device outputs may be disabled by the Data Output Disable mode register, MR5:OP[0]. For normal operation, set MR5:OP[0] = 0 (default). Setting MR5:OP[0] = 1 disables the device outputs. Disabling the data outputs also disables on-die termination (ODT) for those pins. Write and non-target (NT) commands to a devices with the data outputs disabled may not function correctly.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Differential_Input_Clock_Voltage_Sensitivity_Parameter",
+    "entity_type": "parameter",
+    "aliases": [
+      "VRx_CK"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "Differential Input Clock Voltage Sensitivity Parameter",
+      "config_register": "",
+      "values": [],
+      "unit": "mV",
+      "description": "Differential input clock (CK_t, CK_c) voltage sensitivity parameter. Defined and measured as shown in Table 211 through Table 213. The clock receiver must pass the minimum BER requirements for DDR5. Input Clock Voltage Sensitivity (differential pp) Max values: DDR5-3200/3600: 200 mV, DDR5-4000/4400: 180 mV, DDR5-4800: 160 mV. Validation methodology covered in future ballots.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DQS_Rx_Input_Voltage_Sensitivity_differential_pp",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "DQS Rx Input Voltage Sensitivity (differential pp)",
+      "config_register": "",
+      "values": [],
+      "unit": "mV",
+      "description": "Rx DQS Input Voltage Sensitivity Parameter for DDR5-5200 to 6400. Symbol: VRx_DQS. Maximum values: 90 mV (DDR5-5200, DDR5-5600), 83 mV (DDR5-6000, DDR5-6400), 80 mV (DDR5-6800). Notes: 1 (Refer to the minimum BER requirements for DDR5), 2 (The validation methodology for this parameter will be covered in future ballot(s)), 3 (Test using clock like pattern of repeating 3 \"1s\" and 3 \"0s\").",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DQS_RTT_PARK",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR33_OP_5_3",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DQS_RTT_PARK",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Default parked value set for DQS via MR33:OP[5:3] and is to be enabled when a Read is not active",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ECS_Threshold_Filter",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR15_OP_2_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "ECS Threshold Filter",
+      "config_register": "",
+      "values": [],
+      "unit": "fails per Gb of memory cells",
+      "description": "The ECC Transparency and Error Scrub scheme incorporates a user programmable ECS Threshold Filter that masks error counts less than the programmed filter value.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "IDDQ2NT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "IDDQ2NT",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Precharge Standby Non-Target Command IDDQ Current. Same condition with IDD2NT, however measuring IDDQ current instead of IDD current. (Optional)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "IPP2NT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "IPP2NT",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Precharge Standby Non-Target Command IPP Current. Same condition with IDD2NT, however measuring IPP current instead of IDD current. (Optional)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Lower_Byte_05tCK_WICA",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Lower Byte +0.5tCK WICA",
+      "config_register": "",
+      "values": [],
+      "unit": "tCK",
+      "description": "Internal Write Leveling WICA Offset Values for DDR5 SDRAM",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Lower_Byte_WICA",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Lower Byte WICA",
+      "config_register": "",
+      "values": [],
+      "unit": "tCK",
+      "description": "Internal Write Leveling WICA Offset Values for DDR5 SDRAM",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Number_of_Code_Words_per_DRAM",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Number of Code Words per DRAM",
+      "config_register": "",
+      "values": [],
+      "unit": "code words",
+      "description": "The total number of code words within the DRAM. The total number of manual ECS operations required to complete one cycle of Error Check and Scrub is density and configuration dependent, as listed in Table 150.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ODTL_off_WR_NT_OffsetSetting",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "ODTL-off_WR_NT_OffsetSetting",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Configures the ODTL-off offset for Write NT operations. Allowable combinations with ODTLon WR NT Offset Setting are defined in Table 185. Supported offset values range from -2 to 4. Note: The +4 offset is not allowed for 1980-2100 data rates when combined with ODTLon -4 offset (Table 185).",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ODTLoff_RD_NT_Offset",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "ODTLoff_RD_NT_Offset",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "ODT Length Off offset setting for Read Non-Terminated (NT) operations. Defines valid combinations with ODTLon_RD_NT_Offset as specified in Table 186.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ODTLoff_WR_Offset_Setting",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "ODTLoff_WR_Offset Setting",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Write ODT Loff offset setting. Valid values range from -2 to 4. Allowable combinations with ODTLon WR Offset Setting are defined in Table 184. Note: The Write ODTLon -4 offset and ODTLoff +4 offset is not allowed for 1980-2100 data rates.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ODTLon_WR_NT_Offset_Setting",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "ODTLon WR NT Offset Setting",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Configures the ODTL-on offset for Write NT operations. Allowable combinations with ODTL-off_WR_NT_Offset Setting are defined in Table 185. Supported offset values range from -4 to 2. Note: The -4 offset is not allowed for 1980-2100 data rates when combined with ODTLoff +4 offset (Table 185).",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ODTLon_WR_Offset_Setting",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "ODTLon WR Offset Setting",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Write ODT Lon offset setting. Valid values range from -4 to 2. Allowable combinations with ODTLoff_WR_Offset Setting are defined in Table 184. Note: The Write ODTLon -4 offset and ODTLoff +4 offset is not allowed for 1980-2100 data rates.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ODTLon_RD_NT_Offset",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "ODTLon_RD_NT_Offset",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "ODT Length On offset setting for Read Non-Terminated (NT) operations. Defines valid combinations with ODTLoff_RD_NT_Offset as specified in Table 186.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "PDA_Enumerate_ID",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "PDA Enumerate ID",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "A unique 4-bit field in each DRAM used for Per DRAM Addressability. Requires the use of DQ signals and PDA Enumerate Programming Mode to program. Once programmed, subsequent commands must not use DQ signals.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "PDA_Select_ID",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "PDA Select ID",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "A 4-bit field used to group DRAMs for Per DRAM Addressability. When the PDA Select ID is the same as the PDA Enumerate ID or set to the All DRAM code, the DRAM will apply MPC, MRW, VrefCA, or VrefCS commands.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "per_pin_DCA_adjustment",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR103_OP_3_1_0",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR105_OP_3_1_0",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR107_OP_3_1_0",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR109_OP_3_1_0",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR133_OP_3_1_0",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR141_OP_3_1_0",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR253_OP_3_1_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "per-pin DCA adjustment",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "In addition to the global DCA adjustment, allows an additional step range of -3 to +3, per DQS/DQ. The per-pin DCA adjustment is additive to the global DCA adjustment, as shown in Table 167. The 2-phase clock per-pin DCA adjustment uses the OP bits [3,1:0] of specific Mode Registers.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RBL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "RBL",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Read burst length associated with the Read command. RBL is 32 (36 with RCRC on) for fixed BL32 and BL32 in BL32 OTF mode. RBL is 16 (18 with RCRC on) for fixed BL16, BL16 in BL32 OTF mode, BL16 in BC8 OTF mode, and BC8 in BC8 OTF mode.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Read_CRC_Latency_Adder",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR0_OP_7_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Read CRC Latency Adder",
+      "config_register": "",
+      "values": [],
+      "unit": "nCK",
+      "description": "Read latency adder when read CRC is enabled depends on data rate as shown in Table 157. 0 nCK for 1980 MT/s ≤ Data Rate ≤ 2100 MT/s and 2933 MT/s ≤ Data Rate ≤ 6000 MT/s. 2 nCK for 6000 MT/s < Data Rate ≤ 9200 MT/s. The host shall update MR0:OP[7:2] with this value when Read CRC is enabled.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Read_Pattern_Invert_Lower_DQ_Bits",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR28",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR29",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Read Pattern Invert - Lower DQ Bits",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Controls inversion of read training pattern for associated DQ bits. Values may be restored to default during Self Refresh, Power-down entry, or Exiting Continuous Burst Output Mode.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Read_Pattern_Invert_Upper_DQ_Bits",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR28",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR29",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Read Pattern Invert - Upper DQ Bits",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Controls inversion of read training pattern for associated DQ bits. Values may be restored to default during Self Refresh, Power-down entry, or Exiting Continuous Burst Output Mode.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Read_Preamble",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR8_OP_2_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Read Preamble",
+      "config_register": "",
+      "values": [],
+      "unit": "tCK",
+      "description": "DDR5 supports a programmable read preamble and postamble. Read Preamble is configured as 1tCK, 2tCK (two unique modes), 3tCK and 4tCK via MR8:OP[2:0].",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Row_Error_Threshold_Count_RETC",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Row Error Threshold Count (RETC)",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Defines the threshold count for row errors. Table 155 specifies the count as 4.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RTT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR32",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR33",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "RTT",
+      "config_register": "",
+      "values": [],
+      "unit": "Ω",
+      "description": "On-die termination effective resistance values supported for ODT (On-Die Termination). Values are calibrated based on RZQ reference impedance and vary by signal type (CK, CS, CA).",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RTT_NOM_RD",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR35_OP_5_3",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR_setting_for_RTT_NOM_RD",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "RTT_NOM_RD",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "RTT_NOM_RD is the nominal read termination setting for non-target ranks. It is activated during Read or Mode Register Read (MRR) commands when Chip Select (CS) is asserted during the second pulse of the command, except when On-Die Termination (ODT) is disabled by MR35:OP[5:3]. During a Read command, the target rank's termination state becomes Hi-Z for a defined period independent of RTT_NOM_RD settings, while non-target ranks utilize this termination configuration.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RTT_NOM_WR",
+    "entity_type": "parameter",
+    "aliases": [
+      "RTT_WR"
+    ],
+    "governed_by": [
+      {
+        "name": "MR35_OP_2_0",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR_setting_for_RTT_WR",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR_setting_for_RTT_NOM_WR",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "RTT_NOM_WR",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "RTT_NOM_WR is a nominal write termination setting for On-Die Termination (ODT) that applies to non-target ranks on the channel. When enabled, the DRAM activates RTT_NOM_WR if it detects Chip Select (CS) asserted during the second pulse of a Write command (except when ODT is disabled by MR35:OP[2:0]). This provides additional termination options for non-target DRAM ranks during write operations, independent of the MR setting of RTT_PARK/RTT_NOM. Non-Target ODT is enabled when CS enable is sent during the second cycle of a Write command, allowing RTT_NOM_WR to be activated for the non-target rank to improve signal integrity during write operations.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RTT_PARK",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR34_OP_2_0",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR_setting_for_RTT_PARK",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "RTT_PARK",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "RTT_PARK is the default parked On-Die Termination (ODT) value configured via Mode Register 34 (MR34) bits OP[2:0]. When enabled, this termination is activated while Write (WR), Read (RD), or Mode Register Read (MRR) commands are not being executed, providing termination for both target and non-target DRAM during idle periods between commands.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RZQ",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "RZQ",
+      "config_register": "",
+      "values": [],
+      "unit": "Ω",
+      "description": "Reference impedance for ODT calibration. Used as the baseline for determining effective RTT values. Specified tolerance is +/-1%.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "TDQS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR5_OP_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "TDQS",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Termination Data Strobe. One pair of TDQS pins (TDQS_t/TDQS_c) supported for x8 configuration DDR5 SDRAM. x4 and x16 configurations do not support this function and setting must be disabled. When enabled, applies same termination resistance function to TDQS_t/TDQS_c pins as DQS_t/DQS_c pins, except during Read commands where TDQS does not output data and remains at RTT_DQS_PARK.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Upper_Byte_05tCK_WICA",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Upper Byte +0.5tCK WICA",
+      "config_register": "",
+      "values": [],
+      "unit": "tCK",
+      "description": "Internal Write Leveling WICA Offset Values for DDR5 SDRAM",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Upper_Byte_WICA",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Upper Byte WICA",
+      "config_register": "",
+      "values": [],
+      "unit": "tCK",
+      "description": "Internal Write Leveling WICA Offset Values for DDR5 SDRAM",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefDQ_Max_operating_point",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefDQ Max operating point",
+      "config_register": "",
+      "values": [],
+      "unit": "VDDQ",
+      "description": "Maximum VrefDQ DC voltage operating point referenced to VDDQ_DC. Minimum value is 97.5% of VDDQ.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefDQ_Min_operating_point",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefDQ Min operating point",
+      "config_register": "",
+      "values": [],
+      "unit": "VDDQ",
+      "description": "Minimum VrefDQ DC voltage operating point referenced to VDDQ_DC. Maximum value is 35% of VDDQ.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefDQ_Set_Tolerance",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefDQ Set Tolerance",
+      "config_register": "",
+      "values": [],
+      "unit": "VDDQ",
+      "description": "VrefDQ setting tolerance. For n>4: Min -1.625%, Typ 0.00%, Max 1.625% VDDQ. For n<4: Min -0.15%, Typ 0.00%, Max 0.15% VDDQ. VrefDQ_new = VrefDQ_old + n*VrefDQstep where n = number of steps.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefDQ_Step_Time",
+    "entity_type": "parameter",
+    "aliases": [
+      "VrefDQ_time"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefDQ Step Time",
+      "config_register": "",
+      "values": [],
+      "unit": "ns",
+      "description": "The minimum time required between two MRW commands which update VrefDQ settings, corresponding to the time from an MRW command updating VrefDQ to increment or decrement. The maximum value is 150 ns for n<16 and 500 ns for n≥16, where n is the number of steps.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefDQ_Stepsize",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefDQ Stepsize",
+      "config_register": "",
+      "values": [],
+      "unit": "VDDQ",
+      "description": "VrefDQ stepsize increment/decrement range at DC level. Min: 0.41% VDDQ, Typ: 0.50% VDDQ, Max: 0.59% VDDQ.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefDQ_Valid_Tolerance",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefDQ Valid Tolerance",
+      "config_register": "",
+      "values": [],
+      "unit": "VDDQ",
+      "description": "VrefDQ valid tolerance for DRAM component level test/characterization purpose. Not applicable for normal mode of operation. Min: -0.15%, Typ: 0.00%, Max: 0.15% VDDQ.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VRx_DQ",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VRx_DQ",
+      "config_register": "",
+      "values": [],
+      "unit": "mV",
+      "description": "Minimum DQ Rx input voltage sensitivity applied around Vref for DDR5 memory. Input single-ended VRx_DQ is defined and measured with the receiver required to pass minimum BER requirements for DDR5. Parameters are tested on the CTC2 card with neither additive gain nor Rx Equalization set, using a clock-like pattern of repeating 3 ones and 3 zeros. Maximum voltage sensitivity values vary by DDR5 speed grade, ranging from 85 mV (DDR5-3200) down to 46.5 mV (DDR5-8800/9200). Validation methodology for this parameter will be covered in future ballot(s).",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "WBL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "BL",
+        "entity_type": "Parameter"
+      }
+    ],
+    "attributes": {
+      "name": "WBL",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Write burst length associated with the Write command. WBL is 32 (36 with WCRC on) for fixed BL32 and BL32 in BL32 OTF mode. WBL is 16 (18 with WCRC on) for fixed BL16 and BL16 in BL32 OTF mode, and for BL16 in BC8 OTF mode and BC8 in BC8 OTF mode.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "t_CMD_Gear",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "_t_CMD_Gear",
+      "config_register": "",
+      "values": [
+        "max: 14ns, 16nCK"
+      ],
+      "unit": "ns, nCK",
+      "description": "CS Geardown Parameter",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "t_Sync_Gear",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "_t_Sync_Gear",
+      "config_register": "",
+      "values": [
+        "max: 14ns, 16nCK"
+      ],
+      "unit": "ns, nCK",
+      "description": "CS Geardown Parameter",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Average_Periodic_ECS_Interval",
+    "entity_type": "parameter",
+    "aliases": [
+      "tECSint"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "Average Periodic ECS Interval",
+      "config_register": "",
+      "values": [
+        "min: 1.287"
+      ],
+      "unit": "ms",
+      "description": "Average Periodic ECS Interval",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "BERLane",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "BERLane",
+      "config_register": "",
+      "values": [
+        "max: E-16"
+      ],
+      "unit": "Events",
+      "description": "Bit Error Rate per lane; raw bit error rate before any correction, used to determine electrical margins during electrical analysis and measurements between interconnected devices",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "BinAN_tAAtarg",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "BinAN_tAAtarg",
+      "config_register": "",
+      "values": [
+        "min: 14000"
+      ],
+      "unit": "ps",
+      "description": "tAA target timing value for AN speed bins, used to define Speed Bin Tables",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "BinAN_tRCDtRPtarg",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "BinAN_tRCDtRPtarg",
+      "config_register": "",
+      "values": [
+        "min: 14000"
+      ],
+      "unit": "ps",
+      "description": "tRCD and tRP target timing value for AN speed bins, used to define Speed Bin Tables",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "BinB_tAAtarg",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "BinB__tAAtarg",
+      "config_register": "",
+      "values": [
+        "min: 16000"
+      ],
+      "unit": "ps",
+      "description": "tAA target timing value for AN and B speed bins, used to define Speed Bin Tables",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "BinB_tRCDtRPtarg",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "BinB__tRCDtRPtarg",
+      "config_register": "",
+      "values": [
+        "min: 16000"
+      ],
+      "unit": "ps",
+      "description": "tRCD and tRP target timing value for AN and B speed bins, frequency dependent for data rates faster than 3600 MT/s",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "BinBN_tAAtarg",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "BinBN_tAAtarg",
+      "config_register": "",
+      "values": [
+        "min: 16000"
+      ],
+      "unit": "ps",
+      "description": "tAA target timing value for AN, B, and BN speed bins, used to define Speed Bin Tables",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "BinBN_tRCDtRPtarg",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "BinBN_tRCDtRPtarg",
+      "config_register": "",
+      "values": [
+        "min: 16000"
+      ],
+      "unit": "ps",
+      "description": "tRCD and tRP target timing value for AN, B, and BN speed bins, used to define Speed Bin Tables",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "BinC_tAAtarg",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "BinC__tAAtarg",
+      "config_register": "",
+      "values": [
+        "min: 17500"
+      ],
+      "unit": "ps",
+      "description": "tAA target timing value for AN, B, BN, and C speed bins, used to define Speed Bin Tables",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "BinC_tRCDtRPtarg",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "BinC__tRCDtRPtarg",
+      "config_register": "",
+      "values": [
+        "min: 17500"
+      ],
+      "unit": "ps",
+      "description": "tRCD and tRP target timing value for AN, B, BN, and C speed bins, used to define Speed Bin Tables",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "CL",
+      "config_register": "",
+      "values": [
+        "min: 22,24,26,28,30,32,36",
+        "max: 22,24,26,28,30,32,36"
+      ],
+      "unit": "nCK",
+      "description": "CAS Latency (Read command to first data in clock cycles)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CRC_ALERT_PW",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "CRC_ALERT_PW",
+      "config_register": "",
+      "values": [
+        "min: 12",
+        "max: 20"
+      ],
+      "unit": "nCK",
+      "description": "CRC Alert Pulse Width",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CWL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "CWL",
+      "config_register": "",
+      "values": [
+        "min: CL-2",
+        "max: CL-2"
+      ],
+      "unit": "nCK",
+      "description": "CAS Write Latency - write latency expressed in clock cycles",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Duty_Cycle_Adjuster_Range_C",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Duty Cycle Adjuster Range C",
+      "config_register": "",
+      "values": [
+        "min: 28",
+        "max: 56"
+      ],
+      "unit": "ps",
+      "description": "Defines the adjustment range for the Duty Cycle Adjuster (DCA) code used to control the duty-cycle ratio of DQS clocks relative to internal clocks. Positive adjustment increases duty cycle ratio, negative decreases it.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "nCCD_WTRAmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "nCCD_WTRA(min)",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Minimum cycles between Write command and Read command. Shall always be greater than or equal to CWL + WBL/2 + nWR(min) - nRTP(min).",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "nDCAC",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "nDCAC",
+      "config_register": "",
+      "values": [
+        "min: 32"
+      ],
+      "unit": "ACT",
+      "description": "DIMM Channel Activate Command Count in tDCAW",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "NMin_UI_Validation",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "NMin_UI_Validation",
+      "config_register": "",
+      "values": [
+        "min: 5.3x109"
+      ],
+      "unit": "UI",
+      "description": "Minimum number of Unit Intervals over which certain Rx/Tx timing and voltage specifications need to be validated",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RelativeTrip2m1",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "RelativeTrip2m1",
+      "config_register": "",
+      "values": [
+        "min: 3",
+        "max: 7"
+      ],
+      "unit": "°C",
+      "description": "Relative Trip Point between 2nd threshold and 1st threshold",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RelativeTrip3m2",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "RelativeTrip3m2",
+      "config_register": "",
+      "values": [
+        "min: 3",
+        "max: 7"
+      ],
+      "unit": "°C",
+      "description": "Relative Trip Point between 3rd threshold and 2nd threshold",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RelativeTrip4m3",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "RelativeTrip4m3",
+      "config_register": "",
+      "values": [
+        "min: 3",
+        "max: 7"
+      ],
+      "unit": "°C",
+      "description": "Relative Trip Point between 4th threshold and 3rd threshold",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "SRIdiff_CK",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "SRIdiff_CK",
+      "config_register": "",
+      "values": [
+        "min: 2",
+        "max: 30"
+      ],
+      "unit": "V/ns",
+      "description": "Differential Input Slew Rate for CK_t, CK_c",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "SRIdiff_DQS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "SRIdiff_DQS",
+      "config_register": "",
+      "values": [
+        "min: 2.0",
+        "max: 30"
+      ],
+      "unit": "V/ns",
+      "description": "Differential Input Slew Rate for DQS_t, DQS_c",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "SRIN_cIVW",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "SRIN_cIVW",
+      "config_register": "",
+      "values": [
+        "min: 1",
+        "max: 7"
+      ],
+      "unit": "V/ns",
+      "description": "Input Slew Rate over VcIVW Mask centered at Vcent_CA(pin mid)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "SRQdiff",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "SRQdiff",
+      "config_register": "",
+      "values": [
+        "min: 16",
+        "max: 48"
+      ],
+      "unit": "V/ns",
+      "description": "Differential output slew rate",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "SRQse",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "SRQse",
+      "config_register": "",
+      "values": [
+        "min: 8",
+        "max: 24"
+      ],
+      "unit": "V/ns",
+      "description": "Single ended output slew rate",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Supported_CL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Supported CL",
+      "config_register": "",
+      "values": [
+        "min: 22,24,26,28,30,32,34,36,38,40,42,46,48,50,54",
+        "max: 22,24,26,28,30,32,34,36,38,40,42,46,48,50,54"
+      ],
+      "unit": "nCK",
+      "description": "Supported CAS Latency values",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "t_RFM1_min",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "t_RFM1,min",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Timing parameter for Normal Refresh Management (RFMab). Equivalent to t_RFC1,min. See Table 170.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "t_RFM2_min",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "t_RFM2,min",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Timing parameter for Fine Granularity Refresh Management (RFMab). Equivalent to t_RFC2,min. See Table 170.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "t_RFMsb_min",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "t_RFMsb,min",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Timing parameter for Same Bank Refresh Management (RFMsb). Equivalent to t_RFCsb,min. Only allowed in FGR refresh mode. See Table 170.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tAA",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tAA",
+      "config_register": "",
+      "values": [
+        "min: 15.000",
+        "max: 22.222"
+      ],
+      "unit": "ns",
+      "description": "Delay from read command to first data output",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tAAcorr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tAAcorr",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Corrected tAA(min) per the Rounding Algorithm rules. Formula: TRUNC(tAAmin*ScaledCorrFactor/1000)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tAAmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tAAmin",
+      "config_register": "",
+      "values": [
+        "min: 14000",
+        "max: 17500"
+      ],
+      "unit": "ps",
+      "description": "From Speed Bin Tables and DIMM SPD bytes 30-31",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tABO_ACT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tABO_ACT",
+      "config_register": "",
+      "values": [
+        "max: 180"
+      ],
+      "unit": "ns",
+      "description": "Normal traffic to the DRAM allowed.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tABO_Assert",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tABO_Assert",
+      "config_register": "",
+      "values": [
+        "max: tRP+max(5ns, 10nCK)"
+      ],
+      "unit": "ns/nCK",
+      "description": "Duration to ALERT_n assertion or deassertion following specific commands.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tABO_PW",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tABO_PW",
+      "config_register": "",
+      "values": [],
+      "unit": "nCK",
+      "description": "Alert Back-Off pulse width. ALERT_n is asserted by the DRAM with a fixed duration of clock cycles as defined by tABO_PW.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tACTPDEN",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tACTPDEN",
+      "config_register": "",
+      "values": [
+        "min: 2"
+      ],
+      "unit": "nCK",
+      "description": "Activate command to Power Down Entry command",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tADC",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tADC",
+      "config_register": "",
+      "values": [
+        "min: 0.20",
+        "max: 0.80"
+      ],
+      "unit": "tCK(avg)",
+      "description": "RTT change skew. Measures the time from transitioning from one RTT State to the next RTT State until RTT Valid.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCASRX",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCASRX",
+      "config_register": "",
+      "values": [
+        "min: 0"
+      ],
+      "unit": "ns",
+      "description": "Self-Refresh exit CS_n high",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCATM_CS_Exit",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCATM_CS_Exit",
+      "config_register": "",
+      "values": [
+        "min: 2",
+        "max: 8"
+      ],
+      "unit": "nCK",
+      "description": "CS_n assertion duration to exit CATM",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCATM_DQ_Window",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCATM_DQ_Window",
+      "config_register": "",
+      "values": [
+        "min: 2"
+      ],
+      "unit": "nCK",
+      "description": "Time output is available on DQ Bus",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCATM_Entry",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCATM_Entry",
+      "config_register": "",
+      "values": [
+        "min: 20"
+      ],
+      "unit": "ns",
+      "description": "Registration of CATM entry command to start of training samples time",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCATM_Exit",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCATM_Exit",
+      "config_register": "",
+      "values": [
+        "max: 14"
+      ],
+      "unit": "ns",
+      "description": "Registration of CATM exit CS_n assertion to end of training mode. This is when DQ is no longer driven by the DRAM",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCATM_Exit_Delay",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCATM_Exit_Delay",
+      "config_register": "",
+      "values": [
+        "min: 20"
+      ],
+      "unit": "ns",
+      "description": "Registration of CATM exit to next valid command delay",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCATM_Valid",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCATM_Valid",
+      "config_register": "",
+      "values": [
+        "max: 20"
+      ],
+      "unit": "ns",
+      "description": "Time from sample evaluation to output on DQ bus",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCBME",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCBME",
+      "config_register": "",
+      "values": [
+        "max: CL-10nCK"
+      ],
+      "unit": "-",
+      "description": "Maximum delay between first exit continuous burst mode MRW command and the second exit continuous burst mode MRW command",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_dlr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_dlr",
+      "config_register": "",
+      "values": [
+        "min: Max(8nCK, 5.000ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Read to Read command delay in different logical ranks",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_L",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_L",
+      "config_register": "",
+      "values": [
+        "min: Max(RBL/2, 5ns)",
+        "max: Max(RBL/2, 5ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Read to Read command delay for same bank in same bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_L_RTW",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_L_RTW",
+      "config_register": "",
+      "value": "5",
+      "unit": "nCK",
+      "description": "Read to Write command delay for same bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_S_RTW",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_S_RTW",
+      "config_register": "",
+      "value": "3",
+      "unit": "nCK",
+      "description": "Read to Write command delay for same bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_L_RTW_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_L_RTW_slr",
+      "config_register": "",
+      "values": [
+        "min: CL - CWL + RBL/2 + 2tCK - (Read DQS offset) + (tRPST - 0.5tCK) + tWPRE",
+        "max: CL - CWL + RBL/2 + 2tCK - (Read DQS offset) + (tRPST - 0.5tCK) + tWPRE"
+      ],
+      "unit": "nCK,ns",
+      "description": "Read to Write command delay for same bank group in same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_L_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_L_slr",
+      "config_register": "",
+      "values": [
+        "min: Max(RBL/2, 5ns)",
+        "max: Max(RBL/2, 5ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Read to Read command delay for same bank group in same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_L_WR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_L_WR",
+      "config_register": "",
+      "values": [
+        "min: Max(32nCK, 20ns)",
+        "max: Max(32nCK, 20ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Write command delay for same bank in same bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_L_WR2",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_L_WR2",
+      "config_register": "",
+      "values": [
+        "min: Max(16nCK, 10ns)",
+        "max: Max(16nCK, 10ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Write command delay for same bank group, second write not RMW",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_L_WR2_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_L_WR2_slr",
+      "config_register": "",
+      "values": [
+        "min: Max(16nCK, 10ns)",
+        "max: Max(16nCK, 10ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Write command delay for same bank group in same logical rank, second write not RMW",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_L_WR_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_L_WR_slr",
+      "config_register": "",
+      "values": [
+        "min: Max(32nCK, 20ns)",
+        "max: Max(32nCK, 20ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Write command delay for same bank group in same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_L_WTR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_L_WTR",
+      "config_register": "",
+      "values": [
+        "min: CWL + WBL/2 + Max(16nCK,10ns)",
+        "max: CWL + WBL/2 + Max(16nCK,10ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Read command delay for same bank in same bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_L_WTR_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_L_WTR_slr",
+      "config_register": "",
+      "values": [
+        "min: CWL + WBL/2 + Max(16nCK,10ns)",
+        "max: CWL + WBL/2 + Max(16nCK,10ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Read command delay for same bank group in same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_M",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_M",
+      "config_register": "",
+      "values": [
+        "min: tCCD_L",
+        "max: tCCD_L"
+      ],
+      "unit": "nCK,ns",
+      "description": "Read to Read command delay for different bank in same bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_M_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_M_slr",
+      "config_register": "",
+      "values": [
+        "min: tCCD_L_slr",
+        "max: tCCD_L_slr"
+      ],
+      "unit": "nCK,ns",
+      "description": "Read to Read command delay for different bank in same bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_M_WR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_M_WR",
+      "config_register": "",
+      "values": [
+        "min: tCCD_L_WR",
+        "max: tCCD_L_WR"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Write command delay for different bank in same bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_M_WR_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_M_WR_slr",
+      "config_register": "",
+      "values": [
+        "min: tCCD_L_WR_slr",
+        "max: tCCD_L_WR_slr"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Write command delay for different bank in same bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_M_WTR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_M_WTR",
+      "config_register": "",
+      "values": [
+        "min: CWL + WBL/2 + Max(4nCK,2.5ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Read command delay for different bank in same bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_M_WTR_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_M_WTR_slr",
+      "config_register": "",
+      "values": [
+        "min: tCCD_L_WTR_slr",
+        "max: tCCD_L_WTR_slr"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Read command delay for different bank in same bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_RTW_dlr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_RTW_dlr",
+      "config_register": "",
+      "values": [
+        "min: CL - CWL + RBL/2 + 2tCK - (Read DQS offset) + (tRPST - 0.5tCK) + tWPRE"
+      ],
+      "unit": "nCK,ns",
+      "description": "Read to Write command delay in different logical ranks",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_S",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_S",
+      "config_register": "",
+      "values": [
+        "min: RBL/2"
+      ],
+      "unit": "nCK",
+      "description": "Read to Read command delay for different bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_S_RTW",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_S_RTW",
+      "config_register": "",
+      "values": [
+        "min: CL - CWL + RBL/2 + 2tCK - (Read DQS offset) + (tRPST - 0.5tCK) + tWPRE"
+      ],
+      "unit": "nCK,ns",
+      "description": "Read to Write command delay for different bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_S_RTW_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_S_RTW_slr",
+      "config_register": "",
+      "values": [
+        "min: CL - CWL + RBL/2 + 2tCK - (Read DQS offset) + (tRPST - 0.5tCK) + tWPRE",
+        "max: CL - CWL + RBL/2 + 2tCK - (Read DQS offset) + (tRPST - 0.5tCK) + tWPRE"
+      ],
+      "unit": "nCK,ns",
+      "description": "Read to Write command delay for different bank group in same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_S_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_S_slr",
+      "config_register": "",
+      "values": [
+        "min: RBL/2",
+        "max: RBL/2"
+      ],
+      "unit": "nCK",
+      "description": "Read to Read command delay for different bank group in same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_S_WR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_S_WR",
+      "config_register": "",
+      "values": [
+        "min: WBL/2"
+      ],
+      "unit": "nCK",
+      "description": "Write to Write command delay for different bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_S_WR_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_S_WR_slr",
+      "config_register": "",
+      "values": [
+        "min: WBL/2",
+        "max: WBL/2"
+      ],
+      "unit": "nCK",
+      "description": "Write to Write command delay for different bank group in same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_S_WTR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_S_WTR",
+      "config_register": "",
+      "values": [
+        "min: CWL + WBL/2 + Max(4nCK,2.5ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Read command delay for different bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_S_WTR_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_S_WTR_slr",
+      "config_register": "",
+      "values": [
+        "min: CWL + WBL/2 + Max(4nCK,2.5ns)",
+        "max: CWL + WBL/2 + Max(4nCK,2.5ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Read command delay for different bank group in same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_WR_dlr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_WR_dlr",
+      "config_register": "",
+      "values": [
+        "min: Max(8nCK, 5.000ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Write command delay in different logical ranks",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_WTR_dlr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_WTR_dlr",
+      "config_register": "",
+      "values": [
+        "min: CWL + WBL/2 + Max(4nCK,2.5ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Read command delay in different logical ranks",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_WTRA",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_WTRA",
+      "config_register": "",
+      "values": [
+        "min: CWL + WBL/2 + tWR - tRTP"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Read with Auto Precharge command delay for same bank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_WTRAmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_WTRA(min)",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Minimum timing between Write command and Read command. Shall always be greater than or equal to CWL + WBL/2 + tWR(min) - tRTP(min).",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCCD_WTRA_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCD_WTRA_slr",
+      "config_register": "",
+      "values": [
+        "min: CWL + WBL/2 + tWR_slr - tRTP_slr",
+        "max: CWL + WBL/2 + tWR_slr - tRTP_slr"
+      ],
+      "unit": "nCK,ns",
+      "description": "Write to Read with Auto Precharge command delay for same bank in same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "TcIPW",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "TcIPW",
+      "config_register": "",
+      "values": [
+        "min: 0.58"
+      ],
+      "unit": "tCK",
+      "description": "CA Input Pulse Width for Command/Address signals. CA only minimum input pulse width defined at the Vcent_CA(pin mid). UI = tCK(avg)min.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "TcIVW",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "TcIVW",
+      "config_register": "",
+      "values": [
+        "min: 0.2"
+      ],
+      "unit": "tCK",
+      "description": "Rx Timing Window for the CA (Command/Address) receiver, representing the differential CA to CK jitter total timing window at the VcIVW voltage levels. UI equals tCK(avg)min.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCKAVG",
+    "entity_type": "parameter",
+    "aliases": [
+      "tCK",
+      "tCKreal",
+      "tCKstd",
+      "tCK(avg)"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCK(AVG)",
+      "config_register": "",
+      "values": [
+        "min: 0.9999 * f0",
+        "max: 1.0001 * f0"
+      ],
+      "unit": "MHz",
+      "description": "Average clock period timing parameter for DDR5 memory operations, where reference clock frequency f0 = Data Rate/2",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCK_1UI_Dj_NoBUJ",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCK_1UI_Dj_NoBUJ",
+      "config_register": "",
+      "values": [
+        "max: 0.030"
+      ],
+      "unit": "UI",
+      "description": "Dj pp value of 1-UI jitter (after software assisted DCC). Without BUJ, but on-die system-like noise present. Dj indicates Djdd of dual-Dirac fitting, after software correction of DCD",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCK_1UI_Rj_NoBUJ",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCK_1UI_Rj_NoBUJ",
+      "config_register": "",
+      "values": [
+        "max: 0.0037"
+      ],
+      "unit": "UI (RMS)",
+      "description": "Rj RMS value of 1-UI jitter without BUJ, but on-die system-like noise present. This extraction is to be done after software correction of DCD",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCK_1UI_Tj_NoBUJ",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCK_1UI_Tj_NoBUJ",
+      "config_register": "",
+      "values": [
+        "max: 0.090"
+      ],
+      "unit": "UI",
+      "description": "Total jitter (Tj) value for 1-UI (Unit Interval) clock jitter without Bounded Uncorrelated Jitter (BUJ), with on-die system-like noise present",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCK_Duty_UI_Error",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCK_Duty_UI_Error",
+      "config_register": "",
+      "values": [
+        "max: 0.05"
+      ],
+      "unit": "UI",
+      "description": "Duty Cycle Error defined as absolute difference between average value of all UI with that of average of odd UI",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCK_NUI_Dj_NoBUJ_where_N2_3",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCK_NUI_Dj_NoBUJ, where N=2,3",
+      "config_register": "",
+      "values": [
+        "max: 0.074"
+      ],
+      "unit": "UI",
+      "description": "Dj pp value of N-UI jitter without BUJ, but on-die system-like noise present. Evaluated for 1 < N < 4. Dj indicates Djdd of dual-Dirac fitting",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCK_NUI_Dj_NoBUJ_where_N2_3_4_5",
+    "entity_type": "parameter",
+    "aliases": [
+      "tCK_NUI_Dj_NoBUJ,where N=2,3,4,5"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCK_NUI_Dj_NoBUJ, where N=2,3,4,5",
+      "config_register": "",
+      "values": [
+        "max: 0.074"
+      ],
+      "unit": "UI",
+      "description": "Dj pp value of N-UI jitter without BUJ, but with on-die system-like noise present. Evaluated for 1 < N < 4. Dj indicates Djdd of dual-Dirac fitting, after software correction of DCD.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCK_NUI_Dj_NoBUJ_where_N4_5_6_30",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCK_NUI_Dj_NoBUJ, where N=4,5,6,...,30",
+      "config_register": "",
+      "values": [],
+      "unit": "UI",
+      "description": "Dj pp value of N-UI jitter without BUJ, but on-die system-like noise present. Evaluated for 3 < N < 31. Dj indicates Djdd of dual-Dirac fitting",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCK_NUI_Rj_NoBUJ_where_N2_3",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCK_NUI_Rj_NoBUJ, where N=2,3",
+      "config_register": "",
+      "values": [
+        "max: 0.0040"
+      ],
+      "unit": "UI (RMS)",
+      "description": "Rj RMS value of N-UI jitter without BUJ, but on-die system-like noise present. Evaluated for 1 < N < 4",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCK_NUI_Rj_NoBUJ_where_N2_3_4_5",
+    "entity_type": "parameter",
+    "aliases": [
+      "tCK_NUI_Rj_NoBUJ,where N=2,3,4,5"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCK_NUI_Rj_NoBUJ, where N=2,3,4,5",
+      "config_register": "",
+      "values": [
+        "max: 0.0040"
+      ],
+      "unit": "UI (RMS)",
+      "description": "Rj RMS value of N-UI jitter without BUJ, but with on-die system-like noise present. Evaluated for 1 < N < 4. This extraction is to be done after software correction of DCD.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCK_NUI_Rj_NoBUJ_where_N4_5_6_30",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCK_NUI_Rj_NoBUJ, where N=4,5,6,...,30",
+      "config_register": "",
+      "values": [],
+      "unit": "UI (RMS)",
+      "description": "Rj RMS value of N-UI jitter without BUJ, but on-die system-like noise present. Evaluated for 3 < N < 31",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCK_NUI_Tj_NoBUJ_where_N2_3",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCK_NUI_Tj_NoBUJ, where N=2,3",
+      "config_register": "",
+      "values": [
+        "max: 0.140"
+      ],
+      "unit": "UI",
+      "description": "Tj value of N-UI jitter without BUJ, but on-die system-like noise present. Evaluated for 1 < N < 4",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCK_NUI_Tj_NoBUJ_where_N2_3_4_5",
+    "entity_type": "parameter",
+    "aliases": [
+      "tCK_NUI_Tj_NoBUJ,where N=2,3,4,5"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCK_NUI_Tj_NoBUJ, where N=2,3,4,5",
+      "config_register": "",
+      "values": [
+        "max: 0.140"
+      ],
+      "unit": "UI",
+      "description": "Tj value of N-UI jitter without BUJ, but on-die system-like noise present. Evaluated for 1 < N < 4",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCK_NUI_Tj_NoBUJ_where_N4_5_6_30",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCK_NUI_Tj_NoBUJ, where N=4,5,6,...,30",
+      "config_register": "",
+      "values": [],
+      "unit": "UI",
+      "description": "Tj value of N-UI jitter without BUJ, but on-die system-like noise present. Evaluated for 3 < N < 31",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCKLCS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCKLCS",
+      "config_register": "",
+      "values": [
+        "min: tCPDED + 1nCK"
+      ],
+      "unit": "nCK, ns",
+      "description": "Valid Clock Requirement after SRE",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCKSRX",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCKSRX",
+      "config_register": "",
+      "values": [
+        "min: SEE Self Refresh Timing Table",
+        "max: SEE Self Refresh Timing Table"
+      ],
+      "unit": "",
+      "description": "Minimum stable clock time requirement before Self-Refresh Exit (SRX)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCMD_cancel",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCMD_cancel",
+      "config_register": "",
+      "values": [
+        "min: 8"
+      ],
+      "unit": "nCK",
+      "description": "Command cancel timing for ACT, WRP, WRPA, MRW when CS_n is low on 2nd cycle",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCont_Exit",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCont_Exit",
+      "config_register": "",
+      "values": [
+        "max: RL+BL/2+10nCK"
+      ],
+      "unit": "-",
+      "description": "Registration of MRW Continuous Burst Mode Exit to end of training mode",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCont_Exit_Delay",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCont_Exit_Delay",
+      "config_register": "",
+      "values": [
+        "min: tCont_Exit+tMRD"
+      ],
+      "unit": "-",
+      "description": "Registration of MRW Continuous Burst Mode Exit to next valid command delay",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCPDED",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCPDED",
+      "config_register": "",
+      "values": [
+        "min: max(5ns, 8nCK)"
+      ],
+      "unit": "nCK, ns",
+      "description": "Command pass disable delay",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCRC_ALERT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCRC_ALERT",
+      "config_register": "",
+      "values": [
+        "min: 3",
+        "max: 13"
+      ],
+      "unit": "ns",
+      "description": "CRC Alert Delay Time",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCSH_SRexit",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCSH_SRexit",
+      "config_register": "",
+      "values": [
+        "min: 13",
+        "max: 200"
+      ],
+      "unit": "ns",
+      "description": "Self-Refresh exit CS_n High Pulse width",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCSL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCSL",
+      "config_register": "",
+      "values": [
+        "min: 10"
+      ],
+      "unit": "ns",
+      "description": "Self-Refresh CS_n low Pulse width",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCSL_FreqChg",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCSL_FreqChg",
+      "config_register": "",
+      "values": [
+        "min: VrefCA_time"
+      ],
+      "unit": "ns",
+      "description": "Self-Refresh CS_n low Pulse width with Freq Change",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCSL_SRexit",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCSL_SRexit",
+      "config_register": "",
+      "values": [
+        "min: 3nCK",
+        "max: 30ns"
+      ],
+      "unit": "nCK, ns",
+      "description": "Self-Refresh exit CS_n Low Pulse width",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCSTM_DQ_Window",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCSTM_DQ_Window",
+      "config_register": "",
+      "values": [
+        "min: 2"
+      ],
+      "unit": "nCK",
+      "description": "Time output is available on DQ Bus",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCSTM_Entry",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCSTM_Entry",
+      "config_register": "",
+      "values": [
+        "min: 20"
+      ],
+      "unit": "ns",
+      "description": "Registration of CSTM entry command to start of training samples time",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCSTM_Exit",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCSTM_Exit",
+      "config_register": "",
+      "values": [
+        "max: 20"
+      ],
+      "unit": "ns",
+      "description": "Registration of CSTM exit command to end of training mode",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCSTM_Exit_Delay",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCSTM_Exit_Delay",
+      "config_register": "",
+      "values": [
+        "min: 20"
+      ],
+      "unit": "ns",
+      "description": "Registration of CATM exit to next valid command delay",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCSTM_Min_to_MPC_exit",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCSTM_Min_to_MPC_exit",
+      "config_register": "",
+      "values": [
+        "min: 4"
+      ],
+      "unit": "nCK",
+      "description": "Min time between last CS_n pulse and first pulse of MPC Command to exit CSTM",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCSTM_Valid",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCSTM_Valid",
+      "config_register": "",
+      "values": [
+        "max: 20"
+      ],
+      "unit": "ns",
+      "description": "Time from sample evaluation to output on DQ bus",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCT_Enable",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCT_Enable",
+      "config_register": "",
+      "values": [
+        "min: 200"
+      ],
+      "unit": "ns",
+      "description": "AC Parameter for Connectivity Test (CT) Mode",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCT_IS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCT_IS",
+      "config_register": "",
+      "values": [
+        "min: 0"
+      ],
+      "unit": "ns",
+      "description": "AC Parameter for Connectivity Test (CT) Mode",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tCT_Valid",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCT_Valid",
+      "config_register": "",
+      "values": [
+        "max: 200"
+      ],
+      "unit": "ns",
+      "description": "AC Parameter for Connectivity Test (CT) Mode",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDCAW",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDCAW",
+      "config_register": "",
+      "values": [
+        "min: 128"
+      ],
+      "unit": "nCK",
+      "description": "Activate window by DIMM channel",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDFE",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDFE",
+      "config_register": "",
+      "values": [
+        "min: 80"
+      ],
+      "unit": "ns",
+      "description": "DFE Mode Register Write Update Delay Time (DFE Tap Bias Step Time); settling time before a new DFE setting is active.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDQSCK",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDQSCK",
+      "config_register": "",
+      "values": [
+        "min: -0.240",
+        "max: 0.240"
+      ],
+      "unit": "tCK",
+      "description": "DQS_t, DQS_c rising edge output timing location from rising CK_t, CK_c",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDQSCKi",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDQSCKi",
+      "config_register": "",
+      "values": [
+        "max: 0.410"
+      ],
+      "unit": "tCK",
+      "description": "DQS_t, DQS_c rising edge output variance window",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDQSD",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDQSD",
+      "config_register": "",
+      "values": [
+        "min: -0.25*tWPRE_ENn_tCK(min)",
+        "max: 0.25*tWPRE_ENn_tCK(min)"
+      ],
+      "unit": "tCK",
+      "description": "DRAM voltage/temperature drift window of first rising DQS_t pre-amble edge relative to CWL CK_t-CK_c edge",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDQSH2PRE_D4",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDQSH2PRE_D4",
+      "config_register": "",
+      "values": [
+        "min: 1.350"
+      ],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential high toggle pulse width during DDR4 READ Preamble (2tCK Preamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDQSH_pre",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDQSH_pre",
+      "config_register": "",
+      "values": [
+        "min: 0.395",
+        "max: 0.605"
+      ],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential high toggle pulse width during WRITE Preamble",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDQSL2PRE",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDQSL2PRE",
+      "config_register": "",
+      "values": [
+        "min: 0.900"
+      ],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential initial low pulse width during WRITE Preamble (2tCK Preamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDQSL3PRE",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDQSL3PRE",
+      "config_register": "",
+      "values": [
+        "min: 1.800"
+      ],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential initial low pulse width during Preamble (3tCK Preamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDQSL4PRE",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDQSL4PRE",
+      "config_register": "",
+      "values": [],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential initial low pulse width during READ/WRITE Preamble (4tCK Preamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDQSL_pre",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDQSL_pre",
+      "config_register": "",
+      "values": [
+        "min: 0.395",
+        "max: 0.605"
+      ],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential low toggle pulse width during WRITE Preamble",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDQSoffset",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDQSoffset",
+      "config_register": "",
+      "values": [
+        "min: -0.5",
+        "max: 0.5"
+      ],
+      "unit": "tCK",
+      "description": "Final trained value of host DQS_t-DQS_c timing relative to CWL CK_t-CK_c edge",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDQSS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDQSS",
+      "config_register": "",
+      "values": [
+        "min: -0.25*tWPRE_ENn_tCK(min)",
+        "max: 0.25*tWPRE_ENn_tCK(min)"
+      ],
+      "unit": "tCK",
+      "description": "Host and system voltage/temperature drift window of first rising DQS_t pre-amble edge relative to CWL CK_t-CK_c edge",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDRFMab",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDRFMab",
+      "config_register": "",
+      "values": [
+        "min: 280"
+      ],
+      "unit": "ns",
+      "description": "Timing parameter for tDRFM and Blast Radius Configuration (BRC).",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tDRFMsb",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tDRFMsb",
+      "config_register": "",
+      "values": [
+        "min: 240"
+      ],
+      "unit": "ns",
+      "description": "Timing parameter for tDRFM and Blast Radius Configuration (BRC).",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tECSc",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tECSc",
+      "config_register": "",
+      "values": [
+        "min: Max(176nCK, 110ns)"
+      ],
+      "unit": "ns",
+      "description": "The minimum time for the ECS operation to execute",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "TempMargin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "TempMargin",
+      "config_register": "",
+      "values": [
+        "max: 2"
+      ],
+      "unit": "°C",
+      "description": "Device Temperature Margin - maximum allowable temperature margin",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "TempSensorAcc2",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "TempSensorAcc2",
+      "config_register": "",
+      "values": [
+        "min: 78"
+      ],
+      "unit": "°C",
+      "description": "Temperature Sensor Accuracy at 2nd threshold trip point - minimum accuracy specification",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "TempSensorAcc4",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "TempSensorAcc4",
+      "config_register": "",
+      "values": [
+        "min: 88"
+      ],
+      "unit": "°C",
+      "description": "Temperature Sensor Accuracy at 4th threshold trip point - minimum accuracy specification",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRTP",
+    "entity_type": "parameter",
+    "aliases": [
+      "tRTP"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRTP",
+      "config_register": "",
+      "values": [
+        "min: Max(32nCK, 20.000ns)"
+      ],
+      "value": 32,
+      "unit": "nCK",
+      "description": "Four activate window for 1KB page size",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRP",
+    "entity_type": "parameter",
+    "aliases": [
+      "tRP(min)"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRP",
+      "config_register": "",
+      "value": 4,
+      "unit": "nCK",
+      "description": "Four activate window for 1KB page size",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tFAW",
+    "entity_type": "parameter",
+    "aliases": [
+      "tFAW"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "tFAW",
+      "config_register": "",
+      "values": [
+        "min: Max(32nCK, 20.000ns)"
+      ],
+      "value": 32,
+      "unit": "nCK",
+      "description": "Four activate window for 1KB page size",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tFAW_2K",
+    "entity_type": "parameter",
+    "aliases": [
+      "tFAW(2K)"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "tFAW (2K)",
+      "config_register": "",
+      "values": [
+        "min: Max(40nCK, 25.000ns)"
+      ],
+      "unit": "nCK, ns",
+      "description": "Four activate window for 2KB page size",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tFAW_dlr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tFAW_dlr",
+      "config_register": "",
+      "values": [
+        "min: Max(16nCK, 10.000ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Four activate window to different logical ranks",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tFAW_slr1K",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tFAW_slr(1K)",
+      "config_register": "",
+      "values": [
+        "min: max(32nCK, 20.000ns)"
+      ],
+      "unit": "nCK, ns",
+      "description": "Four activate window to the same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tINIT0",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tINIT0",
+      "config_register": "",
+      "values": [
+        "max: 20"
+      ],
+      "unit": "ms",
+      "description": "Maximum voltage-ramp time",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tINIT1",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tINIT1",
+      "config_register": "",
+      "values": [
+        "min: 200"
+      ],
+      "unit": "µs",
+      "description": "Minimum RESET_n LOW time after completion of voltage ramp",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tINIT2",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tINIT2",
+      "config_register": "",
+      "values": [
+        "min: 10"
+      ],
+      "unit": "ns",
+      "description": "Minimum CS_n LOW time before RESET_n HIGH",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tINIT3",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tINIT3",
+      "config_register": "",
+      "values": [
+        "min: 4"
+      ],
+      "unit": "ms",
+      "description": "Minimum CS_n LOW time after RESET_n HIGH",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tINIT4",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tINIT4",
+      "config_register": "",
+      "values": [
+        "min: 2"
+      ],
+      "unit": "µs",
+      "description": "Minimum time for DRAM to register EXIT on CS_n with CMOS",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tINIT5",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tINIT5",
+      "config_register": "",
+      "values": [
+        "min: 3"
+      ],
+      "unit": "n_CK",
+      "description": "Minimum cycles required after CS_n HIGH",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tLBDLY",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tLBDLY",
+      "config_register": "",
+      "values": [
+        "max: 20"
+      ],
+      "unit": "ns",
+      "description": "LBDQS Delay from Selected DQS Loopback Phase",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tLBDVW",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tLBDVW",
+      "config_register": "",
+      "values": [
+        "min: 1.6"
+      ],
+      "unit": "tCK",
+      "description": "Loopback data valid window per UI per DRAM",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tLBQ_Hld",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tLBQ_Hld",
+      "config_register": "",
+      "values": [
+        "min: 0.5"
+      ],
+      "unit": "tCK",
+      "description": "Loopback Hold time for LBDQS where LBDQ needs to remain stable; measured from LBDQS falling edge to LBDQ last transition",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tLBQ_Set",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tLBQ_Set",
+      "config_register": "",
+      "values": [
+        "min: 0.5"
+      ],
+      "unit": "tCK",
+      "description": "Loopback Setup time for LBDQS where LBDQ needs to remain stable; measured from LBDQ first transition to LBDQS falling edge",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tLBQSH",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tLBQSH",
+      "config_register": "",
+      "values": [
+        "min: 0.7"
+      ],
+      "unit": "tCK",
+      "description": "Loopback LBDQS Output High Time (single-ended LBDQS strobe high pulse width)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tLBQSL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tLBQSL",
+      "config_register": "",
+      "values": [
+        "min: 0.7"
+      ],
+      "unit": "tCK",
+      "description": "Loopback LBDQS Output Low Time",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMC_MPC_Hold",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMC_MPC_Hold",
+      "config_register": "",
+      "values": [
+        "min: 3"
+      ],
+      "unit": "nCK",
+      "description": "Min time between first rising CS edge and stable MPC command (HOLD)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMC_MPC_Setup",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMC_MPC_Setup",
+      "config_register": "",
+      "values": [
+        "min: 3"
+      ],
+      "unit": "nCK",
+      "description": "Min time between stable MPC command and first falling CS edge (SETUP)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMC_VREFCA_Hold",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMC_VREFCA_Hold",
+      "config_register": "",
+      "values": [
+        "min: 3"
+      ],
+      "unit": "nCK",
+      "description": "Min time between first rising CS edge and stable VREFCA command (HOLD)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMC_VREFCA_Setup",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMC_VREFCA_Setup",
+      "config_register": "",
+      "values": [
+        "min: 3"
+      ],
+      "unit": "nCK",
+      "description": "Min time between stable VREFCA command and first falling CS edge (SETUP)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMC_VREFCS_Hold",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMC_VREFCS_Hold",
+      "config_register": "",
+      "values": [
+        "min: 3"
+      ],
+      "unit": "nCK",
+      "description": "Min time between first rising CS edge and stable VREFCS command (HOLD)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMC_VREFCS_Setup",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMC_VREFCS_Setup",
+      "config_register": "",
+      "values": [
+        "min: 3"
+      ],
+      "unit": "nCK",
+      "description": "Min time between stable VREFCS command and first falling CS edge (SETUP)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMPC_CS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMPC_CS",
+      "config_register": "",
+      "values": [
+        "min: 3.5",
+        "max: 8"
+      ],
+      "unit": "nCK",
+      "description": "Time CS_n is held low to register MPC command",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMPC_Delay",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMPC_Delay",
+      "config_register": "",
+      "values": [
+        "min: tMRD"
+      ],
+      "unit": "nCK",
+      "description": "MPC to any other valid command delay",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMPCPDEN",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMPCPDEN",
+      "config_register": "",
+      "values": [
+        "min: tMPC_delay"
+      ],
+      "unit": "nCK",
+      "description": "MPC command to Power-Down Entry command",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMPSMX",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMPSMX",
+      "config_register": "",
+      "values": [
+        "min: tMRD"
+      ],
+      "unit": "ns",
+      "description": "MPSM exit to first valid command delay",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMRD",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMRD",
+      "config_register": "",
+      "values": [
+        "min: max(14ns, 16nCK)"
+      ],
+      "unit": "nCK",
+      "description": "Mode Register Set command delay",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMRR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMRR",
+      "config_register": "",
+      "values": [
+        "min: max(14ns, 16nCK)"
+      ],
+      "unit": "nCK",
+      "description": "Mode Register Read command period",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMRR_p",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMRR_p",
+      "config_register": "",
+      "values": [
+        "min: 8"
+      ],
+      "unit": "nCK",
+      "description": "Mode Register Read Pattern to Mode Register Read Pattern Command spacing",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMRRPDEN",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMRRPDEN",
+      "config_register": "",
+      "values": [
+        "min: CL+8+1"
+      ],
+      "unit": "nCK",
+      "description": "MRR command to Power-Down Entry command",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMRW",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMRW",
+      "config_register": "",
+      "values": [
+        "min: max(5ns, 8nCK)"
+      ],
+      "unit": "nCK",
+      "description": "Mode Register Write command period",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tMRWPDEN",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tMRWPDEN",
+      "config_register": "",
+      "values": [
+        "min: tMRD(min)"
+      ],
+      "unit": "nCK",
+      "description": "MRW command to Power-Down Entry command",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tODTLoff_RD",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tODTLoff_RD",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Data Termination Disable timing from the registration of an external Read command to disabling termination upon driving data. Defined as CL-1, this is a fixed timing parameter that does not have an offset mode register to control it.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tODTLoff_RD_DQS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tODTLoff_RD_DQS",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Strobe Termination Disable. Defined from: Registering external Read command. Define to: Disables the termination upon driving strobe. Formula: Strobe Termination Disable = CL-1-tRPRE-(Read DQS Offset). Note 2: For simplicity, Read commands are assigned the same type of timing parameter; however, unlike others, it is a fixed timing and does not have an offset mode register to control it.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tODTLoff_RD_NT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tODTLoff_RD_NT",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "ODT Latency Off from NT Read command to RTT Disable. Defined from: Registering external Read command. Define to: Change RTT strength from RTT_NOM_RD to RTT_PARK/RTT_NOM_WR/RTT_WR/HI-Z. Formula: tODTLoff_RD_NT = CL+BL/2+ODTLoff_RD_NT_offset. Unit: nCK. Note 1: All \"_offset\" parameters refer to the ODT Configuration Mode Registers settings in MR37 to MR39.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tODTLoff_WR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tODTLoff_WR",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "ODT Latency Off from Write command to RTT Disable. Defined from: Registering external Write command. Define to: Change RTT strength from RTT_WR to RTT_PARK/RTT_NOM_RD/RTT_NOM_WR/Hi-Z. Formula: tODTLoff_WR = CWL+BL/2+ODTLoff_WR_offset. Unit: nCK. Note 1: All \"_offset\" parameters refer to the ODT Configuration Mode Registers settings in MR37 to MR39.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tODTLoff_WR_NT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tODTLoff_WR_NT",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "ODT Latency Off from NT Write command to RTT Disable. Defined from: Registering external Write command. Define to: Change RTT strength from RTT_NOM_WR to RTT_PARK/RTT_NOM_RD/RTT_WR/Hi-Z. Formula: tODTLoff_WR_NT = CWL+BL/2+ODTLoff_WR_NT_offset. Unit: nCK. Note 1: All \"_offset\" parameters refer to the ODT Configuration Mode Registers settings in MR37 to MR39.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tODTLon_RD",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tODTLon_RD",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Data Termination Enable. Defined from: Registering external Read command. Define to: Re-enables the termination after driving data. Formula: Data Termination Enable = CL+BL/2. Note 2: For simplicity, Read commands are assigned the same type of timing parameter; however, unlike others, it is a fixed timing and does not have an offset mode register to control it.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tODTLon_RD_DQS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tODTLon_RD_DQS",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Strobe Termination Enable. Defined from: Registering external Read command. Define to: Re-enables the termination after driving strobe. Formula: Strobe Termination Enable = CL+BL/2-0.5+tRPST-(ReadDQS Offset). Note 2: For simplicity, Read commands are assigned the same type of timing parameter; however, unlike others, it is a fixed timing and does not have an offset mode register to control it.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tODTLon_RD_NT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tODTLon_RD_NT",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "ODT Latency On from NT Read command to RTT Enable. Defined from: Registering external Read command. Define to: Change RTT strength from Previous State to RTT_NOM_RD. Formula: tODTLon_RD_NT = CL+ODTLon_RD_NT_offset. Unit: nCK. Note 1: All \"_offset\" parameters refer to the ODT Configuration Mode Registers settings in MR37 to MR39.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tODTLon_WR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tODTLon_WR",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "ODT Latency On from Write command to RTT Enable. Defined from: Registering external Write command. Define to: Change RTT strength from Previous State to RTT_WR. Formula: tODTLon_WR = CWL+ODTLon_WR_offset. Unit: nCK. Note 1: All \"_offset\" parameters refer to the ODT Configuration Mode Registers settings in MR37 to MR39.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tODTLon_WR_NT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tODTLon_WR_NT",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "ODT Latency On from NT Write command to RTT Enable. Defined from: Registering external Write command. Define to: Change RTT strength from Previous State to RTT_NOM_WR. Formula: tODTLon_WR_NT = CWL+ODTLon_WR_NT_offset. Unit: nCK. Note 1: All \"_offset\" parameters refer to the ODT Configuration Mode Registers settings in MR37 to MR39.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tOSCOA",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tOSCOA",
+      "config_register": "",
+      "values": [
+        "min: tMRD"
+      ],
+      "unit": "nCK",
+      "description": "Delay time from DQS Interval Oscillator automatic mode timer expiration to Mode Register Readout",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tOSCOM",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tOSCOM",
+      "config_register": "",
+      "values": [
+        "min: tMPC_Delay"
+      ],
+      "unit": "nCK",
+      "description": "Delay time from DQS Interval Oscillator stop to Mode Register Readout in manual mode",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tOSCS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tOSCS",
+      "config_register": "",
+      "values": [
+        "min: tMPC_Delay + DQS Interval Timer Run Time",
+        "max: tMPC_Delay + DQS Interval Timer Run Time"
+      ],
+      "unit": "nCK",
+      "description": "DQS Interval Oscillator start gap in automatic stop mode",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPD",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPD",
+      "config_register": "",
+      "values": [
+        "min: max(7.5ns, 8nCK)",
+        "max: 5 * tREFI1 (Normal), 9 * tREFI2 (FGR)"
+      ],
+      "unit": "ns, nCK",
+      "description": "Power-Down duration",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPDA_DELAY_1",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPDA_DELAY_1",
+      "config_register": "",
+      "values": [
+        "min: tPDA_DQS_DELAY(max)+BL/2+19ns"
+      ],
+      "unit": "nCK,ns",
+      "description": "PDA Enumerate ID Command to any other command cycle time",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPDA_DELAY_2",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPDA_DELAY_2",
+      "config_register": "",
+      "values": [
+        "min: tPDA_DELAY_1+tMPC_Delay(min)"
+      ],
+      "unit": "nCK,ns",
+      "description": "PDA Enumerate ID Command to any other command cycle time for Multi-Device Continuous DQS Toggle Mode",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPDA_DQ_DELAY_1",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPDA_DQ_DELAY_1",
+      "config_register": "",
+      "values": [
+        "min: tPDA_DQS_DELAY(min)-tPDA_S_FALL(min)",
+        "max: tPDA_DQS_DELAY(max)-tPDA_S_FALL(min)"
+      ],
+      "unit": "ns",
+      "description": "Delay to falling DQ edge during PDA operation",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPDA_DQ_DELAY_2",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPDA_DQ_DELAY_2",
+      "config_register": "",
+      "values": [
+        "min: tPDA_DELAY_1(min)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Delay to rising DQ edge during PDA operation",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPDA_DQ_STOP",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPDA_DQ_STOP",
+      "config_register": "",
+      "values": [
+        "min: tMPC_DELAY(min)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Delay after last DQ toggle used for sampling DQ during PDA",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPDA_DQS_Delay",
+    "entity_type": "parameter",
+    "aliases": [
+      "tPDA_DQS_DELAY"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPDA_DQS_Delay",
+      "config_register": "",
+      "values": [
+        "min: 5",
+        "max: 18"
+      ],
+      "unit": "ns",
+      "description": "Delay to rising strobe edge used for sampling DQ during PDA operation",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPDA_DQS_STOP",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPDA_DQS_STOP",
+      "config_register": "",
+      "values": [
+        "min: tMPC_DELAY(min)+tPDA_H_RISE(min)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Delay after last DQS toggle used for sampling DQ during PDA",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPDA_H_FALL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPDA_H_FALL",
+      "config_register": "",
+      "values": [
+        "min: tMPC_DELAY(min)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Falling DQ Edge Hold Time during PDA operation",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPDA_H_RISE",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPDA_H_RISE",
+      "config_register": "",
+      "values": [
+        "min: max(3nCK, 1.875ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Rising DQ Edge Hold Time during PDA operation",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPDA_S_FALL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPDA_S_FALL",
+      "config_register": "",
+      "values": [
+        "min: max(3nCK, 1.875ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Falling DQ Edge Setup Time during PDA operation",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPDA_S_RISE",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPDA_S_RISE",
+      "config_register": "",
+      "values": [
+        "min: tMPC_DELAY(min)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Rising DQ Edge Setup Time during PDA operation",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPGM_Exit",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPGM_Exit",
+      "config_register": "",
+      "values": [
+        "min: tRP"
+      ],
+      "unit": "ns",
+      "description": "tPGM_Exit defines the hPPR Recognition Time or sPPR Exit Recognition Time required for row repair operations. It ensures sufficient time to repair a Fail Row Address into a Spare Row Address. During sPPR operations with Per Row Activation Counting (PRAC) enabled, the timing extends from tRP to tRP+tRFMsb to allow the DRAM to update the Activation Counter value of the new row and proactively perform mitigation for neighboring rows before completion of the sPPR operation.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPGM_hPPRa",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPGM_hPPRa",
+      "config_register": "",
+      "values": [
+        "min: 1,000"
+      ],
+      "unit": "ms",
+      "description": "hPPR Programming Time: x4/x8. Repair requires additional time period to repair Fail Row Address into Spare Row Address.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPGM_hPPRb",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPGM_hPPRb",
+      "config_register": "",
+      "values": [
+        "min: 2,000"
+      ],
+      "unit": "ms",
+      "description": "hPPR Programming Time: x16. Repair requires additional time period to repair Fail Row Address into Spare Row Address.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPGM_sPPR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPGM_sPPR",
+      "config_register": "",
+      "values": [
+        "min: WL+8tCK+tWR"
+      ],
+      "unit": "tCK",
+      "description": "sPPR Programming Time: x4/x8, x16",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPGMPST",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPGMPST",
+      "config_register": "",
+      "values": [
+        "min: 50"
+      ],
+      "unit": "µs",
+      "description": "hPPR Program Exit and New Address Setting time. Repair requires additional time period to repair Fail Row Address into Spare Row Address.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPGMPST_sPPR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPGMPST_sPPR",
+      "config_register": "",
+      "values": [
+        "min: tMRD"
+      ],
+      "unit": "ns",
+      "description": "sPPR Exit and New Address Setting time",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPPD",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPPD",
+      "config_register": "",
+      "values": [
+        "min: 2",
+        "max: 2"
+      ],
+      "unit": "nCK",
+      "description": "Precharge to Precharge command delay",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPPD_dlr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPPD_dlr",
+      "config_register": "",
+      "values": [
+        "min: 2"
+      ],
+      "unit": "nCK",
+      "description": "Precharge to Precharge delay in different logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPPD_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPPD_slr",
+      "config_register": "",
+      "values": [
+        "min: 2"
+      ],
+      "unit": "nCK",
+      "description": "Precharge to Precharge delay in same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPRD",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPRD",
+      "config_register": "",
+      "values": [
+        "max: 19.08"
+      ],
+      "unit": "ms",
+      "description": "Power Ramp Down Time",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPRPDEN",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPRPDEN",
+      "config_register": "",
+      "values": [
+        "min: 2"
+      ],
+      "unit": "nCK",
+      "description": "Precharge, Precharge All, or Precharge Same Bank command to Power-Down Entry command",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tPW_RESET",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tPW_RESET",
+      "config_register": "",
+      "values": [
+        "min: 1"
+      ],
+      "unit": "µS",
+      "description": "Minimum RESET_n low pulse width for Reset Initialization with stable power",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "TR_RESET",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "TR_RESET",
+      "config_register": "",
+      "values": [
+        "max: 1.0"
+      ],
+      "unit": "µs",
+      "description": "Rising time for RESET_n signal",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRAS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRAS",
+      "config_register": "",
+      "values": [
+        "min: 32.000",
+        "max: 5 x tREFI1 (Norm) / 9 x tREFI2 (FGR)"
+      ],
+      "value": "32",
+      "unit": "ns",
+      "description": "Activate to Precharge command period - defines the minimum time between an Activate command and a Precharge command to the same bank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRC",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRC",
+      "config_register": "",
+      "values": [
+        "min: 47.000"
+      ],
+      "unit": "ns",
+      "description": "Activate to Activate or Refresh command period (tRAS + tRP) - defines the minimum time between Activate commands or between Activate and Refresh commands to the same bank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRC_tRAS_tRP",
+    "entity_type": "parameter",
+    "aliases": [
+      "tRC (tRAS +tRP)",
+      "tRC(tRAS+tRP)"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRC (tRAS + tRP)",
+      "config_register": "",
+      "values": [
+        "min: 46.545"
+      ],
+      "unit": "ns",
+      "description": "Activate to Activate or Refresh command period",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRCD",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRCD",
+      "config_register": "",
+      "values": [
+        "min: 15.000"
+      ],
+      "unit": "ns",
+      "description": "Activate to Read or Write command delay time",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRCDtRPcorr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRCDtRPcorr",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Corrected tRCD(min), tRP(min) per the Rounding Algorithm. Formula: TRUNC(tRCDtRPmin*ScaledCorrFactor/1000)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRCDtRPmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRCDtRPmin",
+      "config_register": "",
+      "values": [
+        "min: 14000",
+        "max: 17500"
+      ],
+      "unit": "ps",
+      "description": "From Speed Bin Tables and DIMM SPD bytes 32-33 (tRCD=tRP)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRDPDEN",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRDPDEN",
+      "config_register": "",
+      "values": [
+        "min: CL+RBL/2+1"
+      ],
+      "unit": "nCK",
+      "description": "Read or Read w/Auto Precharge command to Power-Down Entry command",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tREF",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tREF",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Baseline refresh period of 32 ms on the DDR5 SDRAM within which 8,192 refresh commands need to be issued.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tREFABRD_dlrmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tREFABRD_dlr(min)",
+      "config_register": "",
+      "values": [
+        "min: 15"
+      ],
+      "unit": "ns",
+      "description": "All Bank Refresh to ACT delay DLR",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tREFI",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tREFI",
+      "config_register": "",
+      "values": [],
+      "unit": "",
+      "description": "Maximum average refresh interval requirement for the DDR5 SDRAM. Based on the 8,192 refresh commands that need to be issued within the baseline tREF=32 ms refresh period.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tREFI1",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tREFI1",
+      "config_register": "",
+      "values": [
+        "min: 3.9"
+      ],
+      "unit": "µs",
+      "description": "Maximum average refresh interval timing parameter for REFab commands (tRFC1) in Normal Refresh mode when Tcase <= 85 °C, with a value equal to tREFI.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tREFI2",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tREFI2",
+      "config_register": "",
+      "values": [
+        "min: 1.95"
+      ],
+      "unit": "µs",
+      "description": "Maximum average refresh interval for REFab commands in Fine Granularity Refresh (FGR) mode, with a value of tREFI/2 for Tcase ≤ 85°C and tREFI/4 for 85°C < Tcase ≤ 95°C.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tREFIsb",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tREFIsb",
+      "config_register": "",
+      "values": [
+        "min: 1.95/n"
+      ],
+      "unit": "µs",
+      "description": "Refresh interval timing parameter for REFsb command in Fine Granularity refresh mode, where n is the number of banks in a bank group",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tREFPDEN",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tREFPDEN",
+      "config_register": "",
+      "values": [
+        "min: 2"
+      ],
+      "unit": "nCK",
+      "description": "Refresh All or Refresh Same Bank command to Power-Down Entry command",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tREFSBRDmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tREFSBRD(min)",
+      "config_register": "",
+      "values": [
+        "min: 30"
+      ],
+      "unit": "ns",
+      "description": "Same Bank Refresh to ACT delay",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tREFSBRD_dlrmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tREFSBRD_dlr(min)",
+      "config_register": "",
+      "values": [
+        "min: 15"
+      ],
+      "unit": "ns",
+      "description": "Same Bank Refresh to ACT delay DLR",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tREFSBRD_slrmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tREFSBRD_slr(min)",
+      "config_register": "",
+      "values": [
+        "min: 30"
+      ],
+      "unit": "ns",
+      "description": "Same Bank Refresh to ACT delay SLR",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFC1min",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFC1(min)",
+      "config_register": "",
+      "values": [
+        "min: 195"
+      ],
+      "unit": "ns",
+      "description": "Normal Refresh (REFab)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFC1_dlrmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFC1_dlr(min)",
+      "config_register": "",
+      "values": [
+        "min: tRFC1(min)/3"
+      ],
+      "unit": "ns",
+      "description": "Normal Refresh timing with 3DS different logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFC1_dprmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFC1_dpr(min)",
+      "config_register": "",
+      "values": [
+        "min: tRFC1min/3"
+      ],
+      "unit": "ns",
+      "description": "Normal Refresh timing with 3DS or DDP different physical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFC1_slrmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFC1_slr(min)",
+      "config_register": "",
+      "values": [
+        "min: tRFC1(min)"
+      ],
+      "unit": "ns",
+      "description": "Normal Refresh timing with 3DS same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFC2min",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFC2(min)",
+      "config_register": "",
+      "values": [
+        "min: 130"
+      ],
+      "unit": "ns",
+      "description": "Fine Granularity Refresh (REFab)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFC2_dlrmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFC2_dlr(min)",
+      "config_register": "",
+      "values": [
+        "min: tRFC2(min)/3"
+      ],
+      "unit": "ns",
+      "description": "Fine Granularity Refresh timing with 3DS different logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFC2_dprmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFC2_dpr(min)",
+      "config_register": "",
+      "values": [
+        "min: tRFC2min/3"
+      ],
+      "unit": "ns",
+      "description": "Fine Granularity Refresh timing with 3DS or DDP different physical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFC2_slrmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFC2_slr(min)",
+      "config_register": "",
+      "values": [
+        "min: tRFC2(min)"
+      ],
+      "unit": "ns",
+      "description": "Fine Granularity Refresh timing with 3DS same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFCsbmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFCsb(min)",
+      "config_register": "",
+      "values": [
+        "min: 115"
+      ],
+      "unit": "ns",
+      "description": "Same Bank Refresh (REFsb)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFCsb_dlrmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFCsb_dlr(min)",
+      "config_register": "",
+      "values": [
+        "min: tRFCsb(min)/3"
+      ],
+      "unit": "ns",
+      "description": "Same Bank Refresh timing with 3DS different logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFCsb_slrmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFCsb_slr(min)",
+      "config_register": "",
+      "values": [
+        "min: tRFCsb(min)"
+      ],
+      "unit": "ns",
+      "description": "Same Bank Refresh timing with 3DS same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFMab",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFMab",
+      "config_register": "",
+      "values": [
+        "min: (4+1) * tRRFab"
+      ],
+      "unit": "ns",
+      "description": "RFM All Bank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFMab_dlr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFMab_dlr",
+      "config_register": "",
+      "values": [
+        "min: tRFMab/3"
+      ],
+      "unit": "ns",
+      "description": "RFM All Bank (RFMab) timing with 3DS different logical rank - delay between RFMab commands for different logical ranks in 3DS devices",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFMab_dpr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFMab_dpr",
+      "config_register": "",
+      "values": [
+        "min: tRFMab/3"
+      ],
+      "unit": "ns",
+      "description": "RFM All Bank (RFMab) timing with 3DS or DDP different physical rank - delay between RFMab commands for different physical ranks in 3DS or DDP devices",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFMab_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFMab_slr",
+      "config_register": "",
+      "values": [
+        "min: tRFMab"
+      ],
+      "unit": "ns",
+      "description": "RFM All Bank (RFMab) timing with 3DS same logical rank - delay between RFMab commands for same logical rank in 3DS devices",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFMsb",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFMsb",
+      "config_register": "",
+      "values": [
+        "min: (4+1) * tRRFsb"
+      ],
+      "unit": "ns",
+      "description": "RFM Same Bank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFMsb_dlr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFMsb_dlr",
+      "config_register": "",
+      "values": [
+        "min: tRFMsb/3"
+      ],
+      "unit": "ns",
+      "description": "RFM Same Bank (RFMsb) timing with 3DS different logical rank - delay between RFMsb commands for different logical ranks in 3DS devices",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFMsb_dpr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFMsb_dpr",
+      "config_register": "",
+      "values": [
+        "min: tRFMsb/3"
+      ],
+      "unit": "ns",
+      "description": "RFM Same Bank (RFMsb) timing with 3DS or DDP different physical rank - delay between RFMsb commands for different physical ranks in 3DS or DDP devices",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRFMsb_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRFMsb_slr",
+      "config_register": "",
+      "values": [
+        "min: tRFMsb"
+      ],
+      "unit": "ns",
+      "description": "RFM Same Bank (RFMsb) timing with 3DS same logical rank - delay between RFMsb commands for same logical rank in 3DS devices",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRP",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRP",
+      "config_register": "",
+      "values": [
+        "min: 15.000"
+      ],
+      "unit": "ns",
+      "description": "Row Precharge time - timing parameter that defines the time required to precharge a row before activating another row in the same bank. Under Per Row Activation Counting (PRAC), tRP shall be scaled by the number of rows being closed to allow for adequate power distribution network (PDN) recovery.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRPRE1",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRPRE1",
+      "config_register": "",
+      "values": [
+        "min: 0.900"
+      ],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential READ Preamble (1tCK Preamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRPRE2",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRPRE2",
+      "config_register": "",
+      "values": [
+        "min: 1.800"
+      ],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential READ Preamble (2tCK Preamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRPRE2_D4",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRPRE2_D4",
+      "config_register": "",
+      "values": [
+        "min: 1.800"
+      ],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential READ Preamble DDR4 (2tCK Preamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRPRE3",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRPRE3",
+      "config_register": "",
+      "values": [
+        "min: 2.700"
+      ],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential READ Preamble (3tCK Preamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRPRE4",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRPRE4",
+      "config_register": "",
+      "values": [],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential READ Preamble (4tCK Preamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRPST05",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRPST0.5",
+      "config_register": "",
+      "values": [
+        "min: 0.450"
+      ],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential READ Postamble (0.5tCK Postamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRPST15",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRPST1.5",
+      "config_register": "",
+      "values": [
+        "min: 1.200"
+      ],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential READ Postamble (1.5tCK Postamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRRD_dlr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRRD_dlr",
+      "config_register": "",
+      "values": [
+        "min: Max(4nCK, 2.500ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Activate to Activate command delay to different logical ranks",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRRD_L",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRRD_L",
+      "config_register": "",
+      "values": [
+        "min: Max(8nCK, 5ns)"
+      ],
+      "value": "8",
+      "unit": "nCK",
+      "description": "Activate to Activate command delay to same bank group for 1KB page size",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRRDmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRRDmin",
+      "config_register": "",
+      "values": [
+        "min: Max(8nCK, 5ns)"
+      ],
+      "value": "6",
+      "unit": "nCK",
+      "description": "Activate to Activate command delay to same bank group for 1KB page size",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRRD_L2K",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRRD_L(2K)",
+      "config_register": "",
+      "values": [
+        "min: Max(8nCK, 5ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Activate to Activate command delay to same bank group for 2KB page size",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRRD_L_slr1K",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRRD_L_slr(1K)",
+      "config_register": "",
+      "values": [
+        "min: Max(8nCK, 5ns)",
+        "max: Max(8nCK, 5ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Activate to Activate command delay to same bank group in the same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRRD_S",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRRD_S",
+      "config_register": "",
+      "values": [
+        "min: 8"
+      ],
+      "value": "8",
+      "unit": "nCK",
+      "description": "Activate to Activate command delay to different bank group for 1KB page size",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRRD_S2K",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRRD_S(2K)",
+      "config_register": "",
+      "values": [
+        "min: 8"
+      ],
+      "unit": "nCK",
+      "description": "Activate to Activate command delay to different bank group for 2KB page size",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRRD_S_slr1K",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRRD_S_slr(1K)",
+      "config_register": "",
+      "values": [
+        "min: 8"
+      ],
+      "unit": "nCK",
+      "description": "Activate to Activate command delay to different bank group in the same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRRFabmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRRFab(min)",
+      "config_register": "",
+      "values": [
+        "min: 70"
+      ],
+      "unit": "ns",
+      "description": "All bank per row refresh duration",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRRFsbmin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRRFsb(min)",
+      "config_register": "",
+      "values": [
+        "min: 60"
+      ],
+      "unit": "ns",
+      "description": "Same bank per row refresh duration",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRST_ADC",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRST_ADC",
+      "config_register": "",
+      "values": [
+        "max: 50"
+      ],
+      "unit": "nS",
+      "description": "Maximum time after RESET_n assertion to ODT off",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRTP_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRTP_slr",
+      "config_register": "",
+      "values": [
+        "min: Max(12nCK, 7.5ns)"
+      ],
+      "unit": "nCK,ns",
+      "description": "Read command to Precharge command delay in same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRX_DQ2DQ",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRX_DQ2DQ",
+      "config_register": "",
+      "values": [
+        "max: 50"
+      ],
+      "unit": "ps",
+      "description": "Delay of any data lane relative to any other data lane. This parameter represents the DQ to DQ offset, which is the skew between DQs within a nibble (x4) or a byte (x8, x16) at the DDR5 SDRAM balls. It is relative to the per-pin trained DQS2DQ value and only applies after per-pin DQS2DQ training is complete.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRx_DQ_tMargin",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRx_DQ_tMargin",
+      "config_register": "",
+      "values": [
+        "min: 0.900"
+      ],
+      "unit": "UI",
+      "description": "DQ Timing Width - timing width for any data lane using repetitive patterns measured at BER=E-9",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRx_DQS2DQ",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRx_DQS2DQ",
+      "config_register": "",
+      "values": [
+        "min: 114",
+        "max: 937"
+      ],
+      "unit": "ps",
+      "description": "Delay of any data lane relative to the DQS_t/DQS_c crossing (strobe lane), as measured at the end of Tx+Channel. This parameter is a collective sum of effects of data clock mismatches in Tx and on the medium connecting Tx and Rx.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRX_DQS2DQ_temp",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRX_DQS2DQ_temp",
+      "config_register": "",
+      "values": [
+        "max: 12.75"
+      ],
+      "unit": "ps / 10℃",
+      "description": "DQS to DQ offset due to temperature variation. Specifies the maximum tRX_DQS2DQ delay variation as a function of temperature. Represents the absolute value of DQS to DQ offset.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRX_DQS2DQ_volt",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRX_DQS2DQ_volt",
+      "config_register": "",
+      "values": [
+        "max: 45.00"
+      ],
+      "unit": "ps / 50 mV",
+      "description": "DQS to DQ offset due to voltage variation. Represents the maximum delay variation as a function of the DC voltage variation for VDDQ and VDD. Includes the VDDQ and VDD AC noise impact for frequencies >20 MHz and max voltage of 45 mVpk-pk from DC -20 MHz at a fixed temperature on the package. Absolute value of DQS to DQ offset.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRx_DQS_DCD",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRx_DQS_DCD",
+      "config_register": "",
+      "values": [
+        "max: 0.045"
+      ],
+      "unit": "UI",
+      "description": "Applied Duty Cycle Distortion (DCD) to the forwarded DQS strobe for Rx DQS Jitter Sensitivity testing. Represents the maximum DCD in UI that can be applied to the input forwarded DQS from BERT during test conditions.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRx_DQS_DCD_Rj",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRx_DQS_DCD_Rj",
+      "config_register": "",
+      "values": [
+        "max: 0.045UI DCD + 0.0075UI Rj RMS"
+      ],
+      "unit": "UI",
+      "description": "Applied combined Duty Cycle Distortion (DCD) and Random Jitter (Rj) RMS to the input forwarded DQS strobe for Rx DQS Jitter Sensitivity testing. Represents the maximum combination of DCD and Rj that can be applied from a BERT, with the maximum timing margin degradation specified in a separate table.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRx_DQS_Rj",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRx_DQS_Rj",
+      "config_register": "",
+      "values": [
+        "max: 0.0075"
+      ],
+      "unit": "UI (RMS)",
+      "description": "Applied Random Jitter (Rj) RMS to the forwarded DQS strobe for Rx DQS Jitter Sensitivity testing. Represents the maximum RMS value of edge jitter (specified as % of UI) applied to the input forwarded DQS from a BERT during test conditions.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tSDOff",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tSDOff",
+      "config_register": "",
+      "values": [
+        "max: Max(12nCK, 20ns)"
+      ],
+      "unit": "",
+      "description": "Delay from MRW Command to DQS Disabled",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tSDOn",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tSDOn",
+      "config_register": "",
+      "values": [
+        "max: Max(12nCK, 20ns)"
+      ],
+      "unit": "",
+      "description": "Delay from MRW Command to DQS Driven",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tSELFREPAIR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tSELFREPAIR",
+      "config_register": "",
+      "values": [
+        "min: 1000"
+      ],
+      "unit": "ms",
+      "description": "mPPR programming time: x4, x8, x16",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tSELFTEST",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tSELFTEST",
+      "config_register": "",
+      "values": [
+        "max: 9"
+      ],
+      "unit": "s",
+      "description": "Maximum time duration for the Memory Built-In Self-Test (MBIST) sequence.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tTSI",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tTSI",
+      "config_register": "",
+      "values": [
+        "max: 32"
+      ],
+      "unit": "ms",
+      "description": "Temperature Sensor Interval - maximum time between temperature sensor readings",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tTx_DQ_1UI_Dj_NoBUJ",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tTx_DQ_1UI_Dj_NoBUJ",
+      "config_register": "",
+      "values": [
+        "max: 0.150"
+      ],
+      "unit": "UI",
+      "description": "Deterministic jitter peak-to-peak (Dj pp) of 1-UI jitter without Bounded Uncorrelated Jitter (BUJ)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tTx_DQ_1UI_Rj_NoBUJ",
+    "entity_type": "parameter",
+    "aliases": [
+      "tTx_DQ_Rj_1UI_NoBUJ"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "tTx_DQ_1UI_Rj_NoBUJ",
+      "config_register": "",
+      "values": [
+        "max: tCK_1UI_Rj_NoBUJ + 0.002"
+      ],
+      "unit": "UI (RMS)",
+      "description": "Tx DQ Jitter Parameter representing the Random jitter (Rj) RMS value of 1-UI jitter without Bounded Uncorrelated Jitter (BUJ), with on-die system-like noise present. The maximum value can be 6 mUI RMS (Note 14).",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tTx_DQ_NUI_Dj_NoBUJ",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tTx_DQ_NUI_Dj_NoBUJ",
+      "config_register": "",
+      "values": [
+        "max: 0.150"
+      ],
+      "unit": "UI",
+      "description": "Deterministic jitter peak-to-peak of N-UI jitter without Bounded Uncorrelated Jitter (Dj pp N-UI jitter without BUJ), where N varies by DDR5 speed grade (typically 1<N<4 to 1<N<6)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tTx_DQ_NUI_Rj_NoBUJ",
+    "entity_type": "parameter",
+    "aliases": [
+      "tTx_DQ_Rj_NUI_NoBUJ"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "tTx_DQ_NUI_Rj_NoBUJ",
+      "config_register": "",
+      "values": [
+        "max: tCK_NUI_Rj_NoBUJ + 0.002"
+      ],
+      "unit": "UI (RMS)",
+      "description": "Tx DQ Jitter Parameter: Random jitter (Rj) RMS value of N-UI jitter without Bounded Uncorrelated Jitter (BUJ). N range varies by speed grade (1<N<4 for DDR5-3200 to 6400, 1<N<6 for DDR5-6800 to 9200). Maximum value is 6 mUI RMS (Note 14).",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tTx_DQS2DQ",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tTx_DQS2DQ",
+      "config_register": "",
+      "values": [
+        "min: -0.100",
+        "max: 0.100"
+      ],
+      "unit": "UI",
+      "description": "Delay of any data lane relative to strobe lane, as measured at Tx output",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tTx_DQS_1UI_Dj_NoBUJ",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tTx_DQS_1UI_Dj_NoBUJ",
+      "config_register": "",
+      "values": [
+        "max: 0.150"
+      ],
+      "unit": "UI",
+      "description": "Dj pp Value of 1-UI Jitter without BUJ: Deterministic jitter peak-to-peak measurement on the Tx DQS signal over 1 unit interval without bounded uncorrelated jitter.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tTx_DQS_1UI_Rj_NoBUJ",
+    "entity_type": "parameter",
+    "aliases": [
+      "tTx_DQS_Rj_1UI_NoBUJ"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "tTx_DQS_1UI_Rj_NoBUJ",
+      "config_register": "",
+      "values": [
+        "max: tCK_1UI_Rj_NoBUJ + 0.002"
+      ],
+      "unit": "UI (RMS)",
+      "description": "Transmit DQS Random Jitter (Rj) RMS value measured over 1 Unit Interval (UI) without Bounded Uncorrelated Jitter (BUJ). Note 12: The maximum value can be 6 mUI RMS.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tTx_DQS_NUI_Dj_NoBUJ",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tTx_DQS_NUI_Dj_NoBUJ",
+      "config_register": "",
+      "values": [
+        "max: 0.150"
+      ],
+      "unit": "UI",
+      "description": "Deterministic jitter peak-to-peak value of N-UI Jitter without Bounded Uncorrelated Jitter (BUJ) on the Tx DQS signal, where N varies by speed grade (1<N<4 to 1<N<6).",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tTx_DQS_NUI_Rj_NoBUJ",
+    "entity_type": "parameter",
+    "aliases": [
+      "tTx_DQS_Rj_NUI_NoBUJ"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "tTx_DQS_NUI_Rj_NoBUJ",
+      "config_register": "",
+      "values": [
+        "max: tCK_NUI_Rj_NoBUJ + 0.002"
+      ],
+      "unit": "UI (RMS)",
+      "description": "Random jitter (Rj) RMS measurement on Transmit DQS signal over N unit intervals without Bounded Uncorrelated Jitter (BUJ), where N range varies by speed grade (1<N<4 for DDR5-3200 to 4800, 1<N<5 for DDR5-5200 to 6400, 1<N<6 for DDR5-6800 to 9200). Maximum value can be 6 mUI RMS.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tVrefCA_CS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tVrefCA_CS",
+      "config_register": "",
+      "values": [
+        "min: 3.5",
+        "max: 8"
+      ],
+      "unit": "nCK",
+      "description": "Time CS_n is held low to register VrefCA command",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tVrefCA_Delay",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tVrefCA_Delay",
+      "config_register": "",
+      "values": [
+        "min: tMRD"
+      ],
+      "unit": "nCK",
+      "description": "VrefCA command to any other valid command delay",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tVrefCS_CS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tVrefCS_CS",
+      "config_register": "",
+      "values": [
+        "min: 3.5",
+        "max: 8"
+      ],
+      "unit": "nCK",
+      "description": "Time CS_n is held low to register VrefCS command",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tVrefCS_Delay",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tVrefCS_Delay",
+      "config_register": "",
+      "values": [
+        "min: tMRD"
+      ],
+      "unit": "nCK",
+      "description": "VrefCS command to any other valid command delay",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWL_Pulse_Width",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWL_Pulse_Width",
+      "config_register": "",
+      "values": [
+        "min: 2"
+      ],
+      "unit": "tCK",
+      "description": "Width of the Write Leveling Internal Pulse",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWL_Write",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWL_Write",
+      "config_register": "",
+      "values": [
+        "min: max(CWL, last DQS differential toggle) + tWLO(max)+ 2nCK"
+      ],
+      "unit": "",
+      "description": "Write Leveling Write to subsequent command spacing",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWLO",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWLO",
+      "config_register": "",
+      "values": [
+        "max: 9.5"
+      ],
+      "unit": "ns",
+      "description": "Write leveling output",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWLPEN",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWLPEN",
+      "config_register": "",
+      "values": [
+        "max: 15"
+      ],
+      "unit": "ns",
+      "description": "Write Leveling Pulse Enable - Time from Write Leveling Training Enable MRW to when Internal Write Leveling Pulse logic level is valid",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWLS_H",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWLS/H",
+      "config_register": "",
+      "values": [
+        "min: -80",
+        "max: +80"
+      ],
+      "unit": "ps",
+      "description": "Write Leveling Setup/Hold Time",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWPRE2",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWPRE2",
+      "config_register": "",
+      "values": [
+        "min: 1.800"
+      ],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential WRITE Preamble (2tCK Preamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWPRE3",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWPRE3",
+      "config_register": "",
+      "values": [
+        "min: 2.700"
+      ],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential WRITE Preamble (3tCK Preamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWPRE4",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWPRE4",
+      "config_register": "",
+      "values": [],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential WRITE Preamble (4tCK Preamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWPRE_EN_2tck",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWPRE_EN_2tck",
+      "config_register": "",
+      "values": [
+        "min: 1.5"
+      ],
+      "unit": "tCK",
+      "description": "2-tck Write pre-amble enable window",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWPRE_EN_3tck",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWPRE_EN_3tck",
+      "config_register": "",
+      "values": [
+        "min: 2.5"
+      ],
+      "unit": "tCK",
+      "description": "3-tck Write pre-amble enable window",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWPRE_EN_4tck",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWPRE_EN_4tck",
+      "config_register": "",
+      "values": [
+        "min: 2.5"
+      ],
+      "unit": "tCK",
+      "description": "4-tck Write pre-amble enable window",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWPST05",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWPST0.5",
+      "config_register": "",
+      "values": [
+        "min: 0.45"
+      ],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential WRITE Postamble (0.5tCK Postamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWPST15",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWPST1.5",
+      "config_register": "",
+      "values": [],
+      "unit": "tCK(avg)",
+      "description": "DQS_t, DQS_c differential WRITE Postamble (1.5tCK Postamble)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWR_slr",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWR_slr",
+      "config_register": "",
+      "values": [
+        "min: 30"
+      ],
+      "unit": "ns",
+      "description": "Write recovery time in same logical rank",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWRAPDEN",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWRAPDEN",
+      "config_register": "",
+      "values": [
+        "min: CWL+WBL/2+WR+1"
+      ],
+      "unit": "nCK",
+      "description": "Write w/Auto Precharge command to Power-Down Entry command",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tWRPDEN",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWRPDEN",
+      "config_register": "",
+      "values": [
+        "min: CWL+WBL/2+WR+1"
+      ],
+      "unit": "nCK",
+      "description": "Write command to Power-Down Entry command",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "TxEW_DQ_SES_1UI",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "TxEW_DQ_SES_1UI",
+      "config_register": "",
+      "values": [
+        "min: 0.72"
+      ],
+      "unit": "UI",
+      "description": "Eye Width specified at the transmitter with a skew between DQ and DQS of 1UI",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "TxEW_DQ_SES_2UI",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "TxEW_DQ_SES_2UI",
+      "config_register": "",
+      "values": [
+        "min: 0.72"
+      ],
+      "unit": "UI",
+      "description": "Eye Width specified at the transmitter with a skew between DQ and DQS of 2UI",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "TxEW_DQ_SES_3UI",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "TxEW_DQ_SES_3UI",
+      "config_register": "",
+      "values": [
+        "min: 0.72"
+      ],
+      "unit": "UI",
+      "description": "Eye Width specified at the transmitter with a skew between DQ and DQS of 3UI",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "TxEW_DQ_SES_4UI",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "TxEW_DQ_SES_4UI",
+      "config_register": "",
+      "values": [
+        "min: 0.74"
+      ],
+      "unit": "UI",
+      "description": "Eye Width specified at the transmitter with a skew between DQ and DQS of 4UI",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "TxEW_DQ_SES_5UI",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "TxEW_DQ_SES_5UI",
+      "config_register": "",
+      "values": [],
+      "unit": "UI",
+      "description": "Eye Width specified at the transmitter with a skew between DQ and DQS of 5UI",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tXP",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tXP",
+      "config_register": "",
+      "values": [
+        "min: max(7.5ns, 8nCK)"
+      ],
+      "unit": "ns, nCK",
+      "description": "Power-Down Exit command to next valid command (excluding NT ODT commands when PDE with CA11=L)",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tXPR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tXPR",
+      "config_register": "",
+      "values": [
+        "min: tXS"
+      ],
+      "unit": "ns",
+      "description": "Minimum time from Exit Reset to first valid Configuration Command",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tXS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tXS",
+      "config_register": "",
+      "values": [
+        "min: tRFC1"
+      ],
+      "unit": "ns",
+      "description": "Exit Self-Refresh to next valid command NOT requiring a DLL",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tXS_3DS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tXS_3DS",
+      "config_register": "",
+      "values": [
+        "min: tRFC1_slr+10ns"
+      ],
+      "unit": "ns",
+      "description": "3DS exit Self-Refresh to next valid command NOT requiring a DLL",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tXS_DLL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tXS_DLL",
+      "config_register": "",
+      "values": [
+        "min: tDLLK"
+      ],
+      "unit": "ns",
+      "description": "Exit Self-Refresh to next valid command requiring a DLL",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tZQCAL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tZQCAL",
+      "config_register": "",
+      "values": [
+        "min: 1"
+      ],
+      "unit": "µs",
+      "description": "ZQ Calibration Time",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tZQLAT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tZQLAT",
+      "config_register": "",
+      "values": [
+        "min: max(30ns,8nCK)"
+      ],
+      "unit": "ns",
+      "description": "ZQ Calibration Latch Time",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "UIAVG",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "UIAVG",
+      "config_register": "",
+      "values": [
+        "min: 0.999* nominal",
+        "max: 1.001* nominal"
+      ],
+      "unit": "ps",
+      "description": "Average Unit Interval size for Rx/Tx timing and voltage validation, where f is the data rate",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VcIVW",
+    "entity_type": "parameter",
+    "aliases": [
+      "VciVW"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "VcIVW",
+      "config_register": "",
+      "values": [
+        "min: 140"
+      ],
+      "unit": "mV",
+      "description": "Rx Mask voltage peak-to-peak for CA (Command/Address) and CS (Chip Select) signals at the pin, including voltage and temperature drift. Must be centered around Vcent_CA(pin mid).",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VDD_Ramp_Down_SR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VDD_Ramp_Down_SR",
+      "config_register": "",
+      "values": [
+        "min: 0.1",
+        "max: 4.5"
+      ],
+      "unit": "V/ms",
+      "description": "VDD Rail Input Voltage Slew Rate during power-down",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VDD_Ramp_Up_SR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VDD_Ramp_Up_SR",
+      "config_register": "",
+      "values": [
+        "min: 0.1",
+        "max: 4.5"
+      ],
+      "unit": "V/ms",
+      "description": "VDD Rail Input Voltage Slew Rate during power-up",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VDDQ_Ramp_Down_SR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VDDQ_Ramp_Down_SR",
+      "config_register": "",
+      "values": [
+        "min: 0.1",
+        "max: 4.5"
+      ],
+      "unit": "V/ms",
+      "description": "VDDQ Rail Input Voltage Slew Rate during power-down",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VDDQ_Ramp_Up_SR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VDDQ_Ramp_Up_SR",
+      "config_register": "",
+      "values": [
+        "min: 0.1",
+        "max: 4.5"
+      ],
+      "unit": "V/ms",
+      "description": "VDDQ Rail Input Voltage Slew Rate during power-up",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VIHAC_RESET",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VIH(AC)_RESET",
+      "config_register": "",
+      "values": [
+        "min: 0.8*VDDQ",
+        "max: VDDQ"
+      ],
+      "unit": "V",
+      "description": "AC Input High Voltage for RESET_n signal",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VIHDC_RESET",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VIH(DC)_RESET",
+      "config_register": "",
+      "values": [
+        "min: 0.7*VDDQ",
+        "max: VDDQ"
+      ],
+      "unit": "V",
+      "description": "DC Input High Voltage for RESET_n signal",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VIHL_AC",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VIHL_AC",
+      "config_register": "",
+      "values": [
+        "min: 160"
+      ],
+      "unit": "mV",
+      "description": "CA Input Pulse Amplitude for Command/Address signals. This timing parameter does not have to be met when no transitions are occurring.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VILAC_RESET",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VIL(AC)_RESET",
+      "config_register": "",
+      "values": [
+        "min: VSS",
+        "max: 0.2*VDDQ"
+      ],
+      "unit": "V",
+      "description": "AC Input Low Voltage for RESET_n signal",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VILDC_RESET",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VIL(DC)_RESET",
+      "config_register": "",
+      "values": [
+        "min: VSS",
+        "max: 0.3*VDDQ"
+      ],
+      "unit": "V",
+      "description": "DC Input Low Voltage for RESET_n signal",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VPP_Ramp_Down_SR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VPP_Ramp_Down_SR",
+      "config_register": "",
+      "values": [
+        "min: 0.1",
+        "max: 4.5"
+      ],
+      "unit": "V/ms",
+      "description": "VPP Rail Input Voltage Slew Rate during power-down",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VPP_Ramp_Up_SR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VPP_Ramp_Up_SR",
+      "config_register": "",
+      "values": [
+        "min: 0.2",
+        "max: 5"
+      ],
+      "unit": "V/ms",
+      "description": "VPP Rail Input Voltage Slew Rate during power-up",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefCA_max",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefCA_max",
+      "config_register": "",
+      "values": [
+        "min: 97.5%"
+      ],
+      "unit": "VDDQ",
+      "description": "VrefCA Max operating point",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefCA_min",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefCA_min",
+      "config_register": "",
+      "values": [
+        "max: 35%"
+      ],
+      "unit": "VDDQ",
+      "description": "VrefCA Min operating point",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefCA_set_tol",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefCA_set_tol",
+      "config_register": "",
+      "values": [
+        "min: -1.625%",
+        "max: 1.625%"
+      ],
+      "unit": "VDDQ",
+      "description": "VrefCA Set Tolerance",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefCA_step",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefCA_step",
+      "config_register": "",
+      "values": [
+        "min: 0.41%",
+        "max: 0.59%"
+      ],
+      "unit": "VDDQ",
+      "description": "VrefCA Stepsize",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefCA_time",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefCA_time",
+      "config_register": "",
+      "values": [
+        "max: 300"
+      ],
+      "unit": "ns",
+      "description": "VrefCA Step Time",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefCA_val_tol",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefCA_val_tol",
+      "config_register": "",
+      "values": [
+        "min: -0.15%",
+        "max: 0.15%"
+      ],
+      "unit": "VDDQ",
+      "description": "VrefCA Valid Tolerance",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefCS_max",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefCS_max",
+      "config_register": "",
+      "values": [
+        "min: 97.5%"
+      ],
+      "unit": "VDDQ",
+      "description": "VrefCS Max operating point",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefCS_min",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefCS_min",
+      "config_register": "",
+      "values": [
+        "max: 35%"
+      ],
+      "unit": "VDDQ",
+      "description": "VrefCS Min operating point",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefCS_set_tol",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefCS_set_tol",
+      "config_register": "",
+      "values": [
+        "min: -1.625%",
+        "max: 1.625%"
+      ],
+      "unit": "VDDQ",
+      "description": "VrefCS Set Tolerance",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefCS_step",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefCS_step",
+      "config_register": "",
+      "values": [
+        "min: 0.41%",
+        "max: 0.59%"
+      ],
+      "unit": "VDDQ",
+      "description": "VrefCS Stepsize",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefCS_time",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefCS_time",
+      "config_register": "",
+      "values": [
+        "max: 300"
+      ],
+      "unit": "ns",
+      "description": "VrefCS Step Time",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VrefCS_val_tol",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "VrefCS_val_tol",
+      "config_register": "",
+      "values": [
+        "min: -0.15%",
+        "max: 0.15%"
+      ],
+      "unit": "VDDQ",
+      "description": "VrefCS Valid Tolerance",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "WL_ADJ_end",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "WL_ADJ_end",
+      "config_register": "",
+      "values": [
+        "min: 1.25"
+      ],
+      "unit": "tCK",
+      "description": "Offset that the host applies to the DQS_t/DQS_c timing after final phase alignment to the rising edge of the Write Leveling Internal Pulse. This will center the Write Leveling Internal Pulse rising edge within the preamble window.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "WL_ADJ_start",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "WL_ADJ_start",
+      "config_register": "",
+      "values": [
+        "min: -0.75"
+      ],
+      "unit": "tCK",
+      "description": "Offset that the host applies to the DQS_t/DQS_c timing just after external Write Leveling alignment to Write Latency and prior the internal cycle alignment training.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Write_Recovery_Time",
+    "entity_type": "parameter",
+    "aliases": [
+      "tWR"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "Write Recovery Time",
+      "config_register": "",
+      "values": [
+        "min: 30",
+        "max: 30"
+      ],
+      "unit": "ns",
+      "description": "Write Recovery timing parameter - defines the minimum time required after a write command before a precharge command can be issued",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRx_DQ_tMargin_DQS_DCD",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRx_DQ_tMargin_DQS_DCD",
+      "config_register": "",
+      "values": [
+        "max: 0.06"
+      ],
+      "unit": "UI",
+      "description": "Degradation of timing width compared to tRx_DQ_tMargin with DCD injection in the forwarded strobe DQS. This represents the magnitude of degradation for any data lane using repetitive no ISI patterns, measured at BER=E-9.",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRx_DQ_tMargin_DQS_DCD_Rj",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRx_DQ_tMargin_DQS_DCD_Rj",
+      "config_register": "",
+      "values": [
+        "max: 0.15"
+      ],
+      "unit": "UI",
+      "description": "Magnitude of degradation of DQ timing width for any data lane using repetitive no ISI patterns, with both DCD (Duty Cycle Distortion) and Rj (Random Jitter) injection in forwarded strobe DQS, measured at BER=E-9 compared to tRx_DQ_tMargin",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRx_DQ_tMargin_DQS_Rj",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRx_DQ_tMargin_DQS_Rj",
+      "config_register": "",
+      "values": [
+        "max: 0.09"
+      ],
+      "unit": "UI",
+      "description": "Magnitude of degradation of timing width for any data lane using repetitive no ISI patterns with only Rj injection in forwarded strobe DQS, measured at BER=E-9, compared to tRx_DQ_tMargin",
+      "default_value": ""
+    },
+    "sampleable": false
+  }
+]

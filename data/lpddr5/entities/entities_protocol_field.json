@@ -1,0 +1,324 @@
+[
+  {
+    "name": "BA",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "BA0",
+      "BA1",
+      "BA2",
+      "BA3"
+    ],
+    "attributes": {
+      "name": "BA",
+      "category": "address_field",
+      "bit_width": 4,
+      "description": "Bank address field (BA3:BA0). Selects one of up to 16 banks depending on bank organization mode. In BG mode BA3:BA2 are repurposed as BG1:BG0. Carried on CA[3:0] during the F1 phase of row/column commands."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "BG",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "BG0",
+      "BG1"
+    ],
+    "attributes": {
+      "name": "BG",
+      "category": "address_field",
+      "bit_width": 2,
+      "description": "Bank group address field (BG1:BG0). Selects one of up to 4 bank groups in BG mode. Mapped to CA2/CA3 during the F1 phase, overlapping with BA2/BA3 positions used in other bank modes."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "B4",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "B4"
+    ],
+    "attributes": {
+      "name": "B4",
+      "category": "address_field",
+      "bit_width": 1,
+      "description": "Extra bank address bit used in 8B mode to extend bank selection beyond BA[3:0]. Carried on CA3 during the F1 phase of column commands in 8B mode."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "column",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "C0",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "attributes": {
+      "name": "column",
+      "category": "address_field",
+      "bit_width": 6,
+      "description": "Column address field (C5:C0). Specifies the starting column for a burst read or write. C0 is carried on CA3 during R1; C1-C5 are carried on CA4-CA6 during F1 (C1/C2) and CA3-CA6 during R1 (C3-C5)."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "row",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "R0",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R17"
+    ],
+    "attributes": {
+      "name": "row",
+      "category": "address_field",
+      "bit_width": 18,
+      "description": "Row address field (R17:R0). Specifies the row to activate. Split across two CK edges: R17:R14 on CA3-CA6 during ACT-1 R1, R13:R11 on CA4-CA6 during ACT-1 F1 (BG/16B/8B), and R10:R0 on CA0-CA6 during ACT-2."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MA",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "MA0",
+      "MA1",
+      "MA2",
+      "MA3",
+      "MA4",
+      "MA5",
+      "MA6"
+    ],
+    "attributes": {
+      "name": "MA",
+      "category": "control_field",
+      "bit_width": 7,
+      "description": "Mode register address field (MA6:MA0). Specifies which mode register (MR0-MR127) is targeted by an MRW or MRR command. Carried on CA0-CA6 during the F1 phase."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "OP",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "OP0",
+      "OP1",
+      "OP2",
+      "OP3",
+      "OP4",
+      "OP5",
+      "OP6",
+      "OP7"
+    ],
+    "attributes": {
+      "name": "OP",
+      "category": "control_field",
+      "bit_width": 8,
+      "description": "Operand field (OP7:OP0). Used in MRW-2 to carry the 8-bit data written to a mode register, and in MPC to carry the 8-bit opcode selecting the multi-purpose command operation. OP7 is on CA6 during R1; OP6:OP0 are on CA6:CA0 during F1."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "AP",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "AP"
+    ],
+    "attributes": {
+      "name": "AP",
+      "category": "control_field",
+      "bit_width": 1,
+      "description": "Auto-Precharge flag for the Read command."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "AB",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "AB"
+    ],
+    "attributes": {
+      "name": "AB",
+      "category": "control_field",
+      "bit_width": 1,
+      "description": "All-Banks flag. When set high (H), the command (e.g. PRE, REF) applies to all banks simultaneously rather than a single bank. Carried on CA6 during the F1 phase."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "SB",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "SB0"
+    ],
+    "attributes": {
+      "name": "SB",
+      "category": "address_field",
+      "bit_width": 1,
+      "description": "Single-bank select bit (SB0). Used in per-bank refresh (REFpb) and related commands to identify the specific bank being targeted when AB=L."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "DC",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "DC0",
+      "DC1",
+      "DC2",
+      "DC3"
+    ],
+    "attributes": {
+      "name": "DC",
+      "category": "control_field",
+      "bit_width": 4,
+      "description": "Delay count field (DC3:DC0) in the CAS command. Encodes the number of additional CK cycles to delay before the subsequent read or write command is issued. Carried on CA0-CA3 during the F1 phase of CAS."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "WS_WR",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "WS_WR"
+    ],
+    "attributes": {
+      "name": "WS_WR",
+      "category": "control_field",
+      "bit_width": 1,
+      "description": "WCK Sync for Write flag. When set high in the CAS command, signals that WCK synchronization is required before the subsequent WRITE command. Carried on CA4 during the R1 phase of CAS."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "WS_RD",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "WS_R/D"
+    ],
+    "attributes": {
+      "name": "WS_RD",
+      "category": "control_field",
+      "bit_width": 1,
+      "description": "WCK Sync for Read/Data flag. When set high in the CAS command, signals that WCK synchronization is required before the subsequent READ command or data transfer. Carried on CA5 during the R1 phase of CAS."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "WS_FS",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "WS_FS"
+    ],
+    "attributes": {
+      "name": "WS_FS",
+      "category": "control_field",
+      "bit_width": 1,
+      "description": "WCK Sync for Frequency Switch flag. When set high in the CAS command, signals that WCK synchronization is required for a frequency set point switch. Carried on CA6 during the R1 phase of CAS."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "WRX",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "WRX"
+    ],
+    "attributes": {
+      "name": "WRX",
+      "category": "control_field",
+      "bit_width": 1,
+      "description": "Write-X enable flag in the CAS command. When set high, enables the Write-X function for the subsequent write operation. Carried on CA4 during the F1 phase of CAS."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "WXSA",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "WXSA"
+    ],
+    "attributes": {
+      "name": "WXSA",
+      "category": "control_field",
+      "bit_width": 1,
+      "description": "Write-X Set A select flag in the CAS command. Selects Write-X set A data pattern when WRX is enabled. Carried on CA5 during the F1 phase of CAS."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "WXSB",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "WXSB"
+    ],
+    "attributes": {
+      "name": "WXSB",
+      "category": "control_field",
+      "bit_width": 1,
+      "description": "Write-X Set B select flag in the CAS command. Selects Write-X set B data pattern when WRX is enabled. Carried on CA6 during the F1 phase of CAS."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "B3",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "B3"
+    ],
+    "attributes": {
+      "name": "B3",
+      "category": "address_field",
+      "bit_width": 1,
+      "description": "Bank address bit B3 in the CAS command. Used as the third bank address bit in certain configurations. Carried on CA6 during the F1 phase of CAS."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "DSM",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "DSM"
+    ],
+    "attributes": {
+      "name": "DSM",
+      "category": "control_field",
+      "bit_width": 1,
+      "description": "Deep Sleep Mode flag. Used in Self Refresh Entry (SRE) command to indicate entry into deep sleep mode rather than standard self refresh. Carried on a CA pin during the F1 phase of SRE."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PD",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "PD"
+    ],
+    "attributes": {
+      "name": "PD",
+      "category": "control_field",
+      "bit_width": 1,
+      "description": "Power-Down flag. Used in Self Refresh Exit (SRX) or related commands to indicate power-down state transitions. Carried on a CA pin during the relevant command phase."
+    },
+    "sampleable": true
+  }
+]

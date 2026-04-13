@@ -1,0 +1,26 @@
+{
+  "spec": "Read Link ECC: MR22 OP[7:6] and DBI RD MR3 OP[7] are mutually exclusive.",
+  "entities": [
+    {
+      "name": "MR22_OP_7_6",
+      "entity_type": "mode_register"
+    },
+    {
+      "name": "MR3_OP_7",
+      "entity_type": "mode_register"
+    }
+    
+  ],
+  "page": 269,
+  "checkpoints": [
+    {
+      "checkpoint": "check that MR22 OP[7:6] and MR3 OP[7] are mutually exclusive",
+      "relation_type": "exclusion"
+    }
+  ],
+  "relevant_chunks":
+  {
+    "mr3":"Table 68 — MR3 Definition | Function | Register Type | Operand | Data | Notes | PDDS (Pull-Down Drive Strength) | Read/Write | OP[2:0] | 000<sub>B</sub>: RFU, 001<sub>B</sub>: RZQ/1, 010<sub>B</sub>: RZQ/2, 011<sub>B</sub>: RZQ/3, 100<sub>B</sub>: RZQ/4, 101<sub>B</sub>: RZQ/5, 110<sub>B</sub>: RZQ/6 (default), 111<sub>B</sub>: Reserved | 1,2,3 | BK/BG ORG (Bank/Bank Group Organization) | Read/Write | OP[4:3] | 00<sub>B</sub>: BG Mode, 01<sub>B</sub>: 8B Mode, 10<sub>B</sub>: 16B Mode, 11<sub>B</sub>: Reserved | 2,3,5,6 | WLS (Write Latency Set) | Read/Write | OP | 0<sub>B</sub>: Write Latency Set “A” (default), 1<sub>B</sub>: Write Latency Set “B” | 2,3 | DBI-RD (DBI-Read select) | Read/Write | OP | 0<sub>B</sub>: Disabled (default), 1<sub>B</sub>: Read DBI-DC Enabled | 2,3 | DBI-WR (DBI-Write select) | Read/Write | OP | 0<sub>B</sub>: Disabled (default), 1<sub>B</sub>: Write DBI-DC Enabled | 2,3,4",
+    "mr22": "Table 109 — MR22 Definition | Function | Register Type | Operand | Data | Notes | WECC (Write link ECC Control) | Write-only | OP[5:4] | 00<sub>B</sub>: Write link ECC disable (default), 01<sub>B</sub>: Write link ECC enable, 10<sub>B</sub>: Reserved, 11<sub>B</sub>: Reserved | 1,2 | RECC (Read link ECC Control) | Write-only | OP[7:6] | 00<sub>B</sub>: Read link ECC disable (default), 01<sub>B</sub>: Read link ECC enable, 10<sub>B</sub>: Reserved, 11<sub>B</sub>: Reserved | 1,2"
+  }
+}

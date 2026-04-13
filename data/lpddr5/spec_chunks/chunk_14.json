@@ -1,0 +1,64 @@
+{
+    "spec": "During Read/Write-based WCK-RDQS_t training, the following commands are prohibited to simplify the training procedure. \nRead FIFO (RFF)\nWrite FIFO (WFF)\nMasked Write (MWR)\nCAS_Write Data Copy (WDC)\nCAS_Write X (WRX)\nRead DQ Calibration (RDC)",
+    "entities": [
+        {
+            "name": "RFF",
+            "entity_type": "command"
+        },
+        {
+            "name": "RDC",
+            "entity_type": "command"
+        },
+        {
+            "name": "WFF",
+            "entity_type": "command"
+        },
+        {
+            "name": "MWR",
+            "entity_type": "command"
+        },
+        {
+            "name": "CAS",
+            "entity_type": "command"
+        },
+        {
+            "name": "WRX",
+            "entity_type": "protocol_field"
+        },
+        {
+            "name": "rdqstfe",
+            "entity_type": "mode"
+        }
+    ],
+    "page": 123,
+    "checkpoints": [
+        {
+            "checkpoint": "check that MWR is prohibited during Read/Write-based WCK-RDQS_t training.",
+            "relation_type": "exclusion"
+        },
+        {
+            "checkpoint": "check that RDC is prohibited during Read/Write-based WCK-RDQS_t training.",
+            "relation_type": "exclusion"
+        },
+        {
+            "checkpoint": "check that RFF is prohibited during Read/Write-based WCK-RDQS_t training.",
+            "relation_type": "exclusion"
+        },
+        {
+            "checkpoint": "check that WFF is prohibited during Read/Write-based WCK-RDQS_t training.",
+            "relation_type": "exclusion"
+        },
+        {
+            "checkpoint": "check that CAS is prohibited during Read/Write-based WCK-RDQS_t training.",
+            "relation_type": "exclusion"
+        },
+        {
+            "checkpoint": "check that CAS-WRX is prohibited during Read/Write-based WCK-RDQS_t training.",
+            "relation_type": "exclusion"
+        }
+    ],
+     "relevant_chunks": {
+        "mr26": "markdown\n**Table 119 — MR26 Definition**\n\n| Function | Register Type | Operand | Data | Notes |\n| :--- | :--- | :--- | :--- | :--- |\n| DCM_Start/Stop | Write-only | OP[0] | 0<sub>B</sub>: Stop (default)<br>1<sub>B</sub>: Start | |\n| Flip inputs to cancel offset(DCM_Flip) | Write-only | OP[1] | 0<sub>B</sub>: No flip (default)<br>1<sub>B</sub>: Flip | |\n| Duty cycle result for lower byte when DCM Flip=0 (DCML0) | Read-only | OP[2] | 0<sub>B</sub>: High duty cycle < 50% for lower byte<br>1<sub>B</sub>: High duty cycle ≥ 50% for lower byte | |\n| Duty cycle result for lower byte when DCM Flip=1 (DCML1) | Read-only | OP[3] | 0<sub>B</sub>: High duty cycle < 50% for lower byte<br>1<sub>B</sub>: High duty cycle ≥ 50% for lower byte | |\n| Duty cycle result for upper byte when DCM Flip=0 (DCMU0) | Read-only | OP[4] | 0<sub>B</sub>: High duty cycle < 50% for upper byte<br>1<sub>B</sub>: High duty cycle ≥ 50% for upper byte | |\n| Duty cycle result for upper byte when DCM Flip=1 (DCMU1) | Read-only | OP[5] | 0<sub>B</sub>: High duty cycle < 50% for upper byte<br>1<sub>B</sub>: High duty cycle ≥ 50% for upper byte | |\n| RD/WR-based WCK-RDQS_t Training mode support (RDQSTFS) | Read-only | OP[6] | 0<sub>B</sub>: SDRAM does not support RD/WR-based WCK-RDQS_t Training mode<br>1<sub>B</sub>: SDRAM supports RD/WR-based WCK-RDQS_t Training mode | |\n| RD/WR-based WCK-RDQS_t Training mode Enable (RDQSTFE) | Write-only | OP[7] | 0<sub>B</sub>: SDRAM does not support RD/WR-based WCK-RDQS_t Training Disable (Default)<br>1<sub>B</sub>: SDRAM supports RD/WR-based WCK-RDQS_t Training Enable | |\n",
+        "command_truth_table": "| SDRAM COMMAND | BK ORG (BG, 16B, 8B) | CS | CA0 | CA1 | CA2 | CA3 | CA4 | CA5 | CA6 | CK_t edge | Notes |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| DESELECT (DES) | Any | L<br>X | X<br>X | X<br>X | X<br>X | X<br>X | X<br>X | X<br>X | X<br>X | R1<br>F1 | 1, 2 |\n| NO OPERATION (NOP) | Any | H<br>X | L<br>X | L<br>X | L<br>X | L<br>X | L<br>X | L<br>X | L<br>X | R1<br>F1 | 1, 2 |\n| POWER DOWN ENTRY (PDE) | Any | H<br>L | L<br>X | L<br>X | L<br>X | L<br>X | L<br>X | L<br>X | H<br>X | R1<br>R2 | 1, 2, 12 |\n| ACTIVATE-1 (ACT-1) | Any<br>BG<br>16B<br>8B | H<br>X<br>X<br>X | H<br>BA0<br>BA0<br>BA0 | H<br>BA1<br>BA1<br>BA1 | H<br>BG0<br>BA2<br>BA2 | R14<br>BG1<br>BA3<br>V | R15<br>R11<br>R11<br>R11 | R16<br>R12<br>R12<br>R12 | R17<br>R13<br>R13<br>R13 | R1<br>F1<br>F1<br>F1 | 1, 2, 3, 4 |\n| ACTIVATE-2 (ACT-2) | Any | H<br>X | H<br>R0 | H<br>R1 | L<br>R2 | R7<br>R3 | R8<br>R4 | R9<br>R5 | R10<br>R6 | R1<br>F1 | 1, 2, 4 |\n| PRECHARGE (PRE) (Per Bank, All Banks) | Any<br>BG<br>16B<br>8B | H<br>X<br>X<br>X | L<br>BA0<br>BA0<br>BA0 | L<br>BA1<br>BA1<br>BA1 | L<br>BG0<br>BA2<br>BA2 | H<br>BG1<br>BA3<br>V | H<br>V<br>V<br>V | H<br>V<br>V<br>V | H<br>AB<br>AB<br>AB | R1<br>F1<br>F1<br>F1 | 1, 2, 3, 5 |\n| PRECHARGE (PRE) (Per Bank, w/o address sample) | Any<br>BG<br>16B | H<br>X<br>X | L<br>BA0<br>BA0 | L<br>BA1<br>BA1 | L<br>BG0<br>BA2 | H<br>BG1<br>BA3 | H<br>V<br>V | H<br>L<br>L | H<br>L<br>L | R1<br>F1<br>F1 | 1, 2, 3, 14 |\n| PRECHARGE (PRE) (Per Bank, w/ address sample) | Any<br>BG<br>16B | H<br>X<br>X | L<br>BA0<br>BA0 | L<br>BA1<br>BA1 | L<br>BG0<br>BA2 | H<br>BG1<br>BA3 | H<br>V<br>V | H<br>H<br>H | H<br>L<br>L | R1<br>F1<br>F1 | 1, 2, 3, 15 |\n| REFRESH (REF) (Per Bank, All Banks) | Any<br>BG<br>16B<br>8B | H<br>X<br>X<br>X | L<br>BA0<br>BA0<br>BA0 | L<br>BA1<br>BA1<br>BA1 | L<br>BG0<br>BA2<br>BA2 | H<br>L<br>L<br>L | H<br>V<br>V<br>V | H<br>V<br>V<br>V | L<br>AB<br>AB<br>AB | R1<br>F1<br>F1<br>F1 | 1, 2, 3, 5 |\n| RFMab/pb | Any<br>BG<br>16B<br>8B | H<br>X<br>X<br>X | L<br>BA0<br>BA0<br>BA0 | L<br>BA1<br>BA1<br>BA1 | L<br>BG0<br>BA2<br>BA2 | H<br>H<br>H<br>H | H<br>SB0<br>SB0<br>V | H<br>L<br>L<br>L | L<br>AB<br>AB<br>AB | R1<br>F1<br>F1<br>F1 | 1, 2, 3, 5, 16 |\n| DRFMpb | Any<br>BG<br>16B | H<br>X<br>X | L<br>BA0<br>BA0 | L<br>BA1<br>BA1 | L<br>BG0<br>BA2 | H<br>H<br>H | H<br>BG1<br>BA3 | H<br>H<br>H | L<br>L<br>L | R1<br>F1<br>F1 | 1, 3 |\n| MASK WRITE (MWR) | Any<br>BG<br>16B<br>8B | H<br>X<br>X<br>X | L<br>BA0<br>BA0<br>BA0 | H<br>BA1<br>BA1<br>BA1 | L<br>BG0<br>BA2<br>BA2 | C0<br>BG1<br>BA3<br>V | C3<br>C1<br>C1<br>C1 | C4<br>C2<br>C2<br>C2 | C5<br>AP<br>AP<br>AP | R1<br>F1<br>F1<br>F1 | 1, 2, 3, 6, 7 |\n| WRITE (WR16 or WR) | Any<br>BG<br>16B<br>8B | H<br>X<br>X<br>X | L<br>BA0<br>BA0<br>BA0 | H<br>BA1<br>BA1<br>BA1 | H<br>BG0<br>BA2<br>BA2 | C0<br>BG1<br>BA3<br>V | C3<br>C1<br>C1<br>C1 | C4<br>C2<br>C2<br>C2 | C5<br>AP<br>AP<br>AP | R1<br>F1<br>F1<br>F1 | 1, 2, 3, 6, 7, 8 |\n| WRITE32 (WR32) | BG/16B<br>BG<br>16B | H<br>X<br>X | L<br>BA0<br>BA0 | L<br>BA1<br>BA1 | H<br>BG0<br>BA2 | L<br>BG1<br>BA3 | C3<br>C1<br>C1 | C4<br>C2<br>C2 | C5<br>AP<br>AP | R1<br>F1<br>F1 | 1, 2, 3, 6, 7, 8 |\n| READ (RD16 or RD) | Any<br>BG<br>16B<br>8B | H<br>X<br>X<br>X | H<br>BA0<br>BA0<br>BA0 | L<br>BA1<br>BA1<br>BA1 | L<br>BG0<br>BA2<br>BA2 | C0<br>BG1<br>BA3<br>B4 | C3<br>C1<br>C1<br>C1 | C4<br>C2<br>C2<br>C2 | C5<br>AP<br>AP<br>AP | R1<br>F1<br>F1<br>F1 | 1, 2, 3, 6, 7, 10, 11 |\n| READ32 (RD32) | BG/16B<br>BG<br>16B | H<br>X<br>X | H<br>BA0<br>BA0 | L<br>BA1<br>BA1 | H<br>BG0<br>BA2 | C0<br>BG1<br>BA3 | C3<br>C1<br>C1 | C4<br>C2<br>C2 | C5<br>AP<br>AP | R1<br>F1<br>F1 | 1, 2, 3, 6, 7, 10, 11 |\n| CAS | Any | H<br>X | L<br>DC0 | L<br>DC1 | H<br>DC2 | H<br>DC3 | WS_WR<br>WRX | WS_RD<br>WXSA | WS_FS<br>WXSB/B3 | R1<br>F1 | 1, 2, 7, 13 |\n| MULTI PURPOSE COMMAND (MPC) | Any | H<br>X | L<br>OP0 | L<br>OP1 | L<br>OP2 | L<br>OP3 | H<br>OP4 | H<br>OP5 | OP7<br>OP6 | R1<br>F1 | 1, 2 |\n| SELF REFRESH ENTRY (SRE) | Any | H<br>X | L<br>V | L<br>V | L<br>V | H<br>V | L<br>V | H<br>DSM | H<br>PD | R1<br>F1 | 1, 2, 9 |\n| SELF REFRESH EXIT (SRX) | Any | H<br>X | L<br>V | L<br>V | L<br>V | H<br>V | L<br>V | H<br>V | L<br>V | R1<br>F1 | 1, 2 |\n| MODE REGISTER WRITE-1 (MRW-1) | Any | H<br>X | L<br>MA0 | L<br>MA1 | L<br>MA2 | H<br>MA3 | H<br>MA4 | L<br>MA5 | H<br>MA6 | R1<br>F1 | 1, 2 |\n| MODE REGISTER WRITE-2 (MRW-2) | Any | H<br>X | L<br>OP0 | L<br>OP1 | L<br>OP2 | H<br>OP3 | L<br>OP4 | L<br>OP5 | OP7<br>OP6 | R1<br>F1 | 1, 2 |\n| MODE REGISTER READ (MRR) | Any | H<br>X | L<br>MA0 | L<br>MA1 | L<br>MA2 | H<br>MA3 | H<br>MA4 | L<br>MA5 | L<br>MA6 | R1<br>F1 | 1, 2 |\n| WRITE FIFO (WFF) | Any | H<br>X | L<br>L | L<br>L | L<br>L | L<br>L | L<br>L | H<br>L | H<br>L | R1<br>F1 | 1, 2 |\n| READ FIFO (RFF) | Any | H<br>X | L<br>L | L<br>L | L<br>L | L<br>L | L<br>L | H<br>L | L<br>L | R1<br>F1 | 1, 2 |\n| READ DQ CALIBRATION (RDC) | Any | H<br>X | L<br>L | L<br>L | L<br>L | L<br>L | L<br>L | L<br>L | H<br>L | R1<br>F1 | 1, 2 |"
+    }
+}

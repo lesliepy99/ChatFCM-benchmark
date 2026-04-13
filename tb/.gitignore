@@ -1,0 +1,11 @@
+__pycache__
+.claude
+test.json
+*.pyc
+output/*
+vcs_env/
+cov_report
+coverage.vdb
+csrc
+simv.daidir
+simv

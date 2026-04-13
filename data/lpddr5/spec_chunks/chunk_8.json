@@ -1,0 +1,24 @@
+{
+  "spec": "Setting the ZQ Reset MR bit resets the output impedance calibration to a default accuracy of ±30% across process, voltage, and temperature. The ZQ Reset command is executed by writing MR28-OP[0] = 1b. The ZQ Reset command will also reset the ZQ Stop MR28 OP[1] and ZQUF MR4 OP[5] bits to 0.",
+  "entities": [
+    {
+      "name": "zq_reset",
+      "entity_type": "mode"
+    },
+    {
+      "name": "MR4_OP_5",
+      "entity_type": "mode_register"
+    },
+    {
+      "name": "MR28_OP_1",
+      "entity_type": "mode_register"
+    }
+  ],
+  "page": 47,
+  "checkpoints": [
+    {
+      "checkpoint": "The ZQ Reset command will also reset the ZQ Stop MR28_OP_1 and ZQUF MR4_OP_5 bits to 0. ",
+      "relation_type": "implication"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "spec": "The LPDDR5 SDRAM supports two Command Bus Training modes and their feature is as follows. CBT mode is selected by MR13 OP[6] ( CBT mode1: MR13 OP[6] = 0B, CBT mode2: MR13 OP[6] =1B )",
+  "entities": [
+    {
+      "name": "MR13_OP_6",
+      "entity_type": "mode_register"
+    }
+  ],
+  "page": 54,
+  "checkpoints": [
+    {
+      "checkpoint": "check MR13_OP_6 = 0B implies CBT mode1, and MR13_OP_6 =1B implies CBT mode2.",
+      "relation_type": "enumeration"
+    }
+  ],
+  "relevant_chunks": {
+        "MR_13": "**Table 89 — MR13 Definition**\n\n| Function | Register Type | Operand | Data | Notes |\n| :--- | :--- | :--- | :--- | :--- |\n| Thermal Offset | Write-only | OP[1:0] | 00<sub>B</sub>: No offset, 0~5 °C gradient (default)<br>01<sub>B</sub>: 5°C offset, 5~10 °C gradient<br>10<sub>B</sub>: 10°C offset, 10~15 °C gradient<br>11<sub>B</sub>: Reserved | |\n| VRO<br>(VREF Output) | Write-only | OP[2] | 0<sub>B</sub>: Normal operation (default)<br>1<sub>B</sub>: Output the VREF(CA) and VREF(DQ)<br>values on DQ bits | 1 |\n| DMI I/O Control<br>(DMI input/output behavior<br>control Mode) | Write-only | OP[4] | 0<sub>B</sub>: DMI Output behavior follows MR setting<br>Read DBI, Read Link ECC and Read Data<br>Copy (default)<br>1<sub>B</sub>: DMI outputs a valid data, if Read FIFO<br>Command and Read DQ Calibration<br>Command is issued when Data Mask and/or<br>Write DBI are enabled even though Read<br>DBI, Read Link ECC and Read Data Copy<br>are disabled | 6 |\n| DMD<br>(Data Mask Disable) | Write-only | OP[5] | 0<sub>B</sub>: Data Mask Operation Enabled (default)<br>1<sub>B</sub>: Data Mask Operation Disabled | 5 |\n| CBT Mode | Write-only | OP[6] | 0<sub>B</sub>: CBT Training Mode 1 (default)<br>1<sub>B</sub>: CBT Training Mode 2 | |\n| Dual VDD2 | Write-only | OP[7] | 0<sub>B</sub>: Dual VDD2 rail (1.05 V and 0.9 V) used<br>(default)<br>1<sub>B</sub>: Single 1.05 V VDD2 rail used | 2,3,4 |\n\nNOTE 1: When set, the LPDDR5-SDRAM will output the VREF(CA) and VREF(DQ) voltages on DQ pins. Only the \"active\" frequency-set-point, as defined by MR16 OP[3:2], will be output on the DQ pins. This function allows an external test system to measure the internal VREF levels and its accuracy is guaranteed at or less than 25 °C. The DQ pins used for VREF output are vendor specific.\nNOTE 2: LPDDR5 SDRAM may be powered up / initialized/ reset using either a single or dual VDD2 configuration regardless of the OP[7] setting. OP[7] shall be set based on the VDD2 configuration during initialization before normal operation. It is illegal to change OP[7] setting during normal operation. See Section “4.1.1 Voltage Ramp and Device Initialization” for additional information.\nNOTE 3: In the single VDD2 configuration (1.05V), the same voltage shall be supplied to all VDD2L and VDD2H balls.\nNOTE 4: When enabled (OP[7]=1<sub>B</sub>), MR19 OP[1:0] setting is ignored, and DRAM operates in High Speed mode.\nNOTE 5: When enabled (OP[5]=0<sub>B</sub>) data masking is enabled for the device. When disabled (OP[5]=1<sub>B</sub>), masked write command is illegal. See 7.4.9 Data Mask (DM) and Data Bus Inversion (DBI-DC) Function.\nNOTE 6: DMI I/O Control: MR13 OP[4]=1<sub>B</sub> is optional. Refer to vendor's data sheet. The feature of DMI input/output behavior control Mode is defined at Read DQ Calibration and WCK - DQ (FIFO) training section."
+    }
+}

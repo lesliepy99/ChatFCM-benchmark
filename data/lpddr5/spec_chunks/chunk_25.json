@@ -1,0 +1,23 @@
+{
+  "spec": "The length and type of RDQS pre-amble can be determined by MR10 OP[5:4] and OP[1].",
+  "entities": [
+    {
+      "name": "MR10_OP_5_4",
+      "entity_type": "mode_register"
+    },
+    {
+      "name": "MR10_OP_1",
+      "entity_type": "mode_register"
+    }
+  ],
+  "page": 260,
+  "checkpoints": [
+    {
+      "checkpoint": "check that the length and type of RDQS pre-amble are determined by MR10_OP_5_4 and OP[1] according to the specification",
+      "relation_type": "enumeration"
+    }
+  ],
+       "relevant_chunks": {
+        "mr10": "Table 82 — MR10 Definition | Function | Register Type | Operand | Data | Notes | RDQS Post-amble mode | Write-only | OP | 0<sub>B</sub>: Toggle Mode (default), 1<sub>B</sub>: Static Mode | 1,2,3 | RDQS PRE-2 (RD Pre-amble Length) | Write-only | OP | 0<sub>B</sub>: Follow MR10 OP[5:4] (default), 1<sub>B</sub>: Ignore MR10 OP[5:4], and Static : tRDQS_PRE+2*tWCK, Toggle : 2*tWCK | 1,2,3,6,8 | WCK PST (WCK Post-amble Length) | Write-only | OP[3:2] | 00<sub>B</sub>: 2.5*tWCK (default), 01<sub>B</sub>: 4.5*tWCK, 10<sub>B</sub>: 6.5*tWCK, 11<sub>B</sub>: Reserved | 1,2,3,4,5 | RDQS PRE-1 (RD Pre-amble Length) | Write-only | OP[5:4] | 00<sub>B</sub>: Static:4*tWCK,Toggle:0 (Default), 01<sub>B</sub>: Static:2*tWCK,Toggle:2*tWCK, 10<sub>B</sub>: Static:0,Toggle:4*tWCK, 11<sub>B</sub>: Static:tRDQS_PRE, Toggle:4*tWCK | 1,2,3,6,7 | RDQS PST (RD Post-amble Length) | Write-only | OP[7:6] | 00<sub>B</sub>: 0.5*tWCK (Default), 01<sub>B</sub>: 2.5*tWCK, 10<sub>B</sub>: 4.5*tWCK, 11<sub>B</sub>: Reserved | 1,2,3,4 |"
+    }
+}

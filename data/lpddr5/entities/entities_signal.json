@@ -1,0 +1,169 @@
+[
+  {
+    "name": "CK_t",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "CK_t",
+      "direction": "input",
+      "width": 1,
+      "description": "Positive differential clock input. All Double Data Rate (DDR) Command/Address inputs are sampled on both crossing points of CK_t and CK_c. Single Data Rate (SDR) inputs, like CS, are sampled on the crossing point that is the rising edge of CK_t.",
+      "signal_class": "cmd_clk",
+      "clk_domain": "CK_t",
+      "clk_role": "main",
+      "sampling_edge": "N/A"
+    }
+  },
+  {
+    "name": "CK_c",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "CK_c",
+      "direction": "input",
+      "width": 1,
+      "description": "Negative differential clock input. All Double Data Rate (DDR) Command/Address inputs are sampled on both crossing points of CK_t and CK_c.",
+      "signal_class": "cmd_clk",
+      "clk_domain": "CK_t",
+      "clk_role": "complement",
+      "sampling_edge": "N/A"
+    }
+  },
+  {
+    "name": "CS",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "CS",
+      "direction": "input",
+      "width": 1,
+      "description": "Chip Select: CS is part of the command code and is sampled on the rising(falling) edge of CK_t (CK_c) unless the device is in power-down or Deep Sleep mode where it becomes an asynchronous signal.",
+      "signal_class": "control",
+      "clk_domain": "CK_t",
+      "clk_role": null,
+      "sampling_edge": "RISING"
+    }
+  },
+  {
+    "name": "CA[6:0]",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "CA[6:0]",
+      "direction": "input",
+      "width": 7,
+      "description": "Command/Address Inputs: Provide command and address information according to the Command Truth Table.",
+      "signal_class": "control",
+      "clk_domain": "CK_t",
+      "clk_role": null,
+      "sampling_edge": "DDR"
+    }
+  },
+  {
+    "name": "DQ[15:0]",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "DQ[15:0]",
+      "direction": "bidirectional",
+      "width": 16,
+      "description": "Bi-directional data bus.",
+      "signal_class": "data",
+      "clk_domain": "WCK_t",
+      "clk_role": null,
+      "sampling_edge": "DDR"
+    }
+  },
+  {
+    "name": "WCK_t[1:0]",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "WCK_t[1:0]",
+      "direction": "input",
+      "width": 2,
+      "description": "Positive differential data clocks used for WRITE data capture and READ data output.",
+      "signal_class": "data_clk",
+      "clk_domain": "WCK_t",
+      "clk_role": "main",
+      "sampling_edge": "N/A"
+    }
+  },
+  {
+    "name": "WCK_c[1:0]",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "WCK_c[1:0]",
+      "direction": "input",
+      "width": 2,
+      "description": "Negative differential data clocks used for WRITE data capture and READ data output.",
+      "signal_class": "data_clk",
+      "clk_domain": "WCK_t",
+      "clk_role": "complement",
+      "sampling_edge": "N/A"
+    }
+  },
+  {
+    "name": "RDQS_t[1:0]",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "RDQS_t[1:0]",
+      "direction": "bidirectional",
+      "width": 2,
+      "description": "Positive  differential output clock signals used to strobe data during a READ operation; also used as Parity pin during Write with Link Protection enabled.",
+      "signal_class": "data",
+      "clk_domain": "WCK_t",
+      "clk_role": null,
+      "sampling_edge": "DDR"
+    }
+  },
+  {
+    "name": "RDQS_c[1:0]",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "RDQS_c[1:0]",
+      "direction": "output",
+      "width": 2,
+      "description": "differential output clock signals used to strobe data during a READ operation",
+      "signal_class": "data_clk",
+      "clk_domain": "WCK_t",
+      "clk_role": null,
+      "sampling_edge": "DDR"
+    }
+  },
+  {
+    "name": "DMI[1:0]",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "DMI[1:0]",
+      "direction": "bidirectional",
+      "width": 2,
+      "description": "Data Mask Inversion: DMI achieves multiple function such as Data Mask (DM), Data Bus Inversion (DBI), and Parity at read with ECC operation by setting the Mode Register and DMI is a bi-directional signal, and each byte of data has a DMI signal. ",
+      "signal_class": "data",
+      "clk_domain": "WCK_t",
+      "clk_role": null,
+      "sampling_edge": "DDR"
+    }
+  },
+  {
+    "name": "RESET_n",
+    "entity_type": "signal",
+    "aliases": [
+      "RESET"
+    ],
+    "attributes": {
+      "name": "RESET_n",
+      "direction": "input",
+      "width": 1,
+      "description": "When asserted LOW, the RESET_n signal resets the die. RESET_n is an asynchronous signal. ",
+      "signal_class": "reset",
+      "clk_domain": null,
+      "clk_role": null,
+      "sampling_edge": "async"
+    }
+  }
+]

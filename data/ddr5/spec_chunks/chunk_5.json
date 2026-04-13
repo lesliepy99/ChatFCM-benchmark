@@ -1,0 +1,22 @@
+{
+    "spec": " DDR5 supports a programmable read preamble and postamble. Read Preamble is configured as 1tCK, 2tCK (two unique modes), 3tCK and 4tCK via MR8:OP[2:0].",
+    "entities": [
+      {
+        "name": "MR8_OP_2_0",
+        "entity_type": "mode_register"
+      }
+
+
+    ],
+    "page": 185,
+    "checkpoints": [
+      {
+        "checkpoint": "check that the values of MR8_OP_2_0 are all covered.",
+        "relation_type": "enumeration"
+      }
+    ],
+    "relevant_chunks":
+    {
+      "mr8": "MR8(MA[7:0]=08H) Preamble/Postamble Register: OP=Write Postamble(0B:0.5tCK, 1B:1.5tCK), OP=Read Postamble(0B:0.5tCK, 1B:1.5tCK), OP=RFU, OP[4:3]=Write Preamble(00B:Rsvd, 01B:2tCK Def, 10B:3tCK, 11B:4tCK), OP[2:0]=Read Preamble(000B:1tCK, 001B:2tCK, 010B:2tCK DDR4, 011B:3tCK, 100B:4tCK, 101B-111B:Rsvd)."
+    }
+  }

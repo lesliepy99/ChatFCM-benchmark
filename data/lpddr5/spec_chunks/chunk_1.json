@@ -1,0 +1,29 @@
+{
+  "spec": "The bank architecture is user-selectable and can be either eight banks (8B Mode), four banks with four bank groups (BG Mode), or sixteen banks (16B Mode) for LPDDR5 SDRAM, and either four banks with four bank groups (BG Mode), or sixteen banks (16B Mode) for LPDDR5X SDRAM",
+  "entities": [
+    {
+      "name": "MR8_OP_1_0",
+      "entity_type": "mode_register"
+    },
+    {
+      "name": "bank_mode",
+      "entity_type": "mode"
+    }
+  ],
+  "page": 7,
+  "checkpoints": [
+    {
+      "checkpoint": "check that for LPDDR5, MR8 OP[1:0] is used to select the bank architecture mode (8B, BG, or 16B).",
+      "relation_type": "enumeration"
+    },
+    {
+      "checkpoint": "check that for LPDDR5X, MR8 OP[1:0] is used to select the bank architecture mode (BG or 16B)",
+      "relation_type": "enumeration"
+    }
+  ],
+  "relevant_chunks":
+  {
+    "MR_8_OP_1_0": "MR8 definition\n| Function | Register Type | Operand | Data | Notes |\n|---|---|---|---|---|\n| Type |  | OP[1:0] | 00B: S32 (32n pre-fetch/8Banks), S16 SDRAM (16n pre-fetch/4Banks 4Bank Groups), S16 SDRAM (16n pre-fetch /16 Banks)\n01B: LPDDR5X SDRAM\n(Support Range: Up to 8533Mbps)\n10B: LPDDR5X SDRAM\n(Support Range: Up to 9600Mbps)\n11B: RFU |  |",
+    "bank_mode": "### Table 68 — MR3 Definition\n\n| Function | Register Type | Operand | Data | Notes |\n|---|---|---|---|---|\n\n| BK/BG ORG (Bank/Bank Group Organization) | Read/Write | OP[4:3] | 00B: BG Mode\n01B: 8B Mode\n10B: 16B Mode\n11B: Reserved | 2,3,5,6 |"
+  }
+}

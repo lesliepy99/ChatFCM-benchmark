@@ -1,0 +1,1696 @@
+[
+  {
+    "name": "nt_odt_dq_rdqs_timing_separation",
+    "entity_type": "mode",
+    "aliases": [
+      "NT-ODT DQ/RDQS Timing Separation"
+    ],
+    "governed_by": [
+      {
+        "name": "MR0_OP_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "nt_odt_dq_rdqs_timing_separation",
+      "config_register": "MR0",
+      "values": {
+        "0": "Device supports same DQ/RDQS NT-ODT Timing",
+        "1": "Device supports separated DQ/RDQS NT-ODT Timing"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "latency_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "Latency Mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR0_OP_1",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "latency_mode",
+      "config_register": "MR0",
+      "values": {
+        "0": "Device supports X16 mode latency",
+        "1": "Device supports byte mode latency"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "enhanced_wck_always_on_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "Enhanced WCK Always-On Mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR0_OP_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "enhanced_wck_always_on_mode",
+      "config_register": "MR0",
+      "values": {
+        "0": "Device does not support Enhanced WCK Always-ON mode",
+        "1": "Device supports Enhanced WCK Always-ON mode"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "optimized_refresh_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "Optimized Refresh Mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR0_OP_3",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "optimized_refresh_mode",
+      "config_register": "MR0",
+      "values": {
+        "0": "Device does not support Optimized Refresh mode",
+        "1": "Device supports Optimized Refresh mode"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "dmi_output_behavior_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "DMI Output Behavior Mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR0_OP_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "dmi_output_behavior_mode",
+      "config_register": "MR0",
+      "values": {
+        "0": "Device only supports DMI Behavior mode1",
+        "1": "Device supports both DMI Behavior mode1, 2 and mode selection"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "unified_nt_odt_behavior",
+    "entity_type": "mode",
+    "aliases": [
+      "Unified NT-ODT Behavior"
+    ],
+    "governed_by": [
+      {
+        "name": "MR0_OP_5",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "unified_nt_odt_behavior",
+      "config_register": "MR0",
+      "values": {
+        "0": "The NT-ODT behavior does not follow the unified NT-ODT behavior",
+        "1": "The NT-ODT behavior follows the unified NT-ODT behavior"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "pre_emphasis",
+    "entity_type": "mode",
+    "aliases": [
+      "Pre-Emphasis"
+    ],
+    "governed_by": [
+      {
+        "name": "MR0_OP_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "pre_emphasis",
+      "config_register": "MR0",
+      "values": {
+        "0": "Pre-Emphasis mode not supported",
+        "1": "Pre-Emphasis mode supported"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "per_pin_dfe",
+    "entity_type": "mode",
+    "aliases": [
+      "Per-pin DFE"
+    ],
+    "governed_by": [
+      {
+        "name": "MR0_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "per_pin_dfe",
+      "config_register": "MR0",
+      "values": {
+        "0": "Per-pin DFE mode not supported",
+        "1": "Per-pin DFE mode supported"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ck_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "CK mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR1_OP_3",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "ck_mode",
+      "config_register": "MR1",
+      "values": {
+        "0": "Differential (Default)",
+        "1": "Single Ended"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "bank_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "BK/BG ORG"
+    ],
+    "governed_by": [
+      {
+        "name": "MR3_OP_4_3",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "bank_mode",
+      "config_register": "MR3",
+      "values": {
+        "00": "BG Mode",
+        "01": "8B Mode",
+        "10": "16B Mode",
+        "11": "Reserved"
+      },
+      "description": "The bank mode can be BG mode, 8B mode or 16B mode."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "wls",
+    "entity_type": "mode",
+    "aliases": [
+      "WLS"
+    ],
+    "governed_by": [
+      {
+        "name": "MR3_OP_5",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "wls",
+      "config_register": "MR3",
+      "values": {
+        "0": "Write Latency Set \"A\" (default)",
+        "1": "Write Latency Set \"B\""
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "dbi_rd",
+    "entity_type": "mode",
+    "aliases": [
+      "DBI-RD"
+    ],
+    "governed_by": [
+      {
+        "name": "MR3_OP_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "dbi_rd",
+      "config_register": "MR3",
+      "values": {
+        "0": "Disabled (default)",
+        "1": "Read DBI-DC Enabled"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "dbi_wr",
+    "entity_type": "mode",
+    "aliases": [
+      "DBI-WR"
+    ],
+    "governed_by": [
+      {
+        "name": "MR3_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "dbi_wr",
+      "config_register": "MR3",
+      "values": {
+        "0": "Disabled (default)",
+        "1": "Write DBI-DC Enabled"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "rdqs_post_amble_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "RDQS Post-amble mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR10_OP_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "rdqs_post_amble_mode",
+      "config_register": "MR10",
+      "values": {
+        "0": "Toggle Mode (default)",
+        "1": "Static Mode"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "rdqs_pre_2",
+    "entity_type": "mode",
+    "aliases": [
+      "RDQS PRE-2"
+    ],
+    "governed_by": [
+      {
+        "name": "MR10_OP_1",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "rdqs_pre_2",
+      "config_register": "MR10",
+      "values": {
+        "0": "Follow MR10_OP_5_4 (default)",
+        "1": "Ignore MR10_OP_5_4, and Static : tRDQS_PRE+2*tWCK, Toggle : 2*tWCK"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "non_target_odt_enable",
+    "entity_type": "mode",
+    "aliases": [
+      "Non Target ODT Enable"
+    ],
+    "governed_by": [
+      {
+        "name": "MR11_OP_3",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "non_target_odt_enable",
+      "config_register": "MR11",
+      "values": {
+        "0": "Non-Target ODT is disabled (Default)",
+        "1": "Non-Target ODT is enabled"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "vbs",
+    "entity_type": "mode",
+    "aliases": [
+      "VBS"
+    ],
+    "governed_by": [
+      {
+        "name": "MR12_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "vbs",
+      "config_register": "MR12",
+      "values": {
+        "0": "Write the VREF(CA) values to OP[6:0] for x16 device, and Byte mode device which is assigned lower byte: DQ[7:0].",
+        "1": "Write the VREF(CA) values to OP[6:0] for Byte mode device which is assigned upper byte: DQ[15:8]."
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "vro",
+    "entity_type": "mode",
+    "aliases": [
+      "VRO"
+    ],
+    "governed_by": [
+      {
+        "name": "MR13_OP_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "vro",
+      "config_register": "MR13",
+      "values": {
+        "0": "Normal operation (default)",
+        "1": "Output the VREF(CA) and VREF(DQ) values on DQ bits"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "dmi_input_output_behavior_control_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "DMI input/output behavior control Mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR13_OP_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "dmi_input_output_behavior_control_mode",
+      "config_register": "MR13",
+      "values": {
+        "0": "DMI output behavior follows MR setting Read DBI, Read Link ECC and Read Data Copy (default)",
+        "1": "DMI outputs a valid data, if Read FIFO Command and Read DQ Calibration command is issued when Data Mask and/or Write DBI are enabled even though Read DBI, Read Link ECC and Read Data Copy are disabled"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "dmd",
+    "entity_type": "mode",
+    "aliases": [
+      "DMD"
+    ],
+    "governed_by": [
+      {
+        "name": "MR13_OP_5",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "dmd",
+      "config_register": "MR13",
+      "values": {
+        "0": "Data Mask Operation Enabled (default)",
+        "1": "Data Mask Operation Disabled"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "cbt_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "CBT Mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR13_OP_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "cbt_mode",
+      "config_register": "MR13",
+      "values": {
+        "0": "CBT Training Mode 1 (default)",
+        "1": "CBT Training Mode 2"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "dual_vdd2",
+    "entity_type": "mode",
+    "aliases": [
+      "Dual VDD2"
+    ],
+    "governed_by": [
+      {
+        "name": "MR13_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "dual_vdd2",
+      "config_register": "MR13",
+      "values": {
+        "0": "Dual VDD2 rail (1.05 V and 0.9 V) used (default)",
+        "1": "Single 1.05 V VDD2 rail used"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "occ",
+    "entity_type": "mode",
+    "aliases": [
+      "OCC"
+    ],
+    "governed_by": [
+      {
+        "name": "MR15_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "occ",
+      "config_register": "MR15",
+      "values": {
+        "0": "Offset calibration disable(default)",
+        "1": "Offset calibration enable"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "fsp_wr",
+    "entity_type": "mode",
+    "aliases": [
+      "FSP-WR"
+    ],
+    "governed_by": [
+      {
+        "name": "MR16_OP_1_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "fsp_wr",
+      "config_register": "MR16",
+      "values": {
+        "00": "Frequency-Set-Point [0] (default)",
+        "01": "Frequency-Set-Point [1]",
+        "10": "Frequency-Set-Point [2]",
+        "11": "Reserved"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "fsp_op",
+    "entity_type": "mode",
+    "aliases": [
+      "FSP-OP"
+    ],
+    "governed_by": [
+      {
+        "name": "MR16_OP_3_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "fsp_op",
+      "config_register": "MR16",
+      "values": {
+        "00": "Frequency-Set-Point [0] (default)",
+        "01": "Frequency-Set-Point [1]",
+        "10": "Frequency-Set-Point [2]",
+        "11": "Reserved"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "cbt",
+    "entity_type": "mode",
+    "aliases": [
+      "CBT"
+    ],
+    "governed_by": [
+      {
+        "name": "MR16_OP_5_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "cbt",
+      "config_register": "MR16",
+      "values": {
+        "00": "Normal Operation (default)",
+        "01": "Command Bus Training Mode Enabled FSP0",
+        "10": "Command Bus Training Mode Enabled FSP1",
+        "11": "Command Bus Training Mode Enabled FSP2"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "vrcg",
+    "entity_type": "mode",
+    "aliases": [
+      "VRCG"
+    ],
+    "governed_by": [
+      {
+        "name": "MR16_OP_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "vrcg",
+      "config_register": "MR16",
+      "values": {
+        "0": "Normal Operation (default)",
+        "1": "VREF Fast Response (high current) mode"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "cbt_phase",
+    "entity_type": "mode",
+    "aliases": [
+      "CBT-Phase"
+    ],
+    "governed_by": [
+      {
+        "name": "MR16_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "cbt_phase",
+      "config_register": "MR16",
+      "values": {
+        "0": "DQ outputs CA pattern latched by CK rising edge (default)",
+        "1": "DQ outputs CA pattern latched by CK falling edge"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "odtd_ck",
+    "entity_type": "mode",
+    "aliases": [
+      "ODTD-CK"
+    ],
+    "governed_by": [
+      {
+        "name": "MR17_OP_3",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "odtd_ck",
+      "config_register": "MR17",
+      "values": {
+        "0": "ODTD-CK Disable (default)",
+        "1": "ODTD-CK Enable"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "odtd_cs",
+    "entity_type": "mode",
+    "aliases": [
+      "ODTD-CS"
+    ],
+    "governed_by": [
+      {
+        "name": "MR17_OP_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "odtd_cs",
+      "config_register": "MR17",
+      "values": {
+        "0": "ODTD-CS Disable (default)",
+        "1": "ODTD-CS Enable"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "odtd_ca",
+    "entity_type": "mode",
+    "aliases": [
+      "ODTD-CA"
+    ],
+    "governed_by": [
+      {
+        "name": "MR17_OP_5",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "odtd_ca",
+      "config_register": "MR17",
+      "values": {
+        "0": "ODTD-CA Disable (default)",
+        "1": "ODTD-CA Enable"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ca_cs_ck_odt_termination_disable_lower_byte_select",
+    "entity_type": "mode",
+    "aliases": [
+      "CA/CS/CK ODT termination disable, Lower Byte select"
+    ],
+    "governed_by": [
+      {
+        "name": "MR17_OP_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "ca_cs_ck_odt_termination_disable_lower_byte_select",
+      "config_register": "MR17",
+      "values": {
+        "raw": "x8 per ch. only. Lower Byte selected Device, 0B: ODTD-CA/CS/CK follows MR17_OP_5, OP[4], OP[3] & MR11_OP_6_4 (default), 1B: ODTD-CA/CS/CK Disabled"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ca_cs_ck_odt_termination_disable_upper_byte_select",
+    "entity_type": "mode",
+    "aliases": [
+      "CA/CS/CK ODT termination disable, Upper Byte select"
+    ],
+    "governed_by": [
+      {
+        "name": "MR17_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "ca_cs_ck_odt_termination_disable_upper_byte_select",
+      "config_register": "MR17",
+      "values": {
+        "raw": "x8 per ch. only. Upper Byte selected Device, 0B: ODTD-CA/CS/CK follows MR17_OP_5, OP[4], OP[3] & MR11_OP_6_4 (default), 1B: ODTD-CA/CS/CK Disabled"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "wck_fm",
+    "entity_type": "mode",
+    "aliases": [
+      "WCK FM"
+    ],
+    "governed_by": [
+      {
+        "name": "MR18_OP_3",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "wck_fm",
+      "config_register": "MR18",
+      "values": {
+        "0": "Low frequency mode (default)",
+        "1": "High frequency mode"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "wck_on",
+    "entity_type": "mode",
+    "aliases": [
+      "WCK ON"
+    ],
+    "governed_by": [
+      {
+        "name": "MR18_OP_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "wck_on",
+      "config_register": "MR18",
+      "values": {
+        "0": "WCK Always On Mode disabled (Default)",
+        "1": "WCK Always On Mode enabled"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "wck2ck_leveling",
+    "entity_type": "mode",
+    "aliases": [
+      "WCK2CK Leveling"
+    ],
+    "governed_by": [
+      {
+        "name": "MR18_OP_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "wck2ck_leveling",
+      "config_register": "MR18",
+      "values": {
+        "0": "WCK2CK Leveling Mode Disable (default)",
+        "1": "WCK2CK Leveling Mode Enable"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "dvfsc",
+    "entity_type": "mode",
+    "aliases": [
+      "DVFSC"
+    ],
+    "governed_by": [
+      {
+        "name": "MR19_OP_1_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "dvfsc",
+      "config_register": "MR19",
+      "values": {
+        "00": "High Speed mode (only VDD2H: 1.05V rail) (default)",
+        "01": "Low Speed mode: DVFSC mode (use VDD2L: 0.9V rail)",
+        "10": "Low Speed mode: Enhanced DVFSC mode (use VDD2L: 0.9V rail)",
+        "11": "RFU"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "wck2dq_osc_fm",
+    "entity_type": "mode",
+    "aliases": [
+      "WCK2DQ OSC FM"
+    ],
+    "governed_by": [
+      {
+        "name": "MR19_OP_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "wck2dq_osc_fm",
+      "config_register": "MR19",
+      "values": {
+        "0": "WCK2DQ oscillator for WCK low frequency mode (default)",
+        "1": "WCK2DQ oscillator for WCK high frequency mode"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "rdqs",
+    "entity_type": "mode",
+    "aliases": [
+      "RDQS"
+    ],
+    "governed_by": [
+      {
+        "name": "MR20_OP_1_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "rdqs",
+      "config_register": "MR20",
+      "values": {
+        "00": "RDQS_t and RDQS_c disabled",
+        "01": "RDQS_t enabled and RDQS_c disabled (default)",
+        "10": "RDQS_t and RDQS_c enabled",
+        "11": "RDQS_t disabled and RDQS_c enabled"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "wck_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "WCK mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR20_OP_3_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "wck_mode",
+      "config_register": "MR20",
+      "values": {
+        "00": "differential (default)",
+        "01": "single-ended from WCK_t",
+        "10": "single-ended from WCK_c",
+        "11": "reserved"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "mrwdl",
+    "entity_type": "mode",
+    "aliases": [
+      "MRWDL"
+    ],
+    "governed_by": [
+      {
+        "name": "MR20_OP_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "mrwdl",
+      "config_register": "MR20",
+      "values": {
+        "0": "Lower Byte MRW is enabled (default)",
+        "1": "Lower Byte MRW is disabled"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "mrwdu",
+    "entity_type": "mode",
+    "aliases": [
+      "MRWDU"
+    ],
+    "governed_by": [
+      {
+        "name": "MR20_OP_5",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "mrwdu",
+      "config_register": "MR20",
+      "values": {
+        "0": "Upper Byte MRW is enabled (default)",
+        "1": "Upper Byte MRW is disabled"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "rdc_dmi_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "RDC DMI mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR20_OP_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "rdc_dmi_mode",
+      "config_register": "MR20",
+      "values": {
+        "0": "DMI pattern will be decided by MR33/34 (default)",
+        "1": "DMI pattern will be low-fixed"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "rdc_dq_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "RDC DQ mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR20_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "rdc_dq_mode",
+      "config_register": "MR20",
+      "values": {
+        "0": "MR31/32 decides whether \"invert\" or not. (default)",
+        "1": "MR31/32 decides whether \"low-fix\" or not."
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "wdcfe",
+    "entity_type": "mode",
+    "aliases": [
+      "WDCFE"
+    ],
+    "governed_by": [
+      {
+        "name": "MR21_OP_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "wdcfe",
+      "config_register": "MR21",
+      "values": {
+        "0": "LPDDR5 WRITE data copy function disable (default)",
+        "1": "LPDDR5 WRITE data copy function enable"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "rdcfe",
+    "entity_type": "mode",
+    "aliases": [
+      "RDCFE"
+    ],
+    "governed_by": [
+      {
+        "name": "MR21_OP_5",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "rdcfe",
+      "config_register": "MR21",
+      "values": {
+        "0": "LPDDR5 READ data copy function disable (default)",
+        "1": "LPDDR5 READ data copy function enable"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "wxfe",
+    "entity_type": "mode",
+    "aliases": [
+      "WXFE"
+    ],
+    "governed_by": [
+      {
+        "name": "MR21_OP_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "wxfe",
+      "config_register": "MR21",
+      "values": {
+        "0": "LPDDR5 Write-X function disable (default)",
+        "1": "LPDDR5 Write-X function enable"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "wxs",
+    "entity_type": "mode",
+    "aliases": [
+      "WXS"
+    ],
+    "governed_by": [
+      {
+        "name": "MR21_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "wxs",
+      "config_register": "MR21",
+      "values": {
+        "0": "Data to be written is \"0\" only.",
+        "1": "Data to be written can be selected with \"0\" and \"1 and Byte control\""
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "wecc",
+    "entity_type": "mode",
+    "aliases": [
+      "WECC"
+    ],
+    "governed_by": [
+      {
+        "name": "MR22_OP_5_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "wecc",
+      "config_register": "MR22",
+      "values": {
+        "00": "Write link ECC disable (default)",
+        "01": "Write link ECC enable",
+        "10": "Reserved",
+        "11": "Reserved"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "recc",
+    "entity_type": "mode",
+    "aliases": [
+      "RECC"
+    ],
+    "governed_by": [
+      {
+        "name": "MR22_OP_7_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "recc",
+      "config_register": "MR22",
+      "values": {
+        "00": "Read link ECC disable (default)",
+        "01": "Read link ECC enable",
+        "10": "Reserved",
+        "11": "Reserved"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "pasr_segment_mask",
+    "entity_type": "mode",
+    "aliases": [
+      "PASR Segment Mask"
+    ],
+    "governed_by": [
+      {
+        "name": "MR23_7_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "pasr_segment_mask",
+      "config_register": "MR23",
+      "values": {
+        "0": "Segment Refresh Enable (default)",
+        "1": "Segment Refresh Disable"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "other_shared_dies_ck_odt_info",
+    "entity_type": "mode",
+    "aliases": [
+      "Other Shared dies' CK ODT Info"
+    ],
+    "governed_by": [
+      {
+        "name": "MR25_OP_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "other_shared_dies_ck_odt_info",
+      "config_register": "MR25",
+      "values": {
+        "0": "All ranks sharing CK Pair are un-terminated (default)",
+        "1": "One of ranks sharing CK Pair are terminated"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "other_shared_dies_ca_odt_info",
+    "entity_type": "mode",
+    "aliases": [
+      "Other Shared dies' CA ODT Info"
+    ],
+    "governed_by": [
+      {
+        "name": "MR25_OP_5",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "other_shared_dies_ca_odt_info",
+      "config_register": "MR25",
+      "values": {
+        "0": "All ranks sharing CA Inputs are un-terminated (default)",
+        "1": "One of ranks sharing CA Inputs are terminated"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "parc",
+    "entity_type": "mode",
+    "aliases": [
+      "PARC"
+    ],
+    "governed_by": [
+      {
+        "name": "MR25_OP_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "parc",
+      "config_register": "MR25",
+      "values": {
+        "0": "PARC disable (default)",
+        "1": "PARC enable"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "optimized_refresh_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "Optimized Refresh mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR25_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "optimized_refresh_mode",
+      "config_register": "MR25",
+      "values": {
+        "0": "Optimized Refresh mode disabled",
+        "1": "Optimized Refresh mode enabled (default)"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "dcm_start_stop",
+    "entity_type": "mode",
+    "aliases": [
+      "DCM_Start/Stop"
+    ],
+    "governed_by": [
+      {
+        "name": "MR26_OP_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "dcm_start_stop",
+      "config_register": "MR26",
+      "values": {
+        "0": "Stop (default)",
+        "1": "Start"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "dcm_flip",
+    "entity_type": "mode",
+    "aliases": [
+      "DCM_Flip"
+    ],
+    "governed_by": [
+      {
+        "name": "MR26_OP_1",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "dcm_flip",
+      "config_register": "MR26",
+      "values": {
+        "0": "No flip (default)",
+        "1": "Flip"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "rdqstfe",
+    "entity_type": "mode",
+    "aliases": [
+      "RDQSTFE"
+    ],
+    "governed_by": [
+      {
+        "name": "MR26_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "rdqstfe",
+      "config_register": "MR26",
+      "values": {
+        "0": "SDRAM does not support RD/WR-based WCK-RDQS_t Training Disable (Default)",
+        "1": "SDRAM supports RD/WR-based WCK-RDQS_t Training Enable"
+      },
+      "description": "indicate whether SRAM supports RD/WR-based WCK-RDQS_t Training or not."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "zq_reset",
+    "entity_type": "mode",
+    "aliases": [
+      "ZQ Reset"
+    ],
+    "governed_by": [
+      {
+        "name": "MR28_OP_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "zq_reset",
+      "config_register": "MR28",
+      "values": {
+        "0": "Normal Operation (Default)",
+        "1": "ZQ Reset"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "zq_stop",
+    "entity_type": "mode",
+    "aliases": [
+      "ZQ Stop"
+    ],
+    "governed_by": [
+      {
+        "name": "MR28_OP_1",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "zq_stop",
+      "config_register": "MR28",
+      "values": {
+        "0": "Normal Operation (Default)",
+        "1": "Background ZQ Calibration is halted after tZQSTOP"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "zq_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "ZQ Mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR28_OP_5",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "zq_mode",
+      "config_register": "MR28",
+      "values": {
+        "0": "Background ZQ Calibration (Default)",
+        "1": "Command-Based ZQ Calibration"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "pdfec",
+    "entity_type": "mode",
+    "aliases": [
+      "PDFEC"
+    ],
+    "governed_by": [
+      {
+        "name": "MR41_OP_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "pdfec",
+      "config_register": "MR41",
+      "values": {
+        "0": "Per-pin DFE disable (default)",
+        "1": "Per-pin DFE enable"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ppre",
+    "entity_type": "mode",
+    "aliases": [
+      "PPRE"
+    ],
+    "governed_by": [
+      {
+        "name": "MR41_OP_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "ppre",
+      "config_register": "MR41",
+      "values": {
+        "0": "PPR Disable (default)",
+        "1": "PPR Enable"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "enhanced_rdqs_training_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "Enhanced RDQS training mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR46_OP_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "enhanced_rdqs_training_mode",
+      "config_register": "MR46",
+      "values": {
+        "0": "Disabled (default)",
+        "1": "Enhanced RDQS training mode Enabled"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "rdqs_toggle_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "RDQS toggle mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR46_OP_1",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "rdqs_toggle_mode",
+      "config_register": "MR46",
+      "values": {
+        "0": "Disabled (default)",
+        "1": "RDQS toggle mode Enabled"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "wck_rdqs_t_parity_training",
+    "entity_type": "mode",
+    "aliases": [
+      "WCK-RDQS_t/Parity Training"
+    ],
+    "governed_by": [
+      {
+        "name": "MR46_OP_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "wck_rdqs_t_parity_training",
+      "config_register": "MR46",
+      "values": {
+        "0": "Disabled (default)",
+        "1": "WCK-RDQS_t/Parity Training Enabled"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "rfmsb",
+    "entity_type": "mode",
+    "aliases": [
+      "RFMSB"
+    ],
+    "governed_by": [
+      {
+        "name": "MR57_OP_3_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "rfmsb",
+      "config_register": "MR57",
+      "values": {
+        "00": "Not support Single-bank mode",
+        "01": "Support Single-bank mode",
+        "10": "RFU",
+        "11": "RFU"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "rfmsbc",
+    "entity_type": "mode",
+    "aliases": [
+      "RFMSBC"
+    ],
+    "governed_by": [
+      {
+        "name": "MR57_OP_5_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "rfmsbc",
+      "config_register": "MR57",
+      "values": {
+        "00": "One RAA counter per two banks (1 of 8) (Default)",
+        "01": "One RAA counter per one bank (1 of 16)",
+        "10": "RFU",
+        "11": "RFU"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "arfm",
+    "entity_type": "mode",
+    "aliases": [
+      "ARFM"
+    ],
+    "governed_by": [
+      {
+        "name": "MR57_OP_7_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "arfm",
+      "config_register": "MR57",
+      "values": {
+        "00": "Default",
+        "01": "Level A",
+        "10": "Level B",
+        "11": "Level C"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "drfe",
+    "entity_type": "mode",
+    "aliases": [
+      "DRFE"
+    ],
+    "governed_by": [
+      {
+        "name": "MR75_OP_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "drfe",
+      "config_register": "MR75",
+      "values": {
+        "0": "DRFM disable (default)",
+        "1": "DRFM enable"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "draps",
+    "entity_type": "mode",
+    "aliases": [
+      "DRAPS"
+    ],
+    "governed_by": [
+      {
+        "name": "MR75_OP_3",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "draps",
+      "config_register": "MR75",
+      "values": {
+        "0": "DRFM auto precharge sampling disable (default)",
+        "1": "DRFM auto precharge sampling enable"
+      },
+      "description": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "burst_length",
+    "alias": [
+      "BL"
+    ],
+    "entity_type": "mode",
+    "governed_by": [
+      {
+        "name": "Read",
+        "entity_type": "command"
+      },
+      {
+        "name": "Read32",
+        "entity_type": "command"
+      },
+      {
+        "name": "Write",
+        "entity_type": "command"
+      },
+      {
+        "name": "Write32",
+        "entity_type": "command"
+      },
+      {
+        "name": "current_cmd",
+        "entity_type": "command"
+      }
+    ],
+    "attributes": {
+      "name": "bank_mode",
+      "config_register": "MR3",
+      "values": {
+        "0": "16",
+        "1": "32"
+      },
+      "description": "If command is Read/Write, the burst length (BL) is 16 (BL16); if the command is Read32/Write32, the burst length (BL) is 32 (BL32)."
+    },
+    "sampleable": false
+  }
+]

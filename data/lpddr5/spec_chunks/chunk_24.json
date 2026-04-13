@@ -1,0 +1,41 @@
+{
+    "spec": "In BG and 16B mode, Read burst order is controlled by burst order bit, B3 at BL16 and burst order bit B3 and C0 at BL32. On the other hands, in 8B mode, Read burst order is controlled by B3 and B4. ",
+    "entities": [
+
+        {
+            "name": "bank_mode",
+            "entity_type": "mode"
+        },
+        {
+            "name": "B3",
+            "entity_type": "protocol_field"
+        },
+        {
+            "name": "B4",
+            "entity_type": "protocol_field"
+        },
+        {
+            "name": "column",
+            "entity_type": "protocol_field"
+        },
+        {
+            "name": "burst_length",
+            "entity_type": "mode"
+        }
+    ],
+    "page": 248,
+    "checkpoints": [
+        {
+            "checkpoint": "In BG or 16B mode with BL16, the read burst order shall be controlled by B3 only.",
+            "relation_type": "implication"
+        },
+        {
+            "checkpoint": "In BG or 16B mode with BL32, the read burst order shall be controlled by B3 and C0.",
+            "relation_type": "implication"
+        },
+        {
+            "checkpoint": "In 8B mode, the read burst order shall be controlled by B3 and B4.",
+            "relation_type": "implication"
+        }
+    ]
+}

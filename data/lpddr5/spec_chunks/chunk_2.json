@@ -1,0 +1,19 @@
+{
+    "spec": "The WCK:CK ratio is user-selectable as either 2:1 or 4:1",
+    "entities": [
+        {
+            "name": "CKR",
+            "entity_type": "parameter"
+        }
+    ],
+    "page": 8,
+    "checkpoints": [
+        {
+            "checkpoint": "check that CKR is correctly implemented and can be set to both 2:1 and 4:1 ratios",
+            "relation_type": "enumeration"
+        }
+    ],
+    "relevant_chunks": {
+        "MR_18": "Table 101 — MR18 Definition\n\n| Function | Register Type | Operand | Data | Notes |\n|---|---|---|---|---|\n| WCK ODT | Write-only | OP[2:0] | 000B: ODT disable (default)<br>001B: RZQ/1<br>010B: RZQ/2<br>011B: RZQ/3<br>100B: RZQ/4<br>101B: RZQ/5<br>110B: RZQ/6<br>111B: RFU | 1,2,4 |\n| WCK FM (WCK Frequency Mode) | Write-only | OP | 0B: Low frequency mode (default)<br>1B: High frequency mode | 1,2,5 |\n| WCK ON (WCK always ON mode) | Write-only | OP | 0B: WCK Always On Mode disabled (Default)<br>1B: WCK Always On Mode enabled | 1,2 |\n| WCK2CK Leveling | Write-only | OP | 0B: WCK2CK Leveling Mode Disable (default)<br>1B: WCK2CK Leveling Mode Enable | |\n| CKR (WCK to CK frequency ratio) | Write-only | OP | 0B: 4:1 ratio<br>1B: 2:1 ratio (default) | 1,2,3 |"
+    }
+}

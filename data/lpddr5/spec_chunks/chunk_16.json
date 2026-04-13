@@ -1,0 +1,29 @@
+{
+  "spec": "In LPDDR5, CS ODT value is RZQ/3. In LPDDR5X, CS ODT value is determined by MR19 OP[7:6].",
+  "entities": [
+    {
+      "name": "RZQ",
+      "entity_type": "parameter"
+    },
+    {
+      "name": "MR8_OP_1_0",
+      "entity_type": "mode_register"
+    },
+    {
+      "name": "MR19_OP_7_6",
+      "entity_type": "mode_register"
+    }
+  ],
+  "page": 162,
+  "checkpoints": [
+   
+    {
+      "checkpoint": "check that for LPDDR5x, CS ODT value is determined by MR19 OP[7:6].",
+      "relation_type": "enumeration"
+    }
+  ],
+  "relevant_chunks": {
+        "mr19": "Table 103 — MR19 Definition | Function | Register Type | Operand | Data | Notes | DVFSC (VDD2 Dynamic Voltage and Frequency Scaling Core) | Write-only | OP[1:0] | 00<sub>B</sub>: High Speed mode (only VDD2H: 1.05V rail) (default), 01<sub>B</sub>: Low Speed mode: DVFSC mode (use VDD2L: 0.9V rail), 10<sub>B</sub>: Low Speed mode: Enhanced DVFSC mode (use VDD2L: 0.9V rail), 11<sub>B</sub>: RFU | 1,2,7,8,9 | DVFSQ (VDDQ Dynamic Voltage and Frequency Scaling VDDQ) | Write-only | OP[3:2] | 00<sub>B</sub>: VDDQ = 0.5V (default), 01<sub>B</sub>: VDDQ = 0.3V, All others: reserved | 1,2,3 | WCK2DQ OSC FM | Write-only | OP | 0<sub>B</sub>: WCK2DQ oscillator for WCK low frequency mode (default), 1<sub>B</sub>: WCK2DQ oscillator for WCK high frequency mode | 1,2,4,5 | WCK2DQ OSC FM support | Read-only | OP | 0<sub>B</sub>: WCK2DQ OSC FM not supported, 1<sub>B</sub>: WCK2DQ OSC FM supported | | CS ODT (CS termination) | Read /Write | OP[7:6] | 00<sub>B</sub>: RZQ/3 (default), 01<sub>B</sub>: RZQ/2, 10<sub>B</sub>: RZQ/1, 11<sub>B</sub>: RFU | 1,2,6",
+      "mr8": "Table 78 — MR8 Definition | Function | Register Type | Operand | Data | Notes | Type | Read-only | OP[1:0] | 00<sub>B</sub>: S32 (32n pre-fetch/8Banks), S16 SDRAM (16n pre-fetch/4Banks 4Bank Groups), S16 SDRAM (16n pre-fetch /16 Banks), 01<sub>B</sub>: LPDDR5X SDRAM (Support Range: Up to 8533Mbps), 10<sub>B</sub>: LPDDR5X SDRAM (Support Range: Up to 9600Mbps), 11<sub>B</sub>: RFU | | Density | Read-only | OP[5:2] | 0000<sub>B</sub>: 2Gb, 0001<sub>B</sub>: 3Gb, 0010<sub>B</sub>: 4Gb, 0011<sub>B</sub>: 6Gb, 0100<sub>B</sub>: 8Gb, 0101<sub>B</sub>: 12Gb, 0110<sub>B</sub>: 16Gb, 0111<sub>B</sub>: 24Gb, 1000<sub>B</sub>: 32Gb, All Others: Reserved | | IO Width | Read-only | OP[7:6] | 00<sub>B</sub>: x16, 01<sub>B</sub>: x8, All Others: Reserved |"
+    }
+}

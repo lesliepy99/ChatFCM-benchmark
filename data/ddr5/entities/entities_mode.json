@@ -1,0 +1,1235 @@
+[
+  {
+    "name": "1N_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR_2N_Mode_OP_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "1N Mode",
+      "config_register": "",
+      "values": {
+        "1B": "1N Mode"
+      },
+      "description": "To ensure training modes can be enabled and run appropriately, the default (power-on) mode for DDR5 is 2N mode. Post CA Training, the user can configure this bit to put the device into either 1N mode or 2N mode. Both 1N and 2N modes are valid operating conditions for DDR5. Since 2N Mode setting is an MPC based command, it can only be programmed via that command and its mode register is therefore read only."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "2N_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR2_OP_2",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR_2N_Mode_OP_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "2N Mode",
+      "config_register": "",
+      "values": {
+        "0B": "2N Mode (Default)"
+      },
+      "description": "2N mode is the default power-on configuration for DDR5 SDRAM, providing additional setup and hold time on the CA bus to facilitate proper training mode execution. Functionally, it employs two-cycle commands where the second half is sampled two clocks after the first half, and non-target ODT signaling on the chip select is delayed by one clock. Although both 1N and 2N modes are valid operating conditions, transitioning between them after CA training must be done via an MPC command; consequently, the mode register bit (MR2:OP[2]) is read-only and serves only to indicate the current mode state."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Activation_Counter_Initialization",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR70_OP_1",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR70_OP_2",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR70_OP_3",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR14",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Activation Counter Initialization",
+      "config_register": "",
+      "values": {
+        "0B": "Initialization Inactive (MR70:OP[2]=0B)",
+        "1B": "Initialization Active (MR70:OP[2]=1B)"
+      },
+      "description": "This mode initializes Activation Counter bits to a known state upon power-up or when DRAM refresh requirements are violated, requiring Per Row Activation Counting (PRAC) to be enabled (MR70:OP[1]=1B). The host initiates initialization by setting MR70:OP[2]=1B, during which only REF, MRR, MRW (CW=1), NOP, and NT_ODT commands are permitted. The DRAM performs a full array refresh cycle; however, refresh is not required for data integrity during this period, and data may be corrupted. Completion is indicated by the DRAM setting MR70:OP[3]=1B. For 3DS devices, the host confirms base die completion via MR70:OP[3]=1B before changing CID bits (MR14) for remaining dies. Once initialization is confirmed across all dies, the host clears MR70:OP[2]=0B to start activation counting and Alert Back-Off (ABO) issuance. Re-entering ACI or disabling PRAC via system reset resets the completion flag (MR70:OP[3]=0B)."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "active_Power_Down_mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "active Power-Down mode",
+      "config_register": "",
+      "values": {},
+      "description": "During Power-Down, if any bank is open after in-progress commands are completed, the device will be in active Power-Down mode."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Adaptive_Refresh_Management",
+    "entity_type": "mode",
+    "aliases": [
+      "ARFM"
+    ],
+    "governed_by": [
+      {
+        "name": "MR59_OP_5_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Adaptive Refresh Management",
+      "config_register": "",
+      "values": {
+        "00B": "Default RFM Level (REF command perceived)",
+        "01B-11B": "Non-default RFM Level with ARFM enabled (RFM command perceived when ARFM supported)"
+      },
+      "description": "Adaptive Refresh Management (ARFM) is an optional feature that enables a DRAM shipped with MR58:OP[0]=0 to override the initial setting and enable RFM by programming a non-default RFM Level. The DRAM will change MR58:OP[0]=1 to indicate the chosen ARFM level is supported. If ARFM is not supported on the DRAM, the command perceived by the DRAM is determined by MR58:OP[0]. If the DRAM requires RFM (MR58:OP[0]=1B) but ARFM is not supported, the DRAM does not change the programmed value in MR58:OP[0] when the host changes ARFM level settings."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Adaptive_Refresh_Management_ARFM",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR59_OP_5_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Adaptive Refresh Management (ARFM)",
+      "config_register": "",
+      "values": {
+        "00": "Default RFM Level (Default)"
+      },
+      "description": "DDR5 supports an optional Refresh Management mode called Adaptive RFM (ARFM). Since Refresh Management settings are read only, the Adaptive RFM allows the controller flexibility to choose additional RFM threshold settings, called \"RFM Levels\". The RFM Levels permit alignment of the controller-issued RFM commands with the in-DRAM management of these commands. Setting the MR59:OP[5:4] bits to something other than the default \"00\" case will enable the alternative RFM Level for the Adaptive RFM mode."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ALERT_n_Verification",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR70_OP_6",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR70_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "ALERT_n Verification",
+      "config_register": "",
+      "values": {
+        "0B": "Disabled / Not Triggered",
+        "1B": "Triggered / Enabled"
+      },
+      "description": "Support for this optional ALERT_n verification mode is indicated by MR70:OP[6]=1B. The mode is triggered by setting MR70:OP[7]=1B, causing the DRAM to assert ALERT_n and set the ABO Flag (MR70:OP[5]=1B) within tMRD after the MRW. ALERT_n remains asserted for tABO_PW, and the host must follow normal ABO procedures to clear the ALERT_n. MR70:OP[7] and MR70:OP[5] are self-cleared by the DRAM prior to the end of the tABO_Recovery period. Subsequent verification triggers require completion of tABO_Recovery plus tABO_Delay. Data in normal cells is maintained during verification as long as refresh is maintained, and no per row counter values or thresholds are altered. For 3DS devices, only the base die triggers the ALERT_n and sets the ABO flag."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Automatic_ECS_mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR14_OP_7",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR14_OP_7",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR15_OP_3",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Automatic ECS mode",
+      "config_register": "",
+      "values": {
+        "0B": "Automatic ECS mode (Default)"
+      },
+      "description": "Automatic ECS mode, typically enabled by default (MR14 OP[7]=0B), allows the ECS to operate internally within the DRAM. In this mode, ECS commands and timing are generated and satisfied internally, following Average Periodic ECS Interval timings to ensure Error Check and Scrub is completed and transparency registers (MR16-20) are updated within the recommended 24-hour period. The DRAM is required to perform automatic ECS operations during Self Refresh mode if Automatic ECS is enabled via MR14 OP[7]=0B or if Automatic ECS in Self-Refresh is enabled via MR15 OP[3]=1B."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CA_Training_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "CA Training Mode",
+      "config_register": "",
+      "values": {},
+      "description": "CA Training Mode is enabled via an MPC command with a designated opcode, facilitating the loopback of a logical combination of sampled CA[13:0] signals to optimize host timings between CS_n, CK, and CA. In this mode, no functional commands are executed; instead, CA signals are sampled when CS_n is asserted (qualifying the cycle) and captured on the rising CK edge. The sampled CA values are XOR'd to produce an output value driven asynchronously on all DQ pins as a pseudo-static value held until the next sample. Sampling occurs only when CS_n is asserted for a single tCK, with a maximum rate of every 4tCK. Electrical configurations, including CA ODT and VrefCA, follow functional settings, and timing requirements match functional operation, with the sampling-to-output delay defined as tCATM_Valid. Prior to entry, CS Training should be completed to align CS_n to CK. The mode is exited by asserting CS_n for two or more consecutive cycles (limited to 8 cycles), typically while sending a NOP command, which restores the functional command interface."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "connectivity_test_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "CT Mode"
+    ],
+    "governed_by": [
+      {
+        "name": "RESET_n",
+        "entity_type": "Pin"
+      },
+      {
+        "name": "TEN",
+        "entity_type": "Pin"
+      }
+    ],
+    "attributes": {
+      "name": "connectivity test mode",
+      "config_register": "",
+      "values": {},
+      "description": "The DDR5 memory device supports a connectivity test (CT) mode, which is designed to greatly speed up testing of electrical continuity of pin interconnection on the PC boards between the DDR5 memory devices and the memory controller on the SoC. Designed to work seamlessly with any boundary scan devices, the CT mode is required for all DRAM devices independent of density and interface width. This applies to x4, x8, and x16 interface widths. Contrary to other conventional shift register based test modes, where test patterns are shifted in and out of the memory devices serially in each clock, DDR5's CT mode allows test patterns to be entered in parallel into the test input pins and the test results extracted in parallel from the test output pins of the DDR5 memory device at the same time, significantly enhancing the speed of the connectivity check. Prior to entering CT Mode, RESET_n is registered to High. The CT Mode is enabled by asserting the Test Enable (TEN) pin. Once put in the CT mode by asserting the TEN pin, the DDR5 memory device effectively appears as an asynchronous device to the external controlling agent; after the input test pattern is applied, the connectivity test results are available for extraction in parallel at the test output pins after a fixed propagation delay. A reset of the DDR5 memory device is required after exiting the CT mode."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Continuous_burst_output_mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR42_OP_7",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR42_OP_6_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Continuous burst output mode",
+      "config_register": "",
+      "values": {
+        "MR42 OP[7]=1 & OP[6:4]≠000B": "Continuous burst output mode Enabled",
+        "MR42 OP[7]=0": "MRR based (Default) mode"
+      },
+      "description": "Available for DCA Training Assist Mode II. Enabled with MRW to MR42 OP[6:4]≠000B & OP[7]=1. Once enabled, MRR to MR42 starts pattern output which continues automatically until stopped by system reset or MRW MR42 OP[7]=0 command that reverts it to the MRR based (Default) mode. Issuing any MRR other than to MR42 or MRW other than MR42 OP[7]=0 during this mode is invalid and may require Reset to exit. Exiting requires MR42 OP[7]=0 registered, wait tMRR, then second MR42 OP[7]=0 to start tCont_Exit_delay."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CS_Geardown_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR13_OP_4",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR13_OP_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "CS Geardown Mode",
+      "config_register": "",
+      "values": {},
+      "description": "CS Geardown Mode enables CS operation in 2N mode when 1N mode is not viable due to system configuration or operating speed. Supported on DRAMs with maximum data rates of 7200 MT/s and faster, these devices must also be capable of operating at 7200 MT/s and above with Geardown disabled. Enablement occurs via an MPC command during power-up initialization following a specific sequence: PowerUp Initialization, CSTM (1N CS Pulse), MPC (CS Geardown enable), Sync Pulse (2N), and CATM (in Geardown mode). During the Sync Pulse phase, only DSEL commands are allowed during tSYNC_GEAR, and the 2-clock wide pulse must meet specific setup and hold timings. CSTM and CATM are required after any power-on initialization.\n\nUpon exit from Self Refresh with Frequency Change, Geardown mode enablement is determined by MR13:OP[4], which must be written prior to Self Refresh Entry with Frequency Change. A Self Refresh Entry without frequency change retains the previous mode. When enabled during Self Refresh Exit, the DRAM samples the proper clock edge during tCSL_SRexit, and the host may drive CS at 2N after tXS; the geardown clock phase must be re-established. Geardown must be used only with the CA bus in 2N mode, configured via an explicit MPC command before any 2-cycle commands are sent. Additionally, commands shall not be issued at odd gap clocks from where clock sync occurred."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CS_Training_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "CS Training Mode",
+      "config_register": "",
+      "values": {},
+      "description": "A method to facilitate the loopback of a sampled sequence of the CS_n signal. In this mode, the CK is running, and the CA signals are held in a NOP command encoding state. The DRAM samples the CS_n signal on the rising edge of CK. Every set of four CK rising edge samples will be included in a logical computation to determine the CSTM Output result that is sent back to the host on the DQ bus. When the CS_n Sample[0] and Sample[2] results in a logic 0 and the CS_n Sample[1] and Sample[3] results in a logic 1, the DRAM will drive a 0 on all the DQ signals. Enabled when the host sends an MPC command with the opcode for CS Training Mode Entry. Exited via MPC command to disable CS Training Mode. While enabled, only NOP and MPC to exit commands should be sent. DQ signals are driven based on CS Training Mode samples after enablement, overriding default RTT_PARK termination."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Data_Strobe_Termination_Disable",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Data/Strobe Termination Disable",
+      "config_register": "",
+      "values": {},
+      "description": "One of the five states of ODT Mode. After entering Self-Refresh mode, DRAM automatically disables ODT termination and sets Hi-Z as termination state regardless of these settings."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DCA_Training_Assist_Mode_II",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR42_OP_6_4",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR42_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DCA Training Assist Mode II",
+      "config_register": "",
+      "values": {},
+      "description": "The MRR based mode of DCA Training Assist Mode II is enabled when the host sets MR42 OP[6:4]≠000 & OP[7]=0. DRAM will provide selected predefined pattern when the host issues MRR to MR42 command to the DRAM. For MRR, issuing any MRR other than to MR42 is invalid and may result in unexpected DQ behavior, requiring the host to issue a Reset to exit MRR based mode and restart the training with an MRR to MR42. The returned data will be a predefined pattern instead of the contents of a mode register. The timing of the read data return is the same as for an MRR command, including the operation of the strobes (DQS_t, DQS_c). The host can issue MRW to MR42:OP[6:4]≠000B to change data pattern during MRR based mode. The host needs to issue MRW to MR42:OP[6:4]=000B to exit the MRR based mode."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DQS_Interval_Oscillator",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR45",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR46",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR47",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DQS Interval Oscillator",
+      "config_register": "",
+      "values": {},
+      "description": "As voltage and temperature change on the SDRAM die, the DQS clock tree delay will shift and may require re-training. The DDR5-SDRAM includes an internal DQS clock-tree oscillator to measure the amount of delay over a given time interval (determined by the controller), allowing the controller to compare the trained delay value to the delay value seen at a later time. The DQS Oscillator will provide the controller with important information regarding the need to re-train, and the magnitude of potential error. The oscillator is started by issuing an MPC [Start DQS Osc] command with OP[0000 0111B] and stopped by issuing an MPC [Stop DQS Osc] command with OP[0000 0110B] or automatically via MR45 configuration. When stopped, the result is stored in MR46 and MR47 within tOSCOA for automatic mode and tOSCOM for manual mode."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DRFM_mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "DRFM mode",
+      "config_register": "",
+      "values": {
+        "enabled": "CA9 becomes control bit for Auto Precharge selection and DRFM address sampling on WRPA/WRA/RDA commands",
+        "disabled": "CA9 is required to be V during second cycle of WRPA/WRA/RDA commands"
+      },
+      "description": "When DRFM mode is enabled, CA9 on the second cycle of WRPA/WRA/RDA two-cycle commands becomes a control bit to select between CA9=H Auto Precharge or CA9=L Auto Precharge plus sampling DRFM address. Executing a Write Pattern, Write or Read command with Auto Precharge and CA9=L on the second cycle samples the currently activated address for DRFM. When DRFM is disabled, CA9 is required to be V during the second cycle of these two-cycle commands. Each DRAM bank has an independent DRFM address register that is updated with each DRFM address sample to the bank, retaining the last (most recent) address sample for the host-directed DRFM command."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ECS_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR14",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "ECS Mode",
+      "config_register": "",
+      "values": {},
+      "description": "ECS mode implements two counters to track ECC code word errors detected during operation: Error Counter (EC) and Errors per Row Counter (EpRC). The EC defaults to counting rows with errors; however, it may also be configured to count code words with errors. In row mode (default), the EC tracks the number of rows that have at least one code word error detected subject to a threshold filter. In the code word mode, the EC tracks the total number of code word errors, also subject to the threshold filter. The second counter, EpRC, tracks the error count of the row with the largest number of code word errors along with the address of that row. EpRC error reporting is also subject to a separate threshold filter."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ECS_Reset_Counters",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR14_OP_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "ECS Reset Counters",
+      "config_register": "",
+      "values": {
+        "1B": "Reset MR16 - MR20",
+        "0B": "Re-enable Manual or Automatic ECS operations"
+      },
+      "description": "An ECS Reset Counters operation requires setting MR14:OP[6]=1B to reset MR16 - MR20. Setting MR14:OP[6]=0B is then required to re-enable Manual or Automatic ECS operations."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "FGR_2x_Refresh_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR14_OP_7",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MRW",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MRW",
+        "entity_type": "Command"
+      }
+    ],
+    "attributes": {
+      "name": "FGR 2x Refresh Mode",
+      "config_register": "",
+      "values": {
+        "0b00": "Bank 0 REFsb",
+        "0b01": "Bank 1 REFsb",
+        "0b10": "Bank 2 REFsb",
+        "0b11": "Bank 3 REFsb"
+      },
+      "description": "Fine Granularity Refresh mode with 2x refresh rate. This is the initial refresh mode state before transition to Normal 1x Refresh Mode. The mode operates with REFsb commands issued with specific bank address bit patterns BA[1:0] values 0b00, 0b01, 0b10, 0b11 to refresh individual banks. It supports bank-specific refresh operations for Odd and Even banks. The Internal B Counter cycles through values 2, 1, 3, 0 during operation, while the Global R Counter maintains even value n. Additional REFsb commands may be required before mode change, with timing parameters including n, n+1, n+2, n+4, and n+6."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Fine_Granularity_Refresh_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR4_OP_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Fine Granularity Refresh Mode",
+      "config_register": "",
+      "values": {
+        "1": "Fine Granularity Refresh Mode (tRFC2)"
+      },
+      "description": "Fine Granularity Refresh (FGR) mode setting provides a shorter refresh cycle time (tRFC2) but also requires All Bank Refresh commands (REFab) to be provided twice as often (tREFI is divided by two, i.e. tREFI2 = tREFI1/2)."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "hPPR_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "hPPR"
+    ],
+    "governed_by": [
+      {
+        "name": "MR54",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR55",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR56",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR57",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "hPPR mode",
+      "config_register": "",
+      "values": {},
+      "description": "hPPR mode enables DDR5 to permanently correct at least one row address per Bank Group using electrical fuses, where repairs are non-volatile and irreversible. Entry is protected by a sequential MRW guard key requiring four specific MRW commands issued immediately after entry in a specified order; interruptions by other commands prevent execution but do not lock the DRAM. The repair process involves a register enable, an ACT command to transmit the bank and row address, and a BL16 WRA command after tRCD to transfer the repair address via DQ bits. Following the program time (tPGM_hPPRa or tPGM_hPPRb) and a PRE command, normal operation resumes. Array data is not retained during repair, resource availability is indicated by MR54-57, and any outstanding sPPR must be cleared before hPPR initiation."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Loopback",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR53",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR36_OP_2_0",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR5_OP_5",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Loopback",
+      "config_register": "",
+      "values": {
+        "00001B, 00010B": "Loopback output from DML or DMU pin selected for Loopback measurement (MR53:OP[4:0])"
+      },
+      "description": "Controls LBDQS and LBDQ pins behavior. When disabled, pins are at HiZ or Termination Mode per MR36:OP[2:0] (default termination 48 ohms). When enabled, pins are in driver mode using default RON of 34 ohms. Phase A through D selects which bit in the multiplexer is being selected for Loopback output. Configures DRAM Loopback output to either send data out every time the DQS toggles in Normal Output Mode, or to only send data out when enabled by the Write command. DM function shall be enabled (MR5:OP[5]=1) when loopback output from the DML or DMU pin is selected."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Loopback_Disabled",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR53_OP_4_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Loopback Disabled",
+      "config_register": "",
+      "values": {},
+      "description": "Default Output value via MR53:OP[4:0]. Selecting values other than this results in LBDQS and LBDQ pins transitioning to a DRAM Drive State."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Loopback_mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR53_OP_4_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Loopback mode",
+      "config_register": "",
+      "values": {
+        "00000B": "Disabled"
+      },
+      "description": "Controls the Loopback output state. According to Table 159, when Loopback Disabled, LBDQS and LBDQ output RTT_Loopback. When Loopback Enabled, LBDQS outputs Selected Phase and LBDQ outputs Selected Phase and Selected DQ. The host shall set Loopback Output Select to MR53:OP[4:0]=00000B to make Loopback mode be Disabled before changing the Loopback Output Select."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Loopback_Normal_Output_Mode",
+    "entity_type": "mode",
+    "aliases": [
+      "Normal Output Mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR53_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Loopback Normal Output Mode",
+      "config_register": "",
+      "values": {
+        "0B": "Normal Output Mode"
+      },
+      "description": "In Normal Output Mode (MR53:OP[7]=0B), the selected DM/DQ state is captured with every DQS_t/DQS_c toggle for the selected Loopback Phase and output on LBDQ. The LBDQS output will be delayed by tLBDLY from the selected DQS_t/DQS_c Loopback Phase. Phase C and D are inverted from Phase A and B, respectively. Since no Write commands are required in Normal Output Mode, MR settings pertaining to preamble, postamble, and CWL are ignored by the Loopback function. Additional requirements: Loopback in Normal Output mode is not supported after completing Write Leveling training with Internal Write Timing mode set MR2:OP[7]=1. DQS must be driven differentially low (DQS_t low, DQS_c high) prior to entry into Normal Output Mode. DQS_t/DQS_c must be continuously driven during Loopback operation (HiZ state not allowed). Only DSEL and MRW commands are applied at command pins during Normal Output Mode. RESET is required to exit Loopback Normal Output Mode."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Manual_ECS_mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR14_OP_7",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR14_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Manual ECS mode",
+      "config_register": "",
+      "values": {
+        "1B": "Manual ECS mode"
+      },
+      "description": "Manual ECS mode is enabled by MR14 OP[7] = 1B and allows for ECS operations via the Multi-Purpose Command (MPC), requiring an MPC command with OP[7:0]=0000 1100B."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Max_Power_Saving_Mode",
+    "entity_type": "mode",
+    "aliases": [
+      "Maximum Power Saving Mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR2_OP_3",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR2_OP_5",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR1_OP_3_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Max Power Saving Mode",
+      "config_register": "",
+      "values": {},
+      "description": "Controls entry and exit into Maximum Power Saving Mode (MPSM) based on Mode Register Write (MRW) operations. Configuration options are defined in Table 65. Entry conditions: MR2 OP[3] is 1, OR (Device 15 MR2 OP[5] is 1 AND MR1 OP[3:0] is 1111). Exit conditions: MR2 OP[3] is 0 AND MR2 OP[5] is 0, OR (MR2 OP[3] is 0 AND MR1 OP[3:0] is not 1111)."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Maximum_Power_Saving_Mode_MPSM",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR2_OP_3",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR2_OP_5",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR1_OP_3_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Maximum Power Saving Mode (MPSM)",
+      "config_register": "",
+      "values": {},
+      "description": "When enabled by setting MR2:OP[3] to '1' or MR2:OP[5] to '1' (for Device 15 with PDA Enumerate ID 15), the device enters Maximum Power Saving Mode Idle (MPSM Idle) state. Device 15 MPSM enable must be set after PDA device enumeration is complete. From MPSM Idle, the device can enter MPSM Power Down or MPSM Self Refresh states. Data retention is not guaranteed in MPSM states. Mode register status and Soft PPR information is preserved."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "MBIST",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "MBIST",
+      "config_register": "",
+      "values": {},
+      "description": "Entry is protected through a sequential MRW guard key to prevent unintentional PPR programming. Requires a sequence of four MRW commands to be issued immediately after entering. Guard key sequence must be entered in the specified order as stated in Table 131. Interruptions from other MRW/R commands or non-MR commands such as ACT, WR, RD are not allowed. If the guard key is not entered in the required order or is interrupted, the mode will not execute. Offending commands will not cause the DRAM to lock up."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "MBIST_mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR23_OP_4",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR24",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "MBIST mode",
+      "config_register": "",
+      "values": {
+        "0B": "MBIST Mode Disabled (Default)",
+        "1B": "MBIST Mode Enabled"
+      },
+      "description": "To enter the optional MBIST mode, the controller issues an MRW command setting MR23:OP[4] to HIGH, followed by MR24 commands for the PPR guard keys. During the operation, lasting up to tSELFTEST, the DRAM drives ALERT_n LOW. Only the DESELECT command is allowed during this mode; DQ/DQS pins may float (Hi-Z) or perform RTT_PARK/DQS_RTT_PARK termination depending on vendor implementation, while CA/CS/CK ODT remains unchanged. Upon completion, the DRAM drives ALERT_n HIGH, signaling that the device is immediately ready for valid commands. The MBIST/mPPR transparency status is updated in MR22:OP[2:0], which must be checked to determine if mPPR is required. DRAM data is not guaranteed after MBIST PPR operation."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "mPPR",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "mPPR",
+      "config_register": "",
+      "values": {},
+      "description": "Entry into mPPR mode is protected by a sequential MRW guard key to prevent unintentional programming, requiring a specific sequence of four MRW commands issued immediately after entering without interruption from other commands (e.g., ACT, WR, RD). If the guard key sequence is interrupted or incorrect, the mode will not execute, though the DRAM will not lock up. mPPR provides non-volatile repair, making changes permanent after the repair cycle (duration tSELFREPAIR). The number of available repair elements per region is vendor-specific and not directly visible to the host, which must rely on MBIST transparency in MR to determine success. Any outstanding sPPR must be cleared before using mPPR. The repair is executed via a WRA command, and DRAM array data is not retained during the process."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "MRR_command_based_Default",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR25_OP_3",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "MRR command based (Default)",
+      "config_register": "",
+      "values": {},
+      "description": "Default mode reverted to by issuing an MRW to MR25:OP[3]=0. Once registered by the DRAM, it stops all pattern traffic by tCont_Exit. In this mode, the Read Training Pattern is accessed when the host issues an MRR command to the MR31 address, returning a pattern instead of the contents of a mode register. The timing of the read data return is the same as for an MRR or Read command. The Read Training Pattern is a full BL16 pattern for each MRR command issued, regardless of the MR0 Burst Length setting. No ACT command shall be issued prior to the completion of the BL16 data output. The DRAM supports non-target ODT."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Normal_1x_Refresh_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR14_OP_7",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MRW",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MRW",
+        "entity_type": "Command"
+      }
+    ],
+    "attributes": {
+      "name": "Normal 1x Refresh Mode",
+      "config_register": "",
+      "values": {},
+      "description": "Standard refresh mode with 1x refresh rate, serving as the default operational mode for DDR5 SDRAM. Transition to this mode from FGR 2x Refresh Mode requires specific command sequences and timing parameters. Activated via MRW command following REFsb command sequence, then validated through REFab commands. During this mode, the Global R Counter progresses through even values (n+2, n+4, n+6)."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Normal_Refresh_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR4_OP_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Normal Refresh Mode",
+      "config_register": "",
+      "values": {
+        "0": "Normal Refresh Mode (tRFC1)"
+      },
+      "description": "Normal Refresh mode setting with refresh cycle time tRFC1."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ODT_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "ODT Mode",
+      "config_register": "",
+      "values": {},
+      "description": "The ODT Mode of DDR5 SDRAM has five states: Data/Strobe Termination Disable, RTT_WR, RTT_NOM_RD, RTT_NOM_WR and RTT_PARK/DQS_RTT_PARK. The ODT Mode is enabled based on Mode Registers for each RTT. After entering Self-Refresh mode, DRAM automatically disables ODT termination and sets Hi-Z as termination state regardless of these settings."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Package_Output_Driver_Test_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR61_OP_4_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Package Output Driver Test Mode",
+      "config_register": "",
+      "values": {},
+      "description": "This optional mode allows for characterization of the DRAM package by allowing the host to individually turn on the output driver of a single bit of the DRAM, while all other bits remain terminated. Entering into this mode is done by programming any value in MR61 other than 0. A reset of the DDR5 SDRAM is required after exiting the package output driver test mode."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Partial_Array_Self_Refresh_PASR",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR60",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Partial Array Self Refresh (PASR)",
+      "config_register": "",
+      "values": {
+        "0": "Normal refresh operation for the segment (Default)",
+        "1": "Masks that segment (NOT refreshed during self refresh)"
+      },
+      "description": "PASR has been deprecated starting with spec working revision 1.90, JESD79-5C-v1.30. All MR60 bits will behave as RFU on devices that do not support PASR. DDR5 DRAMs may contain an optional feature that disables refresh to selected segments in each bank when in self refresh. The feature allows for lower self refresh power if portions of the DRAMs are not required to retain data. Each bank is divided into six or eight segments based on the three highest row address bits supported by the DRAM device's density. Non-Binary density devices are divided into 6 segments as the 110 and 111 encodings of the PASR segment row bits are not used. Binary densities are divided into 8 segments. MR60 provides the segment mask for all banks, with one bit per segment. A 0 (default) in the bit position provides normal refresh operation for the segment while a 1 masks that segment. Masked segments are NOT refreshed during self refresh. Note that this affects Self Refresh only. All segments are refreshed by refresh command when out of self refresh."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "PDA_Enumerate_ID_Programming_mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "PDA Enumerate ID Programming mode",
+      "config_register": "",
+      "values": {},
+      "description": "During the PDA Enumerate ID Programming mode, only one enumerate command is allowed to a device. Once the PDA Enumerate ID is programmed, any change for the PDA Enumerate ID requires DRAM to enter into PDA Enumerate ID Programming mode. Entry is achieved by sending MPC with 'Enter PDA Enumerate Programming Mode' opcode. Programming involves sending PDA Enumerate ID with a 4-bit value in the opcode with device DQ signals low. Exit is achieved by sending MPC with 'Exit PDA Enumerate Programming Mode' opcode."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "PDA_Enumerate_Programming_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "OP70",
+        "entity_type": "MPC Command"
+      }
+    ],
+    "attributes": {
+      "name": "PDA Enumerate Programming Mode",
+      "config_register": "",
+      "values": {
+        "0000 1011B": "Enabled"
+      },
+      "description": "The PDA Enumerate Programming Mode is used to program the unique PDA Enumerate ID using DQ signals and is entered by sending MPC command cycles with OP[7:0]=0000 1011B. This is the only mode that utilizes DQ signals for PDA addressing; once programmed, subsequent commands must not use DQ signals. While enabled, Data Mask and PDA Enumerate are mutually exclusive (DM_n must be high or disabled), and the BC8 mode register setting is ignored. Only PDA Enumerate ID MPC commands and Exit PDA Enumerate Programming Mode MPC commands are permitted. The host must wait tMPC_Delay after entry before issuing the first PDA Enumerate ID command. The PDA Enumerate ID command is qualified with DQ0 (x4/x8) or DQL0 (x16) using DQS signals, while the Exit command does not require DQ qualification."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Per_Row_Activation_Counting",
+    "entity_type": "mode",
+    "aliases": [
+      "PRAC"
+    ],
+    "governed_by": [
+      {
+        "name": "MR70_OP_0",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR70_OP_1",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR70_OP_1",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Per Row Activation Counting",
+      "config_register": "",
+      "values": {},
+      "description": "Per Row Activation Counting (PRAC) is enabled by the host setting MR70:OP[1] to 1B, which requires initialization. On-the-fly switching between modes is not permitted. Once enabled, PRAC cannot be disabled by writing 0B to MR70:OP[1]; a DRAM Reset is required to disable PRAC and return to legacy mode. When PRAC is supported but disabled (MR70:OP[1]=0B), associated Mode Registers can be accessed, but no PRAC-related behaviors are executed. Additionally, Activation Counter Initialization, PRAC Testing, and Alert Verification must be disabled prior to enabling PRAC. Reading MR70:OP[1] via Mode Register Read reflects the current PRAC enabled/disabled status."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Power_Down",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Power-Down",
+      "config_register": "",
+      "values": {},
+      "description": "Entering Power-Down deactivates the input and output buffers, excluding CK_t, CK_c, CS_n, RESET_n which remain enabled throughout the duration. If CA11=L during the PDE command, command input buffers CA1 and CA4 remain enabled, allowing Non-Target (NT) On-Die Termination (ODT) commands to be passed through and decoded; DRAM monitors NT ODT commands and does not exit Power-Down as a result. Optionally, CA0, CA2, CA3, and CA5 may remain enabled to decode NT ODT commands during PDE and PDX. If CA11=H during the PDE command, only the PDX command, qualified by CS_n, is legal. If CA11=L during the PDE command, only NT ODT commands and PDX commands, qualified by CS_n, are legal. Host shall not issue MRR NT ODT commands during Power-Down when MR0:OP[1:0]=01."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Power_Down_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Power-Down Mode",
+      "config_register": "",
+      "values": {},
+      "description": "DDR5's Power-Down (PD) mode is new to the DDR family, as it no longer has a CKE pin to control entry and exit. Instead, the Power-Down Entry (PDE)/Power-Down Exit (PDX) move to command based, triggered by the CS_n. Once in PD mode, the CS_n acts effectively like the historic CKE pin, waiting for it to transition from HIGH to LOW (with its command). In PD mode, CS_n should be sampled on every edge."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "PRAC_Testing",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR71_OP_5",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "PRAC Testing",
+      "config_register": "",
+      "values": {
+        "0B": "Disabled",
+        "1B": "Enabled"
+      },
+      "description": "An optional test mode for PRAC may be included to check the ability of the DRAM to reach a threshold per row or fill the row address queue and issue the ABO."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "precharge_Power_Down_mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "precharge Power-Down mode",
+      "config_register": "",
+      "values": {},
+      "description": "During Power-Down, if all banks are closed after any in-progress commands are completed, the device will be in precharge Power-Down mode"
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Read_Preamble_Training_Mode",
+    "entity_type": "mode",
+    "aliases": [
+      "Preamble Training Mode",
+      "Read preamble training mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR2_OP_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Read Preamble Training Mode",
+      "config_register": "",
+      "values": {
+        "0B": "Normal Mode (Default)",
+        "1B": "Read Preamble Training"
+      },
+      "description": "The DRAM enters Read Preamble Training Mode by setting MR2:OP[0] = 1 and exits by setting MR2:OP[0] = 0. Upon enabling, the device drives DQS_t LOW and DQS_c HIGH within tSDOn, maintaining these levels until an MRR command is issued. During this mode, only MRR commands are supported for data transactions. Allowed commands include MPC (when Active), MRW, MRR, REFab, REFsb, RFMab, RFMsb, and NOP, while prohibited commands include MPC (when All Banks Idle), ACT, WRP, WRPA, WR, WRA, RD, RDA, VrefCA, VrefCS, PREab, PREsb, PREpb, SRE, SREF, PDE, and PDX. Read Preamble Training should not be disturbed by an ACT command until completion. During training, a 1 tCK preamble is used instead of the programmed DQS preamble setting. Once an MRR command is issued, the device drives DQS_t/DQS_c after CL-tRPRE (where tRPRE=1CK), similar to a normal READ burst with the Read DQS Offset setting from MR40 applied. In response to an MRR to the designated Read Training Pattern Address, the device drives the DQ pattern per the Read Pattern configuration, allowing sequenced MRR commands for back-to-back bursts on the DQ bus. The mode is exited within tSDOff after setting MR2:OP[0]."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Read_Training_Continuous_Burst_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR25_OP_3",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Read Training Continuous Burst Mode",
+      "config_register": "",
+      "values": {},
+      "description": "An alternate continuous burst mode configured with MRW to MR25:OP[3]=1. Once configured, an MRR to MR31 on the target DRAM starts the pattern output and automatically continues to output the appropriate pattern until stopped by either a system reset or issuing an MRW to MR25:OP[3]=0. Only an MRR to MR31 and an MRW to set MR25:OP[3]=0 are allowed after entering this mode; issuing any other MRR is invalid. Data output is a repeated BL16 pattern, regardless of the MR0 Burst Length setting. The host shall disable Read CRC prior to using this mode. During output, the DRAM sets ODT to DQS_RTT_OFF and RTT_OFF for DQS and DQ. If a non-target rank provides termination, it terminates DQ ODT to RTT_NOM_RD (MR35:OP[5:3]) during the BL16 associated with the MRR NT command."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RTT_NOM_RD",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "RTT_NOM_RD",
+      "config_register": "",
+      "values": {},
+      "description": "One of the five states of ODT Mode. The value of RTT is determined by the settings of mode register bits."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RTT_NOM_WR",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "RTT_NOM_WR",
+      "config_register": "",
+      "values": {},
+      "description": "One of the five states of ODT Mode. The value of RTT is determined by the settings of mode register bits."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RTT_OFF",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR36_OP_2_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "RTT_OFF",
+      "config_register": "",
+      "values": {},
+      "description": "The default RTT state for Loopback. In this state, both the LBDQS and LBDQ outputs are disabled."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RTT_PARK_DQS_RTT_PARK",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "RTT_PARK/DQS_RTT_PARK",
+      "config_register": "",
+      "values": {},
+      "description": "One of the five states of ODT Mode. The value of RTT is determined by the settings of mode register bits."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RTT_WR",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "RTT_WR",
+      "config_register": "",
+      "values": {},
+      "description": "One of the five states of ODT Mode. The value of RTT is determined by the settings of mode register bits."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Self_Refresh_mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Self Refresh mode",
+      "config_register": "",
+      "values": {},
+      "description": "DDR5 SDRAM can enter Self Refresh mode anytime in Normal Refresh and FGR mode without any restriction on the number of Refresh commands that have been issued during the mode before the Self Refresh entry. Upon Self Refresh exit, one additional Refresh must be issued in addition to the normally scheduled Refresh commands. Extra Refresh command(s) may also be required depending on the condition of the Self Refresh entry. In Normal Refresh mode, there are no special restrictions. If performing REFab commands in FGR mode, it is recommended that there should be an even number of REFab commands before entry into Self Refresh since the last Self Refresh exit or MRW command that set the FGR mode. If this condition is met, no additional refresh commands are required upon Self Refresh exit. If this condition is not met, one extra REFab command is required to be issued to the DDR5 SDRAM upon Self Refresh exit."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Soft_Post_Package_Repair",
+    "entity_type": "mode",
+    "aliases": [
+      "sPPR"
+    ],
+    "governed_by": [],
+    "attributes": {
+      "name": "Soft Post Package Repair",
+      "config_register": "",
+      "values": {},
+      "description": "Soft Post Package Repair (sPPR) is a volatile repair mode where corrections persist only as long as VDD remains within the operating range; repairs are erased when VDD is removed, the device is reset, or an sPPR undo command is performed on an unlocked row. Entry into the mode is protected by a sequential MRW guard key requiring four commands issued immediately in a specified order; interruptions from other MRW/R or non-MR commands (such as ACT, WR, RD) will prevent execution but will not lock up the DRAM. The repair cycle length is WL + 8tCK + tWR. By default, one repair element is available per Bank Group, with an optional configuration for one per Bank. Previous hard Post Package Repairs (hPPR) are allowed within a repair region before sPPR is applied. The repair is initiated via a WR command, and the DRAM retains array data during the process."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Soft_Post_Package_Repair_sPPR",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "Soft Post Package Repair (sPPR)",
+      "config_register": "",
+      "values": {},
+      "description": "Soft Post Package Repair (sPPR) is a way to quickly, but temporarily, repair one row address per Bank Group on a DDR5 DRAM device, contrasted to hPPR which takes longer but is permanent repair of a row address. Entry into sPPR is through a register enable, ACT command is used to transmit the bank and row address of the row to be replaced in DRAM. For the non-binary density, an ACT command with invalid row addresses, both MSB and MSB-1 address bits are \"HIGH\", shall not be allowed since it may consume the PPR resource. After tRCD time, a BL16 WR command is used to select the individual DRAM through the DQ bits and to transfer the repair address into an internal register in the DRAM. After a write recovery time and PRE, the sPPR mode can be exited and normal operation can resume. Care must be taken that refresh is not violated for the other rows in the array during soft repair time. Also note that the DRAM will retain the soft repair information inside the DRAM as long as VDD remains within the operating region. If DRAM power is removed or the DRAM is RESET, the soft repair will revert to the un-repaired state. hPPR and sPPR may not be enabled at the same time. sPPR must have been disabled, cleared and unlocked (if DRAM supports optional sPPR undo/lock) prior to entering hPPR, MBIST or mPPR modes. With sPPR, DDR5 can repair one Row address per BG (Default) or one row address per bank (Optional). If the hPPR resources for a BG are used up, the bank group will have no more available resources for soft PPR. If a repair sequence is issued to a BG with no repair resources available, the DRAM will ignore the programming sequence."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "sPPR_mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR23_OP_2_1",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "sPPR mode",
+      "config_register": "",
+      "values": {
+        "01B": "Enabled",
+        "00B": "Exit"
+      },
+      "description": "Soft Post Package Repair mode used to repair row failures. sPPR resources are shared with hPPR; hPPR resource designation registers (MR 54, 55, 56, 57) must be checked prior to ensure resources are available. Before entering, all banks shall be precharged and idle, and CRC mode must be disabled. Enabled via MR23 bits OP[2:1]=01. Entry sequence requires Guard Key (four consecutive MRW commands), ACT command with CID/Bank/Row Fail address, and WR command. Target DRAM DQ[3:0] must be LOW for 8tCK after WL; non-target DRAMs DQ[3:0] must be HIGH. Wait tPGM_sPPR(min) then issue PRE, then wait tRP. Exit via MR23 bits OP[2:1]=00. Refresh command is not allowed between sPPR MRS entry and exit."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "WL_Training_Mode",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "WL Training Mode",
+      "config_register": "",
+      "values": {
+        "0B": "Exit WL Training Mode",
+        "1B": "Enter WL Training Mode"
+      },
+      "description": "Used when Internal Write Timing = 0 (External WL Training) and when Internal Write Timing = 1 (Internal WL Training). To enter WL Training Mode the MR field must be programmed to 1. To exit WL Training Mode the MR field must be programmed to 0. MRR's are not supported during Write Leveling. This mode register is programmed via an explicit MPC command only. This is set during WL Training, after the host DQS has been aligned to the ideal External WL timings. The Internal Write Timing is enabled and the WL Internal Timing Alignment is set to ensure the internal Write Enable aligns within tDQS2CK of the external WL Trained location."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Write_Burst_Output_Mode",
+    "entity_type": "mode",
+    "aliases": [
+      "Loopback Write Burst Output Mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR53_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Write Burst Output Mode",
+      "config_register": "",
+      "values": {
+        "1B": "Write Burst Output Mode"
+      },
+      "description": "Write Burst Output Mode is enabled when MR53:OP[7] is set to 1B. In this mode, the selected DM/DQ state is output on LBDQ only when qualified by the write enable signal, meaning loopback data is generated exclusively during the write burst and is masked during DQS toggles in the preamble or postamble. Normal write operations for Command, DQS, and DM/DQ are assumed, and standard MR settings for preamble, postamble, and CWL apply. To prevent loopback interference within the normal data path, the DRAM may optionally output a second preamble pulse in the specific case where WPRE=4CK and certain phases are selected (Phase C or D for Data Burst Bit alignment, or Phase A or B for Strobe alignment), resulting in inverted phases compared to normal behavior. Furthermore, 2-way or 4-way interleave loopback implementation influences phase alignment based on write command spacing. If write commands are spaced at BL/2 to ensure continuous DQS toggles, the LBDQS/LBDQ output aligns with the selected phase for all write bursts. However, if gaps between write commands exceed BL/2, the output phase is determined by analyzing specific conditions, including interleave implementation, selected phase, data rate, preamble, postamble, and write burst gap duration."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Write_CRC_Auto_Disable_mode",
+    "entity_type": "mode",
+    "aliases": [
+      "Write CRC auto-disable mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR50_OP_4",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR51_OP_6_0",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR52_OP_6_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Write CRC Auto-Disable mode",
+      "config_register": "",
+      "values": {
+        "0B": "Disabled",
+        "1B": "Enabled"
+      },
+      "description": "Write CRC Auto-Disable mode is enabled by programming the enable bit MR50:OP[4] to '1', causing the DDR5 SDRAM to count Write CRC error occurrences per device within a programmable Auto-Disable Window (MR52) against a Threshold (MR51). When the error count exceeds the Threshold within the Window, Write CRC error checking is disabled for all nibbles, the status bit MR50:OP[5] is set to '1', and the DRAM ceases to drive ALERT_n low on subsequent errors until checking is re-enabled. Configuration of the Threshold and Window registers is permitted only when the mode is disabled (MR50:OP[4]=0). Disabling the mode resets the error counter and restarts the Window. If the status bit is set, it must be reset to '0' to resume error counting, which also resets the counter and Window."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Write_Leveling_Internal_Cycle_Alignment_Operation",
+    "entity_type": "mode",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR2_OP_7",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR2_OP_1",
+        "entity_type": "mode_register"
+      },
+      {
+        "name": "MR3",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Write Leveling Internal Cycle Alignment Operation",
+      "config_register": "",
+      "values": {},
+      "description": "Internal Cycle Alignment training begins when an MRW command is issued to enable Internal Write Timing in MR2. The host sweeps the Write Leveling Internal Cycle Alignment (WICA) delay settings in MR3, starting with the 0tCK offset default. Increasing the WICA mode register offset setting speeds up the timing of the WRITE command by reducing the WRITE Command to Internal Write Pulse delay until the DQS is aligned with the internal Write Leveling Pulse assertion. Alignment results in a logic HIGH on the DQ pins."
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Write_Leveling_Mode",
+    "entity_type": "mode",
+    "aliases": [
+      "Write Leveling Training Mode"
+    ],
+    "governed_by": [
+      {
+        "name": "MR2_OP_1",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Write Leveling Mode",
+      "config_register": "",
+      "values": {
+        "0B": "Write Leveling Training Mode Disabled (Exit)",
+        "1B": "Write Leveling Training Mode Enabled (Enter)"
+      },
+      "description": "Write Leveling Mode is initiated by the memory controller to align DQS signals with pin-level Write Latency timings. Entry is enabled by programming MR2:OP[1]=1 via an MRW command, while exit is achieved by setting MR2:OP[1]=0. Prior to entry, the controller must drive DQS signals differentially low, and disable DM (MR5:OP[5]=0) and TDQS (MR5:OP[4]=0) if previously enabled. Upon entry, DQ pins are in an undefined driving mode, and only BL16 Mode is supported. After a tWLPEN delay following the MRW command, the controller may send WRITE commands followed by strobe pulses. The DRAM samples the Internal Write Leveling Pulse relative to the first DQS toggle of the data burst sequence; when Internal Write Timing is disabled, this pulse aligns with the rising edge of the differential CK signal coinciding with CAS Write Latency (CWL). The sampling result is asynchronously fed back on the DQ bus between tWLOmin and tWLOmax. The controller adjusts DQS delay settings based on this feedback; once a 0 to 1 transition on the DQ bus is detected, the DQS delay is locked, achieving external write leveling. During this mode, ACT and PRE commands are ignored by the DRAM, and non-target ranks in the system must have Write Leveling Mode disabled."
+    },
+    "sampleable": false
+  }
+]

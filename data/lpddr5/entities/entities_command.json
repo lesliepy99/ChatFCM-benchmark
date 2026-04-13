@@ -1,0 +1,2305 @@
+[
+  {
+    "name": "DES",
+    "entity_type": "command",
+    "aliases": [
+      "DES"
+    ],
+    "attributes": {
+      "name": "DESELECT (DES)",
+      "abbreviation": "DES",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "L",
+              "CA0": "X",
+              "CA1": "X",
+              "CA2": "X",
+              "CA3": "X",
+              "CA4": "X",
+              "CA5": "X",
+              "CA6": "X"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "Any",
+            "pins": {
+              "CS": "X",
+              "CA0": "X",
+              "CA1": "X",
+              "CA2": "X",
+              "CA3": "X",
+              "CA4": "X",
+              "CA5": "X",
+              "CA6": "X"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "NOP",
+    "entity_type": "command",
+    "aliases": [
+      "NOP"
+    ],
+    "attributes": {
+      "name": "NO OPERATION (NOP)",
+      "abbreviation": "NOP",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "L",
+              "CA5": "L",
+              "CA6": "L"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "Any",
+            "pins": {
+              "CS": "X",
+              "CA0": "X",
+              "CA1": "X",
+              "CA2": "X",
+              "CA3": "X",
+              "CA4": "X",
+              "CA5": "X",
+              "CA6": "X"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PDE",
+    "entity_type": "command",
+    "aliases": [
+      "PDE"
+    ],
+    "attributes": {
+      "name": "POWER DOWN ENTRY (PDE)",
+      "abbreviation": "PDE",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "L",
+              "CA5": "L",
+              "CA6": "H"
+            }
+          },
+          {
+            "phase": "R2",
+            "condition": "Any",
+            "pins": {
+              "CS": "L",
+              "CA0": "X",
+              "CA1": "X",
+              "CA2": "X",
+              "CA3": "X",
+              "CA4": "X",
+              "CA5": "X",
+              "CA6": "X"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "ACT_1",
+    "entity_type": "command",
+    "aliases": [
+      "ACT-1"
+    ],
+    "attributes": {
+      "name": "ACTIVATE-1 (ACT-1)",
+      "abbreviation": "ACT-1",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "R11",
+        "R13",
+        "BA2",
+        "BA3",
+        "R12"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "H",
+              "CA3": "R14",
+              "CA4": "R15",
+              "CA5": "R16",
+              "CA6": "R17"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "BG",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BG0",
+              "CA3": "BG1",
+              "CA4": "R11",
+              "CA5": "R11",
+              "CA6": "R13"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "16B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "BA3",
+              "CA4": "R11",
+              "CA5": "R12",
+              "CA6": "R13"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "8B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "V",
+              "CA4": "R11",
+              "CA5": "R12",
+              "CA6": "R13"
+            },
+            "mode_ref": "BK/BG ORG"
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "ACT_2",
+    "entity_type": "command",
+    "aliases": [
+      "ACT-2"
+    ],
+    "attributes": {
+      "name": "ACTIVATE-2 (ACT-2)",
+      "abbreviation": "ACT-2",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "L",
+              "CA3": "R7",
+              "CA4": "R8",
+              "CA5": "R9",
+              "CA6": "R10"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "Any",
+            "pins": {
+              "CS": "X",
+              "CA0": "R0",
+              "CA1": "R1",
+              "CA2": "R2",
+              "CA3": "R3",
+              "CA4": "R4",
+              "CA5": "R5",
+              "CA6": "R6"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PRE_Per_Bank_All_Banks",
+    "entity_type": "command",
+    "aliases": [
+      "PRE"
+    ],
+    "attributes": {
+      "name": "PRECHARGE E (PRE) (Per Bank, All Banks)",
+      "abbreviation": "PRE",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "AB",
+        "BA2",
+        "BA3"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "H",
+              "CA5": "H",
+              "CA6": "H"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "BG",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BG0",
+              "CA3": "BG1",
+              "CA4": "V",
+              "CA5": "V",
+              "CA6": "AB"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "16B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "BA3",
+              "CA4": "V",
+              "CA5": "V",
+              "CA6": "AB"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "8B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "V",
+              "CA4": "V",
+              "CA5": "V",
+              "CA6": "AB"
+            },
+            "mode_ref": "BK/BG ORG"
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PRE_Per_Bank_w_o_address_sample",
+    "entity_type": "command",
+    "aliases": [
+      "PRE"
+    ],
+    "attributes": {
+      "name": "PRECHARGE E (PRE) (Per Bank, w/o address sample)",
+      "abbreviation": "PRE",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "BA2",
+        "BA3"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "H",
+              "CA5": "H",
+              "CA6": "H"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "BG",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BG0",
+              "CA3": "BG1",
+              "CA4": "V",
+              "CA5": "L",
+              "CA6": "L"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "16B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "BA3",
+              "CA4": "V",
+              "CA5": "L",
+              "CA6": "L"
+            },
+            "mode_ref": "BK/BG ORG"
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PRE_Per_Bank_w_address_sample",
+    "entity_type": "command",
+    "aliases": [
+      "PRE"
+    ],
+    "attributes": {
+      "name": "PRECHARGE E (PRE) (Per Bank, w/ address sample)",
+      "abbreviation": "PRE",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "BA2",
+        "BA3"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "H",
+              "CA5": "H",
+              "CA6": "H"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "BG",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BG0",
+              "CA3": "BG1",
+              "CA4": "V",
+              "CA5": "H",
+              "CA6": "L"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "16B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "BA3",
+              "CA4": "V",
+              "CA5": "H",
+              "CA6": "L"
+            },
+            "mode_ref": "BK/BG ORG"
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "REF_Per_Bank_All_Banks",
+    "entity_type": "command",
+    "aliases": [
+      "REF"
+    ],
+    "attributes": {
+      "name": "REFRESH (REF) (Per Bank, All Banks)",
+      "abbreviation": "REF",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "BA0",
+        "BA1",
+        "BG0",
+        "AB",
+        "BA2"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "H",
+              "CA5": "H",
+              "CA6": "L"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "BG",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BG0",
+              "CA3": "L",
+              "CA4": "V",
+              "CA5": "V",
+              "CA6": "AB"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "16B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "L",
+              "CA4": "V",
+              "CA5": "V",
+              "CA6": "AB"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "8B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "L",
+              "CA4": "V",
+              "CA5": "V",
+              "CA6": "AB"
+            },
+            "mode_ref": "BK/BG ORG"
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "RFMab_pb",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "RFMab/pb",
+      "abbreviation": "",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "BA0",
+        "BA1",
+        "BG0",
+        "SB0",
+        "AB",
+        "BA2"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "H",
+              "CA5": "H",
+              "CA6": "L"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "BG",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BG0",
+              "CA3": "H",
+              "CA4": "SB0",
+              "CA5": "L",
+              "CA6": "AB"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "16B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "H",
+              "CA4": "SB0",
+              "CA5": "L",
+              "CA6": "AB"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "8B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "H",
+              "CA4": "SB0",
+              "CA5": "L",
+              "CA6": "AB"
+            },
+            "mode_ref": "BK/BG ORG"
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "DFMpb",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "DFMpb",
+      "abbreviation": "",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "BA2",
+        "BA3"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "H",
+              "CA5": "H",
+              "CA6": "L"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "BG",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BG0",
+              "CA3": "H",
+              "CA4": "BG1",
+              "CA5": "H",
+              "CA6": "L"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "16B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "H",
+              "CA4": "BA3",
+              "CA5": "H",
+              "CA6": "L"
+            },
+            "mode_ref": "BK/BG ORG"
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MWR",
+    "entity_type": "command",
+    "aliases": [
+      "MWR"
+    ],
+    "attributes": {
+      "name": "MASK WRITE (MWR)",
+      "abbreviation": "MWR",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "C0",
+        "C3",
+        "C4",
+        "C5",
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "C1",
+        "C2",
+        "AP",
+        "BA2",
+        "BA3"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "H",
+              "CA2": "L",
+              "CA3": "C0",
+              "CA4": "C3",
+              "CA5": "C4",
+              "CA6": "C5"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "BG",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BG0",
+              "CA3": "BG1",
+              "CA4": "C1",
+              "CA5": "C2",
+              "CA6": "AP"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "16B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "BA3",
+              "CA4": "C1",
+              "CA5": "C2",
+              "CA6": "AP"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "8B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "V",
+              "CA4": "C1",
+              "CA5": "C2",
+              "CA6": "AP"
+            },
+            "mode_ref": "BK/BG ORG"
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Write",
+    "entity_type": "command",
+    "aliases": [
+      "WR16",
+      "WR"
+    ],
+    "attributes": {
+      "name": "WRITE (WR16 or WR)",
+      "abbreviation": "WR16",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "C0",
+        "C3",
+        "C4",
+        "C5",
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "C1",
+        "C2",
+        "AP",
+        "BA2",
+        "BA3"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "H",
+              "CA2": "H",
+              "CA3": "C0",
+              "CA4": "C3",
+              "CA5": "C4",
+              "CA6": "C5"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "BG",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BG0",
+              "CA3": "BG1",
+              "CA4": "C1",
+              "CA5": "C2",
+              "CA6": "AP"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "16B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "BA3",
+              "CA4": "C1",
+              "CA5": "C2",
+              "CA6": "AP"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "8B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "V",
+              "CA4": "C1",
+              "CA5": "C2",
+              "CA6": "AP"
+            },
+            "mode_ref": "BK/BG ORG"
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Write32",
+    "entity_type": "command",
+    "aliases": [
+      "WR32"
+    ],
+    "attributes": {
+      "name": "WRITE32 (WR32)",
+      "abbreviation": "WR32",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "C3",
+        "C4",
+        "C5",
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "C1",
+        "C2",
+        "AP",
+        "BA2",
+        "BA3"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "BG/16B",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "H",
+              "CA3": "L",
+              "CA4": "C3",
+              "CA5": "C4",
+              "CA6": "C5"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "BG",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BG0",
+              "CA3": "BG1",
+              "CA4": "C1",
+              "CA5": "C2",
+              "CA6": "AP"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "16B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "BA3",
+              "CA4": "C1",
+              "CA5": "C2",
+              "CA6": "AP"
+            },
+            "mode_ref": "BK/BG ORG"
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Read",
+    "entity_type": "command",
+    "aliases": [
+      "RD16",
+      "RD"
+    ],
+    "attributes": {
+      "name": "READ (RD16 or RD)",
+      "abbreviation": "RD16",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "C0",
+        "C3",
+        "C4",
+        "C5",
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "C1",
+        "C2",
+        "AP",
+        "BA2",
+        "BA3",
+        "B4"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "H",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "C0",
+              "CA4": "C3",
+              "CA5": "C4",
+              "CA6": "C5"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "BG",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BG0",
+              "CA3": "BG1",
+              "CA4": "C1",
+              "CA5": "C2",
+              "CA6": "AP"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "16B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "BA3",
+              "CA4": "C1",
+              "CA5": "C2",
+              "CA6": "AP"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "8B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "B4",
+              "CA4": "C1",
+              "CA5": "C2",
+              "CA6": "AP"
+            },
+            "mode_ref": "BK/BG ORG"
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Read32",
+    "entity_type": "command",
+    "aliases": [
+      "RD32"
+    ],
+    "attributes": {
+      "name": "READ32 (RD32)",
+      "abbreviation": "RD32",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "C0",
+        "C3",
+        "C4",
+        "C5",
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "C1",
+        "C2",
+        "AP",
+        "BA2",
+        "BA3"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "BG/16B",
+            "pins": {
+              "CS": "H",
+              "CA0": "H",
+              "CA1": "L",
+              "CA2": "H",
+              "CA3": "C0",
+              "CA4": "C3",
+              "CA5": "C4",
+              "CA6": "C5"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "BG",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BG0",
+              "CA3": "BG1",
+              "CA4": "C1",
+              "CA5": "C2",
+              "CA6": "AP"
+            },
+            "mode_ref": "BK/BG ORG"
+          },
+          {
+            "phase": "F1",
+            "condition": "16B",
+            "pins": {
+              "CS": "X",
+              "CA0": "BA0",
+              "CA1": "BA1",
+              "CA2": "BA2",
+              "CA3": "BA3",
+              "CA4": "C1",
+              "CA5": "C2",
+              "CA6": "AP"
+            },
+            "mode_ref": "BK/BG ORG"
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "CAS",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "CAS",
+      "abbreviation": "",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "WS_WR",
+        "WS_R/D",
+        "WS_FS",
+        "DC0",
+        "DC1",
+        "DC2",
+        "DC3",
+        "WRX",
+        "WXSA",
+        "WXSB/B3"
+      ],
+      "description": "CAS command is used for WCK2CK syncrhonization. WS_WR, WS_RD and WS_FS are its protocol fields.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "H",
+              "CA3": "H",
+              "CA4": "WS_WR",
+              "CA5": "WS_R/D",
+              "CA6": "WS_FS"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "Any",
+            "pins": {
+              "CS": "X",
+              "CA0": "DC0",
+              "CA1": "DC1",
+              "CA2": "DC2",
+              "CA3": "DC3",
+              "CA4": "WRX",
+              "CA5": "WXSA",
+              "CA6": "WXSB/B3"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MPC",
+    "entity_type": "command",
+    "aliases": [
+      "MPC"
+    ],
+    "attributes": {
+      "name": "MULTI PURPOSE COMMAND (MPC)",
+      "abbreviation": "MPC",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "OP7",
+        "OP0",
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP4",
+        "OP5",
+        "OP6"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "H",
+              "CA5": "H",
+              "CA6": "OP7"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "Any",
+            "pins": {
+              "CS": "X",
+              "CA0": "OP0",
+              "CA1": "OP1",
+              "CA2": "OP2",
+              "CA3": "OP3",
+              "CA4": "OP4",
+              "CA5": "OP5",
+              "CA6": "OP6"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "SRE",
+    "entity_type": "command",
+    "aliases": [
+      "SRE"
+    ],
+    "attributes": {
+      "name": "SELF REFRESH ENTRY (SRE)",
+      "abbreviation": "SRE",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "DSM",
+        "PD"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "L",
+              "CA5": "H",
+              "CA6": "H"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "Any",
+            "pins": {
+              "CS": "X",
+              "CA0": "V",
+              "CA1": "V",
+              "CA2": "V",
+              "CA3": "V",
+              "CA4": "V",
+              "CA5": "DSM",
+              "CA6": "PD"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "SRX",
+    "entity_type": "command",
+    "aliases": [
+      "SRX"
+    ],
+    "attributes": {
+      "name": "SELF REFRESH EXIT (SRX)",
+      "abbreviation": "SRX",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "L",
+              "CA5": "H",
+              "CA6": "L"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "Any",
+            "pins": {
+              "CS": "X",
+              "CA0": "V",
+              "CA1": "V",
+              "CA2": "V",
+              "CA3": "V",
+              "CA4": "V",
+              "CA5": "V",
+              "CA6": "V"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MRW_1",
+    "entity_type": "command",
+    "aliases": [
+      "MRW-1"
+    ],
+    "attributes": {
+      "name": "MODE REGISTER WRITE-1 (MRW-1)",
+      "abbreviation": "MRW-1",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "MA0",
+        "MA1",
+        "MA2",
+        "MA3",
+        "MA4",
+        "MA5",
+        "MA6"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "H",
+              "CA5": "L",
+              "CA6": "H"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "Any",
+            "pins": {
+              "CS": "X",
+              "CA0": "MA0",
+              "CA1": "MA1",
+              "CA2": "MA2",
+              "CA3": "MA3",
+              "CA4": "MA4",
+              "CA5": "MA5",
+              "CA6": "MA6"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MRW_2",
+    "entity_type": "command",
+    "aliases": [
+      "MRW-2"
+    ],
+    "attributes": {
+      "name": "MODE REGISTER WRITE-2 (MRW-2)",
+      "abbreviation": "MRW-2",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "OP7",
+        "OP0",
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP4",
+        "OP5",
+        "OP6"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "L",
+              "CA5": "L",
+              "CA6": "OP7"
+            }
+          },
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "L",
+              "CA5": "L",
+              "CA6": "OP7"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "Any",
+            "pins": {
+              "CS": "X",
+              "CA0": "OP0",
+              "CA1": "OP1",
+              "CA2": "OP2",
+              "CA3": "OP3",
+              "CA4": "OP4",
+              "CA5": "OP5",
+              "CA6": "OP6"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "Any",
+            "pins": {
+              "CS": "X",
+              "CA0": "OP0",
+              "CA1": "OP1",
+              "CA2": "OP2",
+              "CA3": "OP3",
+              "CA4": "OP4",
+              "CA5": "OP5",
+              "CA6": "OP6"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MRR",
+    "entity_type": "command",
+    "aliases": [
+      "MRR"
+    ],
+    "attributes": {
+      "name": "MODE REGISTER READ (MRR)",
+      "abbreviation": "MRR",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "MA0",
+        "MA1",
+        "MA2",
+        "MA3",
+        "MA4",
+        "MA5",
+        "MA6"
+      ],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "H",
+              "CA5": "L",
+              "CA6": "L"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "Any",
+            "pins": {
+              "CS": "X",
+              "CA0": "MA0",
+              "CA1": "MA1",
+              "CA2": "MA2",
+              "CA3": "MA3",
+              "CA4": "MA4",
+              "CA5": "MA5",
+              "CA6": "MA6"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "WFF",
+    "entity_type": "command",
+    "aliases": [
+      "WFF"
+    ],
+    "attributes": {
+      "name": "WRITE FIFO (WFF)",
+      "abbreviation": "WFF",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "L",
+              "CA5": "H",
+              "CA6": "H"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "Any",
+            "pins": {
+              "CS": "X",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "L",
+              "CA5": "L",
+              "CA6": "L"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "RFF",
+    "entity_type": "command",
+    "aliases": [
+      "RFF"
+    ],
+    "attributes": {
+      "name": "READ FIFO (RFF)",
+      "abbreviation": "RFF",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "L",
+              "CA5": "H",
+              "CA6": "L"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "Any",
+            "pins": {
+              "CS": "X",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "L",
+              "CA5": "L",
+              "CA6": "L"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "RDC",
+    "entity_type": "command",
+    "aliases": [
+      "RDC"
+    ],
+    "attributes": {
+      "name": "READ DQ CALIBRATION (RDC)",
+      "abbreviation": "RDC",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [],
+      "description": "",
+      "syntax": {
+        "items": [
+          {
+            "phase": "R1",
+            "condition": "Any",
+            "pins": {
+              "CS": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "H",
+              "CA5": "L",
+              "CA6": "H"
+            }
+          },
+          {
+            "phase": "F1",
+            "condition": "Any",
+            "pins": {
+              "CS": "X",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "L",
+              "CA5": "L",
+              "CA6": "L"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [
+          "CS",
+          "CA[6:0]"
+        ],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  }
+]

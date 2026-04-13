@@ -1,0 +1,21 @@
+{
+    "spec": " Accesses within a given burst is currently limited to only sequential, interleaved is not supported. The ordering of accesses within a burst is determined by the burst length and the starting column address as shown in Table . The burst length is defined by bits OP[1:0] of Mode Register MR0. Burst length options include BC8 OTF, BL16, BL32 (optional) and BL32 OTF.",
+    "entities": [
+      {
+        "name": "Burst_Length",
+        "entity_type": "parameter"
+      }
+
+    ],
+    "page": 182,
+    "checkpoints": [
+      {
+        "checkpoint": "check that  Burst length options include BC8 OTF, BL16, BL32 (optional) and BL32 OTF.",
+        "relation_type": "enumeration"
+      }
+    ],
+    "relevant_chunks":
+    {
+      "mr0": "3.5.2 MR0 (MA[7:0]=00H) Burst Length and CAS Latency\nMR0 Register Information\nOP OP OP OP OP OP OP OP\nCAS Latency (CL) Burst Length\nFunction Register Type Operand Data Notes\nBurst Length R/W OP[1:0] 00B: BL16\n01B: BC8 OTF\n10B: BL32 (Optional)\n11B: BL32 OTF (Optional)\nCAS Latency (CL) R/W OP[7:2] 000000B: 22\n000001B: 24\n000010B: 26\n000011B: 28\n...\n010011B: 60\n010100B: 62\n010101B: 64\n010110B: 66\n010111B: 68\n011000B: 70\n011001B: 72\n...\n011101B: 80\n011110B: 82\n011111B: 84\n100000B: 86\n100001B: 88\n100010B: 90\n100011B: 92\n100100B: 94\nAll other encodings reserved.\nNOTE 1 Range covers both Monolithic DDR5 and 3DS-DDR5 devices up to 8800 9200\nNOTE 2 CWL=CL-2, also known as WL=RL-2."
+    }
+  }

@@ -1,0 +1,3921 @@
+[
+  {
+    "name": "MR0_OP_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR0",
+    "attributes": {
+      "bits": "OP[0]",
+      "description": "NT-ODT DQ/RDQS Timing Separation | Encoding: 0: Device supports same DQ/RDQS NT-ODT Timing; 1: Device supports separated DQ/RDQS NT-ODT Timing",
+      "encoding": {
+        "0": "Device supports same DQ/RDQS NT-ODT Timing",
+        "1": "Device supports separated DQ/RDQS NT-ODT Timing"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR0_OP_1",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR0",
+    "attributes": {
+      "bits": "OP[1]",
+      "description": "Latency Mode | Encoding: 0: Device supports X16 mode latency; 1: Device supports byte mode latency",
+      "encoding": {
+        "0": "Device supports X16 mode latency",
+        "1": "Device supports byte mode latency"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR0_OP_2",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR0",
+    "attributes": {
+      "bits": "OP[2]",
+      "description": "Enhanced WCK Always-On Mode | Encoding: 0: Device does not support Enhanced WCK Always-ON mode; 1: Device supports Enhanced WCK Always-ON mode",
+      "encoding": {
+        "0": "Device does not support Enhanced WCK Always-ON mode",
+        "1": "Device supports Enhanced WCK Always-ON mode"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR0_OP_3",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR0",
+    "attributes": {
+      "bits": "OP[3]",
+      "description": "Optimized Refresh Mode | Encoding: 0: Device does not support Optimized Refresh mode; 1: Device supports Optimized Refresh mode",
+      "encoding": {
+        "0": "Device does not support Optimized Refresh mode",
+        "1": "Device supports Optimized Refresh mode"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR0_OP_4",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR0",
+    "attributes": {
+      "bits": "OP[4]",
+      "description": "DMI Output Behavior Mode | Encoding: 0: Device only supports DMI Behavior mode1; 1: Device supports both DMI Behavior mode1, 2 and mode selection",
+      "encoding": {
+        "0": "Device only supports DMI Behavior mode1",
+        "1": "Device supports both DMI Behavior mode1, 2 and mode selection"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR0_OP_5",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR0",
+    "attributes": {
+      "bits": "OP[5]",
+      "description": "Unified NT-ODT Behavior | Encoding: 0: The NT-ODT behavior does not follow the unified NT-ODT behavior; 1: The NT-ODT behavior follows the unified NT-ODT behavior",
+      "encoding": {
+        "0": "The NT-ODT behavior does not follow the unified NT-ODT behavior",
+        "1": "The NT-ODT behavior follows the unified NT-ODT behavior"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR0_OP_6",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR0",
+    "attributes": {
+      "bits": "OP[6]",
+      "description": "Pre-Emphasis | Encoding: 0: Pre-Emphasis mode not supported; 1: Pre-Emphasis mode supported",
+      "encoding": {
+        "0": "Pre-Emphasis mode not supported",
+        "1": "Pre-Emphasis mode supported"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR0_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR0",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "Per-pin DFE | Encoding: 0: Per-pin DFE mode not supported; 1: Per-pin DFE mode supported",
+      "encoding": {
+        "0": "Per-pin DFE mode not supported",
+        "1": "Per-pin DFE mode supported"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR1_OP_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "CS ODT OP Support"
+    ],
+    "parent_register": "MR1",
+    "attributes": {
+      "bits": "OP[0]",
+      "description": "CS ODT behavior option support | Encoding: 0: CS ODT behavior option not supported; 1: CS ODT behavior option supported",
+      "encoding": {
+        "0": "CS ODT behavior option not supported",
+        "1": "CS ODT behavior option supported"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR1_OP_1",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR1",
+    "attributes": {
+      "bits": "OP[1]",
+      "description": "Adaptive Refresh Management (ARFM) support | Encoding: 0: Adaptive Refresh Management not supported; 1: Adaptive Refresh Management supported",
+      "encoding": {
+        "0": "Adaptive Refresh Management not supported",
+        "1": "Adaptive Refresh Management supported"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR1_OP_2",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR1",
+    "attributes": {
+      "bits": "OP[2]",
+      "description": "Directed Refresh Management (DRFM) support | Encoding: 0: Directed Refresh Management not supported; 1: Directed Refresh Management supported",
+      "encoding": {
+        "0": "Directed Refresh Management not supported",
+        "1": "Directed Refresh Management supported"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR1_OP_3",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR1",
+    "attributes": {
+      "bits": "OP[3]",
+      "description": "CK mode | Encoding: 0: Differential (Default); 1: Single Ended",
+      "encoding": {
+        "0": "Differential (Default)",
+        "1": "Single Ended"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR1_OP_7_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Write Latency"
+    ],
+    "parent_register": "MR1",
+    "attributes": {
+      "bits": "OP[7:4]",
+      "description": "WL | Encoding: raw: WL (x16/ch and x8/ch). WCK:CK 2:1: [OP[7:4] 0000B -> (Set A: 4, Set B: 4), OP[7:4] 0001B -> (Set A: 6, Set B: 6), OP[7:4] 0010B -> (Set A: 8, Set B: 8), OP[7:4] 0011B -> (Set A: 10, Set B: 10), OP[7:4] 0100B -> (Set A: 12, Set B: 14), OP[7:4] 0101B -> (Set A: 14, Set B: 16)]. WCK:CK 4:1: [OP[7:4] 0000B (default) -> (Set A: 2, Set B: 2), OP[7:4] 0001B -> (Set A: 3, Set B: 3), OP[7:4] 0010B -> (Set A: 4, Set B: 4), OP[7:4] 0011B -> (Set A: 4, Set B: 5), OP[7:4] 0100B -> (Set A: 5, Set B: 7), OP[7:4] 0101B -> (Set A: 5, Set B: 8), OP[7:4] 0110B -> (Set A: 6, Set B: 9), OP[7:4] 0111B -> (Set A: 6, Set B: 11), OP[7:4] 1000B -> (Set A: 7, Set B: 12), OP[7:4] 1001B -> (Set A: 8, Set B: 14), OP[7:4] 1010B -> (Set A: 9, Set B: 15), OP[7:4] 1011B -> (Set A: 9, Set B: 16), OP[7:4] 1100B -> (Set A: 11, Set B: 19), OP[7:4] 1101B -> (Set A: 12, Set B: 22)]. All others are RFU",
+      "encoding": {
+        "raw": "WL (x16/ch and x8/ch). WCK:CK 2:1: [OP[7:4] 0000B -> (Set A: 4, Set B: 4), OP[7:4] 0001B -> (Set A: 6, Set B: 6), OP[7:4] 0010B -> (Set A: 8, Set B: 8), OP[7:4] 0011B -> (Set A: 10, Set B: 10), OP[7:4] 0100B -> (Set A: 12, Set B: 14), OP[7:4] 0101B -> (Set A: 14, Set B: 16)]. WCK:CK 4:1: [OP[7:4] 0000B (default) -> (Set A: 2, Set B: 2), OP[7:4] 0001B -> (Set A: 3, Set B: 3), OP[7:4] 0010B -> (Set A: 4, Set B: 4), OP[7:4] 0011B -> (Set A: 4, Set B: 5), OP[7:4] 0100B -> (Set A: 5, Set B: 7), OP[7:4] 0101B -> (Set A: 5, Set B: 8), OP[7:4] 0110B -> (Set A: 6, Set B: 9), OP[7:4] 0111B -> (Set A: 6, Set B: 11), OP[7:4] 1000B -> (Set A: 7, Set B: 12), OP[7:4] 1001B -> (Set A: 8, Set B: 14), OP[7:4] 1010B -> (Set A: 9, Set B: 15), OP[7:4] 1011B -> (Set A: 9, Set B: 16), OP[7:4] 1100B -> (Set A: 11, Set B: 19), OP[7:4] 1101B -> (Set A: 12, Set B: 22)]. All others are RFU"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR2_OP_3_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Read latency) and nRBTP (Read Burst end to Precharge delay"
+    ],
+    "parent_register": "MR2",
+    "attributes": {
+      "bits": "OP[3:0]",
+      "description": "RL | Encoding: 0001: (RL Set 0: 5, RL Set 1: 5, RL Set 2: 5, nRBTP: 0); 0010: (RL Set 0: 7, RL Set 1: 7, RL Set 2: 7, nRBTP: 0); 0011: (RL Set 0: 8, RL Set 1: 8, RL Set 2: 10, nRBTP: 1); 0100: (RL Set 0: 10, RL Set 1: 10, RL Set 2: 12, nRBTP: 2); 0101: (RL Set 0: 12, RL Set 1: 12, RL Set 2: 14, nRBTP: 2)}]; RL and nRBTP (Link ECC on case, DVFSC disable, Enhanced DVFSC disable): [WCK:CK 4:1: {; 0000: (RL Set 0: 3, RL Set 1: 3, RL Set 2: 3, nRBTP: 0); 0110: (RL Set 0: 12, RL Set 1: 13, RL Set 2: 14, nRBTP: 2); 0111: (RL Set 0: 13, RL Set 1: 14, RL Set 2: 16, nRBTP: 2); 1000: (RL Set 0: 15, RL Set 1: 16, RL Set 2: 18, nRBTP: 3); 1001: (RL Set 0: 17, RL Set 1: 18, RL Set 2: 20, nRBTP: 4); 1010: (RL Set 0: 18, RL Set 1: 20, RL Set 2: 22, nRBTP: 4); 1011: (RL Set 0: 19, RL Set 1: 21, RL Set 2: 24, nRBTP: 4); 1100: (RL Set 0: 23, RL Set 1: 24, RL Set 2: 28, nRBTP: 6); 1101: (RL Set 0: 26, RL Set 1: 28, RL Set 2: 32, nRBTP: 6)}]; All others are RFU; All others: RFU",
+      "encoding": {
+        "0001": "(RL Set 0: 5, RL Set 1: 5, RL Set 2: 5, nRBTP: 0)",
+        "0010": "(RL Set 0: 7, RL Set 1: 7, RL Set 2: 7, nRBTP: 0)",
+        "0011": "(RL Set 0: 8, RL Set 1: 8, RL Set 2: 10, nRBTP: 1)",
+        "0100": "(RL Set 0: 10, RL Set 1: 10, RL Set 2: 12, nRBTP: 2)",
+        "0101": "(RL Set 0: 12, RL Set 1: 12, RL Set 2: 14, nRBTP: 2)}]; RL and nRBTP (Link ECC on case, DVFSC disable, Enhanced DVFSC disable): [WCK:CK 4:1: {",
+        "0000": "(RL Set 0: 3, RL Set 1: 3, RL Set 2: 3, nRBTP: 0)",
+        "0110": "(RL Set 0: 12, RL Set 1: 13, RL Set 2: 14, nRBTP: 2)",
+        "0111": "(RL Set 0: 13, RL Set 1: 14, RL Set 2: 16, nRBTP: 2)",
+        "1000": "(RL Set 0: 15, RL Set 1: 16, RL Set 2: 18, nRBTP: 3)",
+        "1001": "(RL Set 0: 17, RL Set 1: 18, RL Set 2: 20, nRBTP: 4)",
+        "1010": "(RL Set 0: 18, RL Set 1: 20, RL Set 2: 22, nRBTP: 4)",
+        "1011": "(RL Set 0: 19, RL Set 1: 21, RL Set 2: 24, nRBTP: 4)",
+        "1100": "(RL Set 0: 23, RL Set 1: 24, RL Set 2: 28, nRBTP: 6)",
+        "1101": "(RL Set 0: 26, RL Set 1: 28, RL Set 2: 32, nRBTP: 6)}]; All others are RFU",
+        "All others": "RFU"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR2_OP_7_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "nWR"
+    ],
+    "parent_register": "MR2",
+    "attributes": {
+      "bits": "OP[7:4]",
+      "description": "Write recovery | Encoding: raw: Refer to Table 66 (nWR Latency). Value (in nCK) depends on OP[7:4], WCK:CK Ratio, Data Rate, CK Frequency, and specific device configuration (x16/x8, DVFSC, Write Link ECC).",
+      "encoding": {
+        "raw": "Refer to Table 66 (nWR Latency). Value (in nCK) depends on OP[7:4], WCK:CK Ratio, Data Rate, CK Frequency, and specific device configuration (x16/x8, DVFSC, Write Link ECC)."
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR3_OP_2_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Pull-Down Drive Strength"
+    ],
+    "parent_register": "MR3",
+    "attributes": {
+      "bits": "OP[2:0]",
+      "description": "PDDS | Encoding: 000: RFU; 001: RZQ/1; 010: RZQ/2; 011: RZQ/3; 100: RZQ/4; 101: RZQ/5; 110: RZQ/6 (default); 111: Reserved",
+      "encoding": {
+        "000": "RFU",
+        "001": "RZQ/1",
+        "010": "RZQ/2",
+        "011": "RZQ/3",
+        "100": "RZQ/4",
+        "101": "RZQ/5",
+        "110": "RZQ/6 (default)",
+        "111": "Reserved"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR3_OP_4_3",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Bank/Bank Group Organization"
+    ],
+    "parent_register": "MR3",
+    "attributes": {
+      "bits": "OP[4:3]",
+      "description": "BK/BG ORG | Encoding: 00: BG Mode; 01: 8B Mode; 10: 16B Mode; 11: Reserved",
+      "encoding": {
+        "00": "BG Mode",
+        "01": "8B Mode",
+        "10": "16B Mode",
+        "11": "Reserved"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR3_OP_5",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Write Latency Set"
+    ],
+    "parent_register": "MR3",
+    "attributes": {
+      "bits": "OP[5]",
+      "description": "WLS | Encoding: 0: Write Latency Set \"A\" (default); 1: Write Latency Set \"B\"",
+      "encoding": {
+        "0": "Write Latency Set \"A\" (default)",
+        "1": "Write Latency Set \"B\""
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR3_OP_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DBI-Read select"
+    ],
+    "parent_register": "MR3",
+    "attributes": {
+      "bits": "OP[6]",
+      "description": "DBI-RD | Encoding: 0: Disabled (default); 1: Read DBI-DC Enabled",
+      "encoding": {
+        "0": "Disabled (default)",
+        "1": "Read DBI-DC Enabled"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR3_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DBI-Write select"
+    ],
+    "parent_register": "MR3",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "DBI-WR | Encoding: 0: Disabled (default); 1: Write DBI-DC Enabled",
+      "encoding": {
+        "0": "Disabled (default)",
+        "1": "Write DBI-DC Enabled"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR4_OP_4_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Refresh Multiplier"
+    ],
+    "parent_register": "MR4",
+    "attributes": {
+      "bits": "OP[4:0]",
+      "description": "RM | Encoding: 00000: SDRAM Low temperature operating limit exceeded; 00001: 8x; 00010: 6x; 00011: 4x; 00100: 3.3x; 00101: 2.5x; 00110: 2.0x; 00111: 1.7x; 01000: 1.3x; 01001: 1x (default); 01010: 0.7x; 01011: 0.5x; 01100: 0.25x, no de-rating; 01101: 0.25x, with de-rating; 01110: 0.125x, no de-rating; 01111: 0.125x, with de-rating; 11111: SDRAM High temperature operating limit exceeded, All others are reserved; All others: reserved",
+      "encoding": {
+        "00000": "SDRAM Low temperature operating limit exceeded",
+        "00001": "8x",
+        "00010": "6x",
+        "00011": "4x",
+        "00100": "3.3x",
+        "00101": "2.5x",
+        "00110": "2.0x",
+        "00111": "1.7x",
+        "01000": "1.3x",
+        "01001": "1x (default)",
+        "01010": "0.7x",
+        "01011": "0.5x",
+        "01100": "0.25x, no de-rating",
+        "01101": "0.25x, with de-rating",
+        "01110": "0.125x, no de-rating",
+        "01111": "0.125x, with de-rating",
+        "11111": "SDRAM High temperature operating limit exceeded, All others are reserved",
+        "All others": "reserved"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR4_OP_5",
+    "entity_type": "mode_register",
+    "aliases": [
+      "ZQ Update Flag"
+    ],
+    "parent_register": "MR4",
+    "attributes": {
+      "bits": "OP[5]",
+      "description": "ZQUF | Encoding: 0: No change in calibration code since previous ZQ Latch command; 1: Calibration code has changed since previous ZQ Latch command",
+      "encoding": {
+        "0": "No change in calibration code since previous ZQ Latch command",
+        "1": "Calibration code has changed since previous ZQ Latch command"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR4_OP_6",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR4",
+    "attributes": {
+      "bits": "OP[6]",
+      "description": "ZQ Initiator | Encoding: 0: Not ZQ Initiator die; 1: Initiator die for ZQ Calibration purposes",
+      "encoding": {
+        "0": "Not ZQ Initiator die",
+        "1": "Initiator die for ZQ Calibration purposes"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR4_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Temperature Update Flag"
+    ],
+    "parent_register": "MR4",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "TUF | Encoding: 0: No change in OP[4:0] since last MR4 read; 1: Change in OP[4:0] since last MR4 read (default)",
+      "encoding": {
+        "0": "No change in OP[4:0] since last MR4 read",
+        "1": "Change in OP[4:0] since last MR4 read (default)"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR5_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR5",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "LPDDR5 Manufacturer ID | Encoding: raw: See JEP166, LPDDR5 Manufacturer ID Codes",
+      "encoding": {
+        "raw": "See JEP166, LPDDR5 Manufacturer ID Codes"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR6_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR6",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "LPDDR5 Revision ID-1 | Encoding: 00000000: A-version; 00000001: B-version",
+      "encoding": {
+        "00000000": "A-version",
+        "00000001": "B-version"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR7_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR7",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "LPDDR5 Revision ID-2 | Encoding: 00000000: A-version; 00000001: B-version",
+      "encoding": {
+        "00000000": "A-version",
+        "00000001": "B-version"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR8_OP_1_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR8",
+    "attributes": {
+      "bits": "OP[1:0]",
+      "description": "Type | Encoding: 00: S32 (32n pre-fetch/8Banks), S16 SDRAM (16n pre-fetch/4Bank Groups), S16 SDRAM (16n pre-fetch /16 Banks); 01: LPDDR5X SDRAM (Support Range: Up to 8533Mbps); 10: LPDDR5X SDRAM (Support Range: Up to 9600Mbps); 11: RFU",
+      "encoding": {
+        "00": "S32 (32n pre-fetch/8Banks), S16 SDRAM (16n pre-fetch/4Bank Groups), S16 SDRAM (16n pre-fetch /16 Banks)",
+        "01": "LPDDR5X SDRAM (Support Range: Up to 8533Mbps)",
+        "10": "LPDDR5X SDRAM (Support Range: Up to 9600Mbps)",
+        "11": "RFU"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR8_OP_5_2",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR8",
+    "attributes": {
+      "bits": "OP[5:2]",
+      "description": "Density | Encoding: 0000: 2Gb; 0001: 3Gb; 0010: 4Gb; 0011: 6Gb; 0100: 8Gb; 0101: 12Gb; 0110: 16Gb; 0111: 24Gb; 1000: 32Gb, All Others: Reserved",
+      "encoding": {
+        "0000": "2Gb",
+        "0001": "3Gb",
+        "0010": "4Gb",
+        "0011": "6Gb",
+        "0100": "8Gb",
+        "0101": "12Gb",
+        "0110": "16Gb",
+        "0111": "24Gb",
+        "1000": "32Gb, All Others: Reserved"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR8_OP_7_6",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR8",
+    "attributes": {
+      "bits": "OP[7:6]",
+      "description": "IO Width | Encoding: 00: x16; 01: x8, All Others: Reserved",
+      "encoding": {
+        "00": "x16",
+        "01": "x8, All Others: Reserved"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR9_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR9",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "Vendor Specific Test Register | Encoding: raw: Vendor Specific",
+      "encoding": {
+        "raw": "Vendor Specific"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR10_OP_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR10",
+    "attributes": {
+      "bits": "OP[0]",
+      "description": "RDQS Post-amble mode | Encoding: 0: Toggle Mode (default); 1: Static Mode",
+      "encoding": {
+        "0": "Toggle Mode (default)",
+        "1": "Static Mode"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR10_OP_1",
+    "entity_type": "mode_register",
+    "aliases": [
+      "RD Pre-amble Length"
+    ],
+    "parent_register": "MR10",
+    "attributes": {
+      "bits": "OP[1]",
+      "description": "RDQS PRE-2 | Encoding: 0: Follow MR10_OP_5_4 (default); 1: Ignore MR10_OP_5_4, and Static : tRDQS_PRE+2*tWCK, Toggle : 2*tWCK",
+      "encoding": {
+        "0": "Follow MR10_OP_5_4 (default)",
+        "1": "Ignore MR10_OP_5_4, and Static : tRDQS_PRE+2*tWCK, Toggle : 2*tWCK"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR10_OP_3_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "WCK Post-amble Length"
+    ],
+    "parent_register": "MR10",
+    "attributes": {
+      "bits": "OP[3:2]",
+      "description": "WCK PST | Encoding: 00: 2.5*tWCK (default); 01: 4.5*tWCK; 10: 6.5*tWCK; 11: Reserved",
+      "encoding": {
+        "00": "2.5*tWCK (default)",
+        "01": "4.5*tWCK",
+        "10": "6.5*tWCK",
+        "11": "Reserved"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR10_OP_5_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "RD Pre-amble Length"
+    ],
+    "parent_register": "MR10",
+    "attributes": {
+      "bits": "OP[5:4]",
+      "description": "RDQS PRE-1 | Encoding: 00: Static:4*tWCK,Toggle:0 (Default); 01: Static:2*tWCK,Toggle:2*tWCK; 10: Static:0,Toggle:4*tWCK; 11: Static:tRDQS_PRE, Toggle:4*tWCK",
+      "encoding": {
+        "00": "Static:4*tWCK,Toggle:0 (Default)",
+        "01": "Static:2*tWCK,Toggle:2*tWCK",
+        "10": "Static:0,Toggle:4*tWCK",
+        "11": "Static:tRDQS_PRE, Toggle:4*tWCK"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR10_OP_7_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "RD Post-amble Length"
+    ],
+    "parent_register": "MR10",
+    "attributes": {
+      "bits": "OP[7:6]",
+      "description": "RDQS PST | Encoding: 00: 0.5*tWCK (Default); 01: 2.5*tWCK; 10: 4.5*tWCK; 11: Reserved",
+      "encoding": {
+        "00": "0.5*tWCK (Default)",
+        "01": "2.5*tWCK",
+        "10": "4.5*tWCK",
+        "11": "Reserved"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR11_OP_2_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DQ Bus Receiver On-Die-Termination"
+    ],
+    "parent_register": "MR11",
+    "attributes": {
+      "bits": "OP[2:0]",
+      "description": "DQ ODT | Encoding: 000: Disable (Default); 001: RZQ/1; 010: RZQ/2; 011: RZQ/3; 100: RZQ/4; 101: RZQ/5; 110: RZQ/6; 111: RFU",
+      "encoding": {
+        "000": "Disable (Default)",
+        "001": "RZQ/1",
+        "010": "RZQ/2",
+        "011": "RZQ/3",
+        "100": "RZQ/4",
+        "101": "RZQ/5",
+        "110": "RZQ/6",
+        "111": "RFU"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR11_OP_3",
+    "entity_type": "mode_register",
+    "aliases": [
+      "NT-ODT Enable"
+    ],
+    "parent_register": "MR11",
+    "attributes": {
+      "bits": "OP[3]",
+      "description": "Non Target ODT Enable | Encoding: 0: Non-Target ODT is disabled (Default); 1: Non-Target ODT is enabled",
+      "encoding": {
+        "0": "Non-Target ODT is disabled (Default)",
+        "1": "Non-Target ODT is enabled"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR11_OP_6_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "CA Bus Receiver On-Die-Termination"
+    ],
+    "parent_register": "MR11",
+    "attributes": {
+      "bits": "OP[6:4]",
+      "description": "CA ODT | Encoding: 000: Disable (Default); 001: RZQ/1; 010: RZQ/2; 011: RZQ/3; 100: RZQ/4; 101: RZQ/5; 110: RZQ/6; 111: RFU",
+      "encoding": {
+        "000": "Disable (Default)",
+        "001": "RZQ/1",
+        "010": "RZQ/2",
+        "011": "RZQ/3",
+        "100": "RZQ/4",
+        "101": "RZQ/5",
+        "110": "RZQ/6",
+        "111": "RFU"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR11_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [
+      "CS ODT behavior option"
+    ],
+    "parent_register": "MR11",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "CS ODT OP | Encoding: 0: Basic CS ODT behavior (default); 1: CS ODT behavior option",
+      "encoding": {
+        "0": "Basic CS ODT behavior (default)",
+        "1": "CS ODT behavior option"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR12_OP_6_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "CA) (VREF(CA) Setting"
+    ],
+    "parent_register": "MR12",
+    "attributes": {
+      "bits": "OP[6:0]",
+      "description": "VREF | Encoding: 0000000: 10.0%; 0000001: 10.5%; 0000010: 11.0%; 0000011: 11.5%; 0000100: 12.0%; 0000101: 12.5%; 0000110: 13.0%; 0000111: 13.5%; 0001000: 14.0%; 0001001: 14.5%; 0001010: 15.0%; 0001011: 15.5%; 0001100: 16.0%; 0001101: 16.5%; 0001110: 17.0%; 0001111: 17.5%; 0010000: 18.0%; 0010001: 18.5%; 0010010: 19.0%; 0010011: 19.5%; 0010100: 20.0%; 0010101: 20.5%; 0010110: 21.0%; 0010111: 21.5%; 0011000: 22.0%; 0011001: 22.5%; 0011010: 23.0%; 0011011: 23.5%; 0011100: 24.0%; 0011101: 24.5%; 0011110: 25.0%; 0011111: 25.5%; 0100000: 26.0%; 0100001: 26.5%; 0100010: 27.0%; 0100011: 27.5%; 0100100: 28.0%; 0100101: 28.5%; 0100110: 29.0%; 0100111: 29.5%; 0101000: 30.0%; 0101001: 30.5%; 0101010: 31.0%; 0101011: 31.5%; 0101100: 32.0%; 0101101: 32.5%; 0101110: 33.0%; 0101111: 33.5%; 0110000: 34.0%; 0110001: 34.5%; 0110010: 35.0%; 0110011: 35.5%; 0110100: 36.0%; 0110101: 36.5%; 0110110: 37.0%; 0110111: 37.5%; 0111000: 38.0%; 0111001: 38.5%; 0111010: 39.0%; 0111011: 39.5%; 0111100: 40.0%; 0111101: 40.5%; 0111110: 41.0%; 0111111: 41.5%; 1000000: 42.0%; 1000001: 42.5%; 1000010: 43.0%; 1000011: 43.5%; 1000100: 44.0%; 1000101: 44.5%; 1000110: 45.0%; 1000111: 45.5%; 1001000: 46.0%; 1001001: 46.5%; 1001010: 47.0%; 1001011: 47.5%; 1001100: 48.0%; 1001101: 48.5%; 1001110: 49.0%; 1001111: 49.5%; 1010000: 50.0% (default); 1010001: 50.5%; 1010010: 51.0%; 1010011: 51.5%; 1010100: 52.0%; 1010101: 52.5%; 1010110: 53.0%; 1010111: 53.5%; 1011000: 54.0%; 1011001: 54.5%; 1011010: 55.0%; 1011011: 55.5%; 1011100: 56.0%; 1011101: 56.5%; 1011110: 57.0%; 1011111: 57.5%; 1100000: 58.0%; 1100001: 58.5%; 1100010: 59.0%; 1100011: 59.5%; 1100100: 60.0%; 1100101: 60.5%; 1100110: 61.0%; 1100111: 61.5%; 1101000: 62.0%; 1101001: 62.5%; 1101010: 63.0%; 1101011: 63.5%; 1101100: 64.0%; 1101101: 64.5%; 1101110: 65.0%; 1101111: 65.5%; 1110000: 66.0%; 1110001: 66.5%; 1110010: 67.0%; 1110011: 67.5%; 1110100: 68.0%; 1110101: 68.5%; 1110110: 69.0%; 1110111: 69.5%; 1111000: 70.0%; 1111001: 70.5%; 1111010: 71.0%; 1111011: 71.5%; 1111100: 72.0%; 1111101: 72.5%; 1111110: 73.0%; 1111111: 73.5%",
+      "encoding": {
+        "0000000": "10.0%",
+        "0000001": "10.5%",
+        "0000010": "11.0%",
+        "0000011": "11.5%",
+        "0000100": "12.0%",
+        "0000101": "12.5%",
+        "0000110": "13.0%",
+        "0000111": "13.5%",
+        "0001000": "14.0%",
+        "0001001": "14.5%",
+        "0001010": "15.0%",
+        "0001011": "15.5%",
+        "0001100": "16.0%",
+        "0001101": "16.5%",
+        "0001110": "17.0%",
+        "0001111": "17.5%",
+        "0010000": "18.0%",
+        "0010001": "18.5%",
+        "0010010": "19.0%",
+        "0010011": "19.5%",
+        "0010100": "20.0%",
+        "0010101": "20.5%",
+        "0010110": "21.0%",
+        "0010111": "21.5%",
+        "0011000": "22.0%",
+        "0011001": "22.5%",
+        "0011010": "23.0%",
+        "0011011": "23.5%",
+        "0011100": "24.0%",
+        "0011101": "24.5%",
+        "0011110": "25.0%",
+        "0011111": "25.5%",
+        "0100000": "26.0%",
+        "0100001": "26.5%",
+        "0100010": "27.0%",
+        "0100011": "27.5%",
+        "0100100": "28.0%",
+        "0100101": "28.5%",
+        "0100110": "29.0%",
+        "0100111": "29.5%",
+        "0101000": "30.0%",
+        "0101001": "30.5%",
+        "0101010": "31.0%",
+        "0101011": "31.5%",
+        "0101100": "32.0%",
+        "0101101": "32.5%",
+        "0101110": "33.0%",
+        "0101111": "33.5%",
+        "0110000": "34.0%",
+        "0110001": "34.5%",
+        "0110010": "35.0%",
+        "0110011": "35.5%",
+        "0110100": "36.0%",
+        "0110101": "36.5%",
+        "0110110": "37.0%",
+        "0110111": "37.5%",
+        "0111000": "38.0%",
+        "0111001": "38.5%",
+        "0111010": "39.0%",
+        "0111011": "39.5%",
+        "0111100": "40.0%",
+        "0111101": "40.5%",
+        "0111110": "41.0%",
+        "0111111": "41.5%",
+        "1000000": "42.0%",
+        "1000001": "42.5%",
+        "1000010": "43.0%",
+        "1000011": "43.5%",
+        "1000100": "44.0%",
+        "1000101": "44.5%",
+        "1000110": "45.0%",
+        "1000111": "45.5%",
+        "1001000": "46.0%",
+        "1001001": "46.5%",
+        "1001010": "47.0%",
+        "1001011": "47.5%",
+        "1001100": "48.0%",
+        "1001101": "48.5%",
+        "1001110": "49.0%",
+        "1001111": "49.5%",
+        "1010000": "50.0% (default)",
+        "1010001": "50.5%",
+        "1010010": "51.0%",
+        "1010011": "51.5%",
+        "1010100": "52.0%",
+        "1010101": "52.5%",
+        "1010110": "53.0%",
+        "1010111": "53.5%",
+        "1011000": "54.0%",
+        "1011001": "54.5%",
+        "1011010": "55.0%",
+        "1011011": "55.5%",
+        "1011100": "56.0%",
+        "1011101": "56.5%",
+        "1011110": "57.0%",
+        "1011111": "57.5%",
+        "1100000": "58.0%",
+        "1100001": "58.5%",
+        "1100010": "59.0%",
+        "1100011": "59.5%",
+        "1100100": "60.0%",
+        "1100101": "60.5%",
+        "1100110": "61.0%",
+        "1100111": "61.5%",
+        "1101000": "62.0%",
+        "1101001": "62.5%",
+        "1101010": "63.0%",
+        "1101011": "63.5%",
+        "1101100": "64.0%",
+        "1101101": "64.5%",
+        "1101110": "65.0%",
+        "1101111": "65.5%",
+        "1110000": "66.0%",
+        "1110001": "66.5%",
+        "1110010": "67.0%",
+        "1110011": "67.5%",
+        "1110100": "68.0%",
+        "1110101": "68.5%",
+        "1110110": "69.0%",
+        "1110111": "69.5%",
+        "1111000": "70.0%",
+        "1111001": "70.5%",
+        "1111010": "71.0%",
+        "1111011": "71.5%",
+        "1111100": "72.0%",
+        "1111101": "72.5%",
+        "1111110": "73.0%",
+        "1111111": "73.5%"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR12_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [
+      "VREF(CA) Byte Select"
+    ],
+    "parent_register": "MR12",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "VBS | Encoding: 0: Write the VREF(CA) values to OP[6:0] for x16 device, and Byte mode device which is assigned lower byte: DQ[7:0].; 1: Write the VREF(CA) values to OP[6:0] for Byte mode device which is assigned upper byte: DQ[15:8].",
+      "encoding": {
+        "0": "Write the VREF(CA) values to OP[6:0] for x16 device, and Byte mode device which is assigned lower byte: DQ[7:0].",
+        "1": "Write the VREF(CA) values to OP[6:0] for Byte mode device which is assigned upper byte: DQ[15:8]."
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR13_OP_1_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR13",
+    "attributes": {
+      "bits": "OP[1:0]",
+      "description": "Thermal Offset | Encoding: 00: No offset, 0-5 °C gradient (default); 01: 5 °C offset, 5-10 °C gradient; 10: 10 °C offset, 10-15 °C gradient; 11: Reserved",
+      "encoding": {
+        "00": "No offset, 0-5 °C gradient (default)",
+        "01": "5 °C offset, 5-10 °C gradient",
+        "10": "10 °C offset, 10-15 °C gradient",
+        "11": "Reserved"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR13_OP_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "VREF Output"
+    ],
+    "parent_register": "MR13",
+    "attributes": {
+      "bits": "OP[2]",
+      "description": "VRO | Encoding: 0: Normal operation (default); 1: Output the VREF(CA) and VREF(DQ) values on DQ bits",
+      "encoding": {
+        "0": "Normal operation (default)",
+        "1": "Output the VREF(CA) and VREF(DQ) values on DQ bits"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR13_OP_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DMI I/O Control"
+    ],
+    "parent_register": "MR13",
+    "attributes": {
+      "bits": "OP[4]",
+      "description": "DMI input/output behavior control Mode | Encoding: 0: DMI output behavior follows MR setting Read DBI, Read Link ECC and Read Data Copy (default); 1: DMI outputs a valid data, if Read FIFO Command and Read DQ Calibration command is issued when Data Mask and/or Write DBI are enabled even though Read DBI, Read Link ECC and Read Data Copy are disabled",
+      "encoding": {
+        "0": "DMI output behavior follows MR setting Read DBI, Read Link ECC and Read Data Copy (default)",
+        "1": "DMI outputs a valid data, if Read FIFO Command and Read DQ Calibration command is issued when Data Mask and/or Write DBI are enabled even though Read DBI, Read Link ECC and Read Data Copy are disabled"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR13_OP_5",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Data Mask Disable"
+    ],
+    "parent_register": "MR13",
+    "attributes": {
+      "bits": "OP[5]",
+      "description": "DMD | Encoding: 0: Data Mask Operation Enabled (default); 1: Data Mask Operation Disabled",
+      "encoding": {
+        "0": "Data Mask Operation Enabled (default)",
+        "1": "Data Mask Operation Disabled"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR13_OP_6",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR13",
+    "attributes": {
+      "bits": "OP[6]",
+      "description": "CBT Mode | Encoding: 0: CBT Training Mode 1 (default); 1: CBT Training Mode 2",
+      "encoding": {
+        "0": "CBT Training Mode 1 (default)",
+        "1": "CBT Training Mode 2"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR13_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR13",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "Dual VDD2 | Encoding: 0: Dual VDD2 rail (1.05 V and 0.9 V) used (default); 1: Single 1.05 V VDD2 rail used",
+      "encoding": {
+        "0": "Dual VDD2 rail (1.05 V and 0.9 V) used (default)",
+        "1": "Single 1.05 V VDD2 rail used"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR14_OP_6_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DQ[7:0]) (VREF(DQ[7:0]) Setting"
+    ],
+    "parent_register": "MR14",
+    "attributes": {
+      "bits": "OP[6:0]",
+      "description": "VREF | Encoding: 0000000: 10.0%; 0000001: 10.5%; 0000010: 11.0%; 0000011: 11.5%; 0000100: 12.0%; 0000101: 12.5%; 0000110: 13.0%; 0000111: 13.5%; 0001000: 14.0%; 0001001: 14.5%; 0001010: 15.0%; 0001011: 15.5%; 0001100: 16.0%; 0001101: 16.5%; 0001110: 17.0%; 0001111: 17.5%; 0010000: 18.0%; 0010001: 18.5%; 0010010: 19.0%; 0010011: 19.5%; 0010100: 20.0%; 0010101: 20.5%; 0010110: 21.0%; 0010111: 21.5%; 0011000: 22.0%; 0011001: 22.5%; 0011010: 23.0%; 0011011: 23.5%; 0011100: 24.0%; 0011101: 24.5%; 0011110: 25.0%; 0011111: 25.5%; 0100000: 26.0%; 0100001: 26.5%; 0100010: 27.0%; 0100011: 27.5%; 0100100: 28.0%; 0100101: 28.5%; 0100110: 29.0%; 0100111: 29.5%; 0101000: 30.0%; 0101001: 30.5%; 0101010: 31.0%; 0101011: 31.5%; 0101100: 32.0%; 0101101: 32.5%; 0101110: 33.0%; 0101111: 33.5%; 0110000: 34.0%; 0110001: 34.5%; 0110010: 35.0%; 0110011: 35.5%; 0110100: 36.0%; 0110101: 36.5%; 0110110: 37.0%; 0110111: 37.5%; 0111000: 38.0%; 0111001: 38.5%; 0111010: 39.0%; 0111011: 39.5%; 0111100: 40.0%; 0111101: 40.5%; 0111110: 41.0%; 0111111: 41.5%; 1000000: 42.0%; 1000001: 42.5%; 1000010: 43.0%; 1000011: 43.5%; 1000100: 44.0%; 1000101: 44.5%; 1000110: 45.0%; 1000111: 45.5%; 1001000: 46.0%; 1001001: 46.5%; 1001010: 47.0%; 1001011: 47.5%; 1001100: 48.0%; 1001101: 48.5%; 1001110: 49.0%; 1001111: 49.5%; 1010000: 50.0% (default); 1010001: 50.5%; 1010010: 51.0%; 1010011: 51.5%; 1010100: 52.0%; 1010101: 52.5%; 1010110: 53.0%; 1010111: 53.5%; 1011000: 54.0%; 1011001: 54.5%; 1011010: 55.0%; 1011011: 55.5%; 1011100: 56.0%; 1011101: 56.5%; 1011110: 57.0%; 1011111: 57.5%; 1100000: 58.0%; 1100001: 58.5%; 1100010: 59.0%; 1100011: 59.5%; 1100100: 60.0%; 1100101: 60.5%; 1100110: 61.0%; 1100111: 61.5%; 1101000: 62.0%; 1101001: 62.5%; 1101010: 63.0%; 1101011: 63.5%; 1101100: 64.0%; 1101101: 64.5%; 1101110: 65.0%; 1101111: 65.5%; 1110000: 66.0%; 1110001: 66.5%; 1110010: 67.0%; 1110011: 67.5%; 1110100: 68.0%; 1110101: 68.5%; 1110110: 69.0%; 1110111: 69.5%; 1111000: 70.0%; 1111001: 70.5%; 1111010: 71.0%; 1111011: 71.5%; 1111100: 72.0%; 1111101: 72.5%; 1111110: 73.0%; 1111111: 73.5%",
+      "encoding": {
+        "0000000": "10.0%",
+        "0000001": "10.5%",
+        "0000010": "11.0%",
+        "0000011": "11.5%",
+        "0000100": "12.0%",
+        "0000101": "12.5%",
+        "0000110": "13.0%",
+        "0000111": "13.5%",
+        "0001000": "14.0%",
+        "0001001": "14.5%",
+        "0001010": "15.0%",
+        "0001011": "15.5%",
+        "0001100": "16.0%",
+        "0001101": "16.5%",
+        "0001110": "17.0%",
+        "0001111": "17.5%",
+        "0010000": "18.0%",
+        "0010001": "18.5%",
+        "0010010": "19.0%",
+        "0010011": "19.5%",
+        "0010100": "20.0%",
+        "0010101": "20.5%",
+        "0010110": "21.0%",
+        "0010111": "21.5%",
+        "0011000": "22.0%",
+        "0011001": "22.5%",
+        "0011010": "23.0%",
+        "0011011": "23.5%",
+        "0011100": "24.0%",
+        "0011101": "24.5%",
+        "0011110": "25.0%",
+        "0011111": "25.5%",
+        "0100000": "26.0%",
+        "0100001": "26.5%",
+        "0100010": "27.0%",
+        "0100011": "27.5%",
+        "0100100": "28.0%",
+        "0100101": "28.5%",
+        "0100110": "29.0%",
+        "0100111": "29.5%",
+        "0101000": "30.0%",
+        "0101001": "30.5%",
+        "0101010": "31.0%",
+        "0101011": "31.5%",
+        "0101100": "32.0%",
+        "0101101": "32.5%",
+        "0101110": "33.0%",
+        "0101111": "33.5%",
+        "0110000": "34.0%",
+        "0110001": "34.5%",
+        "0110010": "35.0%",
+        "0110011": "35.5%",
+        "0110100": "36.0%",
+        "0110101": "36.5%",
+        "0110110": "37.0%",
+        "0110111": "37.5%",
+        "0111000": "38.0%",
+        "0111001": "38.5%",
+        "0111010": "39.0%",
+        "0111011": "39.5%",
+        "0111100": "40.0%",
+        "0111101": "40.5%",
+        "0111110": "41.0%",
+        "0111111": "41.5%",
+        "1000000": "42.0%",
+        "1000001": "42.5%",
+        "1000010": "43.0%",
+        "1000011": "43.5%",
+        "1000100": "44.0%",
+        "1000101": "44.5%",
+        "1000110": "45.0%",
+        "1000111": "45.5%",
+        "1001000": "46.0%",
+        "1001001": "46.5%",
+        "1001010": "47.0%",
+        "1001011": "47.5%",
+        "1001100": "48.0%",
+        "1001101": "48.5%",
+        "1001110": "49.0%",
+        "1001111": "49.5%",
+        "1010000": "50.0% (default)",
+        "1010001": "50.5%",
+        "1010010": "51.0%",
+        "1010011": "51.5%",
+        "1010100": "52.0%",
+        "1010101": "52.5%",
+        "1010110": "53.0%",
+        "1010111": "53.5%",
+        "1011000": "54.0%",
+        "1011001": "54.5%",
+        "1011010": "55.0%",
+        "1011011": "55.5%",
+        "1011100": "56.0%",
+        "1011101": "56.5%",
+        "1011110": "57.0%",
+        "1011111": "57.5%",
+        "1100000": "58.0%",
+        "1100001": "58.5%",
+        "1100010": "59.0%",
+        "1100011": "59.5%",
+        "1100100": "60.0%",
+        "1100101": "60.5%",
+        "1100110": "61.0%",
+        "1100111": "61.5%",
+        "1101000": "62.0%",
+        "1101001": "62.5%",
+        "1101010": "63.0%",
+        "1101011": "63.5%",
+        "1101100": "64.0%",
+        "1101101": "64.5%",
+        "1101110": "65.0%",
+        "1101111": "65.5%",
+        "1110000": "66.0%",
+        "1110001": "66.5%",
+        "1110010": "67.0%",
+        "1110011": "67.5%",
+        "1110100": "68.0%",
+        "1110101": "68.5%",
+        "1110110": "69.0%",
+        "1110111": "69.5%",
+        "1111000": "70.0%",
+        "1111001": "70.5%",
+        "1111010": "71.0%",
+        "1111011": "71.5%",
+        "1111100": "72.0%",
+        "1111101": "72.5%",
+        "1111110": "73.0%",
+        "1111111": "73.5%"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR14_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [
+      "VREF DQ Lower byte copy"
+    ],
+    "parent_register": "MR14",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "VDLC | Encoding: raw: X16 device only, 0B: VREF(DQ[15:8]) follow MR15_OP_6_0 code (default), 1B: VREF(DQ[15:8]) follow MR14_OP_6_0 code, Byte Mode device ignores OP[7]",
+      "encoding": {
+        "raw": "X16 device only, 0B: VREF(DQ[15:8]) follow MR15_OP_6_0 code (default), 1B: VREF(DQ[15:8]) follow MR14_OP_6_0 code, Byte Mode device ignores OP[7]"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR15_OP_6_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DQ[15:8]) (VREF(DQ[15:8]) Setting"
+    ],
+    "parent_register": "MR15",
+    "attributes": {
+      "bits": "OP[6:0]",
+      "description": "VREF | Encoding: 0000000: 10.0%; 0000001: 10.5%; 0000010: 11.0%; 0000011: 11.5%; 0000100: 12.0%; 0000101: 12.5%; 0000110: 13.0%; 0000111: 13.5%; 0001000: 14.0%; 0001001: 14.5%; 0001010: 15.0%; 0001011: 15.5%; 0001100: 16.0%; 0001101: 16.5%; 0001110: 17.0%; 0001111: 17.5%; 0010000: 18.0%; 0010001: 18.5%; 0010010: 19.0%; 0010011: 19.5%; 0010100: 20.0%; 0010101: 20.5%; 0010110: 21.0%; 0010111: 21.5%; 0011000: 22.0%; 0011001: 22.5%; 0011010: 23.0%; 0011011: 23.5%; 0011100: 24.0%; 0011101: 24.5%; 0011110: 25.0%; 0011111: 25.5%; 0100000: 26.0%; 0100001: 26.5%; 0100010: 27.0%; 0100011: 27.5%; 0100100: 28.0%; 0100101: 28.5%; 0100110: 29.0%; 0100111: 29.5%; 0101000: 30.0%; 0101001: 30.5%; 0101010: 31.0%; 0101011: 31.5%; 0101100: 32.0%; 0101101: 32.5%; 0101110: 33.0%; 0101111: 33.5%; 0110000: 34.0%; 0110001: 34.5%; 0110010: 35.0%; 0110011: 35.5%; 0110100: 36.0%; 0110101: 36.5%; 0110110: 37.0%; 0110111: 37.5%; 0111000: 38.0%; 0111001: 38.5%; 0111010: 39.0%; 0111011: 39.5%; 0111100: 40.0%; 0111101: 40.5%; 0111110: 41.0%; 0111111: 41.5%; 1000000: 42.0%; 1000001: 42.5%; 1000010: 43.0%; 1000011: 43.5%; 1000100: 44.0%; 1000101: 44.5%; 1000110: 45.0%; 1000111: 45.5%; 1001000: 46.0%; 1001001: 46.5%; 1001010: 47.0%; 1001011: 47.5%; 1001100: 48.0%; 1001101: 48.5%; 1001110: 49.0%; 1001111: 49.5%; 1010000: 50.0% (default); 1010001: 50.5%; 1010010: 51.0%; 1010011: 51.5%; 1010100: 52.0%; 1010101: 52.5%; 1010110: 53.0%; 1010111: 53.5%; 1011000: 54.0%; 1011001: 54.5%; 1011010: 55.0%; 1011011: 55.5%; 1011100: 56.0%; 1011101: 56.5%; 1011110: 57.0%; 1011111: 57.5%; 1100000: 58.0%; 1100001: 58.5%; 1100010: 59.0%; 1100011: 59.5%; 1100100: 60.0%; 1100101: 60.5%; 1100110: 61.0%; 1100111: 61.5%; 1101000: 62.0%; 1101001: 62.5%; 1101010: 63.0%; 1101011: 63.5%; 1101100: 64.0%; 1101101: 64.5%; 1101110: 65.0%; 1101111: 65.5%; 1110000: 66.0%; 1110001: 66.5%; 1110010: 67.0%; 1110011: 67.5%; 1110100: 68.0%; 1110101: 68.5%; 1110110: 69.0%; 1110111: 69.5%; 1111000: 70.0%; 1111001: 70.5%; 1111010: 71.0%; 1111011: 71.5%; 1111100: 72.0%; 1111101: 72.5%; 1111110: 73.0%; 1111111: 73.5%",
+      "encoding": {
+        "0000000": "10.0%",
+        "0000001": "10.5%",
+        "0000010": "11.0%",
+        "0000011": "11.5%",
+        "0000100": "12.0%",
+        "0000101": "12.5%",
+        "0000110": "13.0%",
+        "0000111": "13.5%",
+        "0001000": "14.0%",
+        "0001001": "14.5%",
+        "0001010": "15.0%",
+        "0001011": "15.5%",
+        "0001100": "16.0%",
+        "0001101": "16.5%",
+        "0001110": "17.0%",
+        "0001111": "17.5%",
+        "0010000": "18.0%",
+        "0010001": "18.5%",
+        "0010010": "19.0%",
+        "0010011": "19.5%",
+        "0010100": "20.0%",
+        "0010101": "20.5%",
+        "0010110": "21.0%",
+        "0010111": "21.5%",
+        "0011000": "22.0%",
+        "0011001": "22.5%",
+        "0011010": "23.0%",
+        "0011011": "23.5%",
+        "0011100": "24.0%",
+        "0011101": "24.5%",
+        "0011110": "25.0%",
+        "0011111": "25.5%",
+        "0100000": "26.0%",
+        "0100001": "26.5%",
+        "0100010": "27.0%",
+        "0100011": "27.5%",
+        "0100100": "28.0%",
+        "0100101": "28.5%",
+        "0100110": "29.0%",
+        "0100111": "29.5%",
+        "0101000": "30.0%",
+        "0101001": "30.5%",
+        "0101010": "31.0%",
+        "0101011": "31.5%",
+        "0101100": "32.0%",
+        "0101101": "32.5%",
+        "0101110": "33.0%",
+        "0101111": "33.5%",
+        "0110000": "34.0%",
+        "0110001": "34.5%",
+        "0110010": "35.0%",
+        "0110011": "35.5%",
+        "0110100": "36.0%",
+        "0110101": "36.5%",
+        "0110110": "37.0%",
+        "0110111": "37.5%",
+        "0111000": "38.0%",
+        "0111001": "38.5%",
+        "0111010": "39.0%",
+        "0111011": "39.5%",
+        "0111100": "40.0%",
+        "0111101": "40.5%",
+        "0111110": "41.0%",
+        "0111111": "41.5%",
+        "1000000": "42.0%",
+        "1000001": "42.5%",
+        "1000010": "43.0%",
+        "1000011": "43.5%",
+        "1000100": "44.0%",
+        "1000101": "44.5%",
+        "1000110": "45.0%",
+        "1000111": "45.5%",
+        "1001000": "46.0%",
+        "1001001": "46.5%",
+        "1001010": "47.0%",
+        "1001011": "47.5%",
+        "1001100": "48.0%",
+        "1001101": "48.5%",
+        "1001110": "49.0%",
+        "1001111": "49.5%",
+        "1010000": "50.0% (default)",
+        "1010001": "50.5%",
+        "1010010": "51.0%",
+        "1010011": "51.5%",
+        "1010100": "52.0%",
+        "1010101": "52.5%",
+        "1010110": "53.0%",
+        "1010111": "53.5%",
+        "1011000": "54.0%",
+        "1011001": "54.5%",
+        "1011010": "55.0%",
+        "1011011": "55.5%",
+        "1011100": "56.0%",
+        "1011101": "56.5%",
+        "1011110": "57.0%",
+        "1011111": "57.5%",
+        "1100000": "58.0%",
+        "1100001": "58.5%",
+        "1100010": "59.0%",
+        "1100011": "59.5%",
+        "1100100": "60.0%",
+        "1100101": "60.5%",
+        "1100110": "61.0%",
+        "1100111": "61.5%",
+        "1101000": "62.0%",
+        "1101001": "62.5%",
+        "1101010": "63.0%",
+        "1101011": "63.5%",
+        "1101100": "64.0%",
+        "1101101": "64.5%",
+        "1101110": "65.0%",
+        "1101111": "65.5%",
+        "1110000": "66.0%",
+        "1110001": "66.5%",
+        "1110010": "67.0%",
+        "1110011": "67.5%",
+        "1110100": "68.0%",
+        "1110101": "68.5%",
+        "1110110": "69.0%",
+        "1110111": "69.5%",
+        "1111000": "70.0%",
+        "1111001": "70.5%",
+        "1111010": "71.0%",
+        "1111011": "71.5%",
+        "1111100": "72.0%",
+        "1111101": "72.5%",
+        "1111110": "73.0%",
+        "1111111": "73.5%"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR15_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset Calibration Control"
+    ],
+    "parent_register": "MR15",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "OCC | Encoding: 0: Offset calibration disable(default); 1: Offset calibration enable",
+      "encoding": {
+        "0": "Offset calibration disable(default)",
+        "1": "Offset calibration enable"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR16_OP_1_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Frequency Set Point Write Enable"
+    ],
+    "parent_register": "MR16",
+    "attributes": {
+      "bits": "OP[1:0]",
+      "description": "FSP-WR | Encoding: 00: Frequency-Set-Point [0] (default); 01: Frequency-Set-Point [1]; 10: Frequency-Set-Point [2]; 11: Reserved",
+      "encoding": {
+        "00": "Frequency-Set-Point [0] (default)",
+        "01": "Frequency-Set-Point [1]",
+        "10": "Frequency-Set-Point [2]",
+        "11": "Reserved"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR16_OP_3_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Frequency Set Point Operation Mode"
+    ],
+    "parent_register": "MR16",
+    "attributes": {
+      "bits": "OP[3:2]",
+      "description": "FSP-OP | Encoding: 00: Frequency-Set-Point [0] (default); 01: Frequency-Set-Point [1]; 10: Frequency-Set-Point [2]; 11: Reserved",
+      "encoding": {
+        "00": "Frequency-Set-Point [0] (default)",
+        "01": "Frequency-Set-Point [1]",
+        "10": "Frequency-Set-Point [2]",
+        "11": "Reserved"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR16_OP_5_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Command Bus Training"
+    ],
+    "parent_register": "MR16",
+    "attributes": {
+      "bits": "OP[5:4]",
+      "description": "CBT | Encoding: 00: Normal Operation (default); 01: Command Bus Training Mode Enabled FSP0; 10: Command Bus Training Mode Enabled FSP1; 11: Command Bus Training Mode Enabled FSP2",
+      "encoding": {
+        "00": "Normal Operation (default)",
+        "01": "Command Bus Training Mode Enabled FSP0",
+        "10": "Command Bus Training Mode Enabled FSP1",
+        "11": "Command Bus Training Mode Enabled FSP2"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR16_OP_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "VREF Current Generator"
+    ],
+    "parent_register": "MR16",
+    "attributes": {
+      "bits": "OP[6]",
+      "description": "VRCG | Encoding: 0: Normal Operation (default); 1: VREF Fast Response (high current) mode",
+      "encoding": {
+        "0": "Normal Operation (default)",
+        "1": "VREF Fast Response (high current) mode"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR16_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR16",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "CBT-Phase | Encoding: 0: DQ outputs CA pattern latched by CK rising edge (default); 1: DQ outputs CA pattern latched by CK falling edge",
+      "encoding": {
+        "0": "DQ outputs CA pattern latched by CK rising edge (default)",
+        "1": "DQ outputs CA pattern latched by CK falling edge"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR17_OP_2_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Controller ODT Value for VOH calibration"
+    ],
+    "parent_register": "MR17",
+    "attributes": {
+      "bits": "OP[2:0]",
+      "description": "SOC ODT | Encoding: 000: Disable (default); 001: RZQ/1; 010: RZQ/2; 011: RZQ/3; 100: RZQ/4; 101: RZQ/5; 110: RZQ/6; 111: RFU",
+      "encoding": {
+        "000": "Disable (default)",
+        "001": "RZQ/1",
+        "010": "RZQ/2",
+        "011": "RZQ/3",
+        "100": "RZQ/4",
+        "101": "RZQ/5",
+        "110": "RZQ/6",
+        "111": "RFU"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR17_OP_3",
+    "entity_type": "mode_register",
+    "aliases": [
+      "CK ODT termination"
+    ],
+    "parent_register": "MR17",
+    "attributes": {
+      "bits": "OP[3]",
+      "description": "ODTD-CK | Encoding: 0: ODTD-CK Disable (default); 1: ODTD-CK Enable",
+      "encoding": {
+        "0": "ODTD-CK Disable (default)",
+        "1": "ODTD-CK Enable"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR17_OP_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "CS ODT termination"
+    ],
+    "parent_register": "MR17",
+    "attributes": {
+      "bits": "OP[4]",
+      "description": "ODTD-CS | Encoding: 0: ODTD-CS Disable (default); 1: ODTD-CS Enable",
+      "encoding": {
+        "0": "ODTD-CS Disable (default)",
+        "1": "ODTD-CS Enable"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR17_OP_5",
+    "entity_type": "mode_register",
+    "aliases": [
+      "CA ODT termination"
+    ],
+    "parent_register": "MR17",
+    "attributes": {
+      "bits": "OP[5]",
+      "description": "ODTD-CA | Encoding: 0: ODTD-CA Disable (default); 1: ODTD-CA Enable",
+      "encoding": {
+        "0": "ODTD-CA Disable (default)",
+        "1": "ODTD-CA Enable"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR17_OP_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "x8 ODTD Lower"
+    ],
+    "parent_register": "MR17",
+    "attributes": {
+      "bits": "OP[6]",
+      "description": "CA/CS/CK ODT termination disable, Lower Byte select | Encoding: raw: x8 per ch. only. Lower Byte selected Device, 0B: ODTD-CA/CS/CK follows MR17_OP_5, OP[4], OP[3] & MR11_OP_6_4 (default), 1B: ODTD-CA/CS/CK Disabled",
+      "encoding": {
+        "raw": "x8 per ch. only. Lower Byte selected Device, 0B: ODTD-CA/CS/CK follows MR17_OP_5, OP[4], OP[3] & MR11_OP_6_4 (default), 1B: ODTD-CA/CS/CK Disabled"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR17_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [
+      "x8 ODTD Upper"
+    ],
+    "parent_register": "MR17",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "CA/CS/CK ODT termination disable, Upper Byte select | Encoding: raw: x8 per ch. only. Upper Byte selected Device, 0B: ODTD-CA/CS/CK follows MR17_OP_5, OP[4], OP[3] & MR11_OP_6_4 (default), 1B: ODTD-CA/CS/CK Disabled",
+      "encoding": {
+        "raw": "x8 per ch. only. Upper Byte selected Device, 0B: ODTD-CA/CS/CK follows MR17_OP_5, OP[4], OP[3] & MR11_OP_6_4 (default), 1B: ODTD-CA/CS/CK Disabled"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR18_OP_2_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR18",
+    "attributes": {
+      "bits": "OP[2:0]",
+      "description": "WCK ODT | Encoding: 000: ODT disable (default); 001: RZQ/1; 010: RZQ/2; 011: RZQ/3; 100: RZQ/4; 101: RZQ/5; 110: RZQ/6; 111: RFU",
+      "encoding": {
+        "000": "ODT disable (default)",
+        "001": "RZQ/1",
+        "010": "RZQ/2",
+        "011": "RZQ/3",
+        "100": "RZQ/4",
+        "101": "RZQ/5",
+        "110": "RZQ/6",
+        "111": "RFU"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR18_OP_3",
+    "entity_type": "mode_register",
+    "aliases": [
+      "WCK Frequency Mode"
+    ],
+    "parent_register": "MR18",
+    "attributes": {
+      "bits": "OP[3]",
+      "description": "WCK FM | Encoding: 0: Low frequency mode (default); 1: High frequency mode",
+      "encoding": {
+        "0": "Low frequency mode (default)",
+        "1": "High frequency mode"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR18_OP_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "WCK always ON mode"
+    ],
+    "parent_register": "MR18",
+    "attributes": {
+      "bits": "OP[4]",
+      "description": "WCK ON | Encoding: 0: WCK Always On Mode disabled (Default); 1: WCK Always On Mode enabled",
+      "encoding": {
+        "0": "WCK Always On Mode disabled (Default)",
+        "1": "WCK Always On Mode enabled"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR18_OP_6",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR18",
+    "attributes": {
+      "bits": "OP[6]",
+      "description": "WCK2CK Leveling | Encoding: 0: WCK2CK Leveling Mode Disable (default); 1: WCK2CK Leveling Mode Enable",
+      "encoding": {
+        "0": "WCK2CK Leveling Mode Disable (default)",
+        "1": "WCK2CK Leveling Mode Enable"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR18_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [
+      "WCK to CK frequency ratio"
+    ],
+    "parent_register": "MR18",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "CKR | Encoding: 0: 4:1 ratio (default); 1: 2:1 ratio (default)",
+      "encoding": {
+        "0": "4:1 ratio (default)",
+        "1": "2:1 ratio (default)"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR19_OP_1_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "VDD2 Dynamic Voltage and Frequency Scaling Core"
+    ],
+    "parent_register": "MR19",
+    "attributes": {
+      "bits": "OP[1:0]",
+      "description": "DVFSC | Encoding: 00: High Speed mode (only VDD2H: 1.05V rail) (default); 01: Low Speed mode: DVFSC mode (use VDD2L: 0.9V rail); 10: Low Speed mode: Enhanced DVFSC mode (use VDD2L: 0.9V rail); 11: RFU",
+      "encoding": {
+        "00": "High Speed mode (only VDD2H: 1.05V rail) (default)",
+        "01": "Low Speed mode: DVFSC mode (use VDD2L: 0.9V rail)",
+        "10": "Low Speed mode: Enhanced DVFSC mode (use VDD2L: 0.9V rail)",
+        "11": "RFU"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR19_OP_3_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "VDDQ Dynamic Voltage and Frequency Scaling VDDQ"
+    ],
+    "parent_register": "MR19",
+    "attributes": {
+      "bits": "OP[3:2]",
+      "description": "DVFSQ | Encoding: 00: VDDQ = 0.5V (default); 01: VDDQ = 0.3V, All others: reserved",
+      "encoding": {
+        "00": "VDDQ = 0.5V (default)",
+        "01": "VDDQ = 0.3V, All others: reserved"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR19_OP_4",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR19",
+    "attributes": {
+      "bits": "OP[4]",
+      "description": "WCK2DQ OSC FM | Encoding: 0: WCK2DQ oscillator for WCK low frequency mode (default); 1: WCK2DQ oscillator for WCK high frequency mode",
+      "encoding": {
+        "0": "WCK2DQ oscillator for WCK low frequency mode (default)",
+        "1": "WCK2DQ oscillator for WCK high frequency mode"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR19_OP_5",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR19",
+    "attributes": {
+      "bits": "OP[5]",
+      "description": "WCK2DQ OSC FM support | Encoding: 0: WCK2DQ OSC FM not supported; 1: WCK2DQ OSC FM supported",
+      "encoding": {
+        "0": "WCK2DQ OSC FM not supported",
+        "1": "WCK2DQ OSC FM supported"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR19_OP_7_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "CS termination"
+    ],
+    "parent_register": "MR19",
+    "attributes": {
+      "bits": "OP[7:6]",
+      "description": "CS ODT | Encoding: 00: RZQ/3 (default); 01: RZQ/2; 10: RZQ/1; 11: RFU",
+      "encoding": {
+        "00": "RZQ/3 (default)",
+        "01": "RZQ/2",
+        "10": "RZQ/1",
+        "11": "RFU"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR20_OP_1_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Read DQS"
+    ],
+    "parent_register": "MR20",
+    "attributes": {
+      "bits": "OP[1:0]",
+      "description": "RDQS | Encoding: 00: RDQS_t and RDQS_c disabled; 01: RDQS_t enabled and RDQS_c disabled (default); 10: RDQS_t and RDQS_c enabled; 11: RDQS_t disabled and RDQS_c enabled",
+      "encoding": {
+        "00": "RDQS_t and RDQS_c disabled",
+        "01": "RDQS_t enabled and RDQS_c disabled (default)",
+        "10": "RDQS_t and RDQS_c enabled",
+        "11": "RDQS_t disabled and RDQS_c enabled"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR20_OP_3_2",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR20",
+    "attributes": {
+      "bits": "OP[3:2]",
+      "description": "WCK mode | Encoding: 00: differential (default); 01: single-ended from WCK_t; 10: single-ended from WCK_c; 11: reserved",
+      "encoding": {
+        "00": "differential (default)",
+        "01": "single-ended from WCK_t",
+        "10": "single-ended from WCK_c",
+        "11": "reserved"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR20_OP_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Mode Register Write Disable Lower byte"
+    ],
+    "parent_register": "MR20",
+    "attributes": {
+      "bits": "OP[4]",
+      "description": "MRWDL | Encoding: 0: Lower Byte MRW is enabled (default); 1: Lower Byte MRW is disabled",
+      "encoding": {
+        "0": "Lower Byte MRW is enabled (default)",
+        "1": "Lower Byte MRW is disabled"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR20_OP_5",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Mode Register Write Disable Upper byte"
+    ],
+    "parent_register": "MR20",
+    "attributes": {
+      "bits": "OP[5]",
+      "description": "MRWDU | Encoding: 0: Upper Byte MRW is enabled (default); 1: Upper Byte MRW is disabled",
+      "encoding": {
+        "0": "Upper Byte MRW is enabled (default)",
+        "1": "Upper Byte MRW is disabled"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR20_OP_6",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR20",
+    "attributes": {
+      "bits": "OP[6]",
+      "description": "RDC DMI mode | Encoding: 0: DMI pattern will be decided by MR33/34 (default); 1: DMI pattern will be low-fixed",
+      "encoding": {
+        "0": "DMI pattern will be decided by MR33/34 (default)",
+        "1": "DMI pattern will be low-fixed"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR20_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR20",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "RDC DQ mode | Encoding: 0: MR31/32 decides whether \"invert\" or not. (default); 1: MR31/32 decides whether \"low-fix\" or not.",
+      "encoding": {
+        "0": "MR31/32 decides whether \"invert\" or not. (default)",
+        "1": "MR31/32 decides whether \"low-fix\" or not."
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR21_OP_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "WRITE Data Copy Function Support"
+    ],
+    "parent_register": "MR21",
+    "attributes": {
+      "bits": "OP[0]",
+      "description": "WDCFS | Encoding: 0: LPDDR5 WRITE data copy function not supported; 1: LPDDR5 WRITE data copy function supported",
+      "encoding": {
+        "0": "LPDDR5 WRITE data copy function not supported",
+        "1": "LPDDR5 WRITE data copy function supported"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR21_OP_1",
+    "entity_type": "mode_register",
+    "aliases": [
+      "READ Data Copy Function Support"
+    ],
+    "parent_register": "MR21",
+    "attributes": {
+      "bits": "OP[1]",
+      "description": "RDCFS | Encoding: 0: LPDDR5 READ data copy function not supported; 1: LPDDR5 READ data copy function supported",
+      "encoding": {
+        "0": "LPDDR5 READ data copy function not supported",
+        "1": "LPDDR5 READ data copy function supported"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR21_OP_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Write X Function Support"
+    ],
+    "parent_register": "MR21",
+    "attributes": {
+      "bits": "OP[2]",
+      "description": "WXFS | Encoding: 0: LPDDR5 Write-X function not supported; 1: LPDDR5 Write-X function supported",
+      "encoding": {
+        "0": "LPDDR5 Write-X function not supported",
+        "1": "LPDDR5 Write-X function supported"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR21_OP_3",
+    "entity_type": "mode_register",
+    "aliases": [
+      "ODTD-CS Function Support"
+    ],
+    "parent_register": "MR21",
+    "attributes": {
+      "bits": "OP[3]",
+      "description": "ODTD-CSFS | Encoding: 0: LPDDR5 ODTD-CS function not supported; 1: LPDDR5 ODTD-CS function supported",
+      "encoding": {
+        "0": "LPDDR5 ODTD-CS function not supported",
+        "1": "LPDDR5 ODTD-CS function supported"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR21_OP_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "WRITE Data Copy Function Enable"
+    ],
+    "parent_register": "MR21",
+    "attributes": {
+      "bits": "OP[4]",
+      "description": "WDCFE | Encoding: 0: LPDDR5 WRITE data copy function disable (default); 1: LPDDR5 WRITE data copy function enable",
+      "encoding": {
+        "0": "LPDDR5 WRITE data copy function disable (default)",
+        "1": "LPDDR5 WRITE data copy function enable"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR21_OP_5",
+    "entity_type": "mode_register",
+    "aliases": [
+      "READ Data Copy Function Enable"
+    ],
+    "parent_register": "MR21",
+    "attributes": {
+      "bits": "OP[5]",
+      "description": "RDCFE | Encoding: 0: LPDDR5 READ data copy function disable (default); 1: LPDDR5 READ data copy function enable",
+      "encoding": {
+        "0": "LPDDR5 READ data copy function disable (default)",
+        "1": "LPDDR5 READ data copy function enable"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR21_OP_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Write X Function Enable"
+    ],
+    "parent_register": "MR21",
+    "attributes": {
+      "bits": "OP[6]",
+      "description": "WXFE | Encoding: 0: LPDDR5 Write-X function disable (default); 1: LPDDR5 Write-X function enable",
+      "encoding": {
+        "0": "LPDDR5 Write-X function disable (default)",
+        "1": "LPDDR5 Write-X function enable"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR21_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Selection function of data to be written by Write X"
+    ],
+    "parent_register": "MR21",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "WXS | Encoding: 0: Data to be written is \"0\" only.; 1: Data to be written can be selected with \"0\" and \"1 and Byte control\"",
+      "encoding": {
+        "0": "Data to be written is \"0\" only.",
+        "1": "Data to be written can be selected with \"0\" and \"1 and Byte control\""
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR22_OP_5_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Write link ECC Control"
+    ],
+    "parent_register": "MR22",
+    "attributes": {
+      "bits": "OP[5:4]",
+      "description": "WECC | Encoding: 00: Write link ECC disable (default); 01: Write link ECC enable; 10: Reserved; 11: Reserved",
+      "encoding": {
+        "00": "Write link ECC disable (default)",
+        "01": "Write link ECC enable",
+        "10": "Reserved",
+        "11": "Reserved"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR22_OP_7_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Read link ECC Control"
+    ],
+    "parent_register": "MR22",
+    "attributes": {
+      "bits": "OP[7:6]",
+      "description": "RECC | Encoding: 00: Read link ECC disable (default); 01: Read link ECC enable; 10: Reserved; 11: Reserved",
+      "encoding": {
+        "00": "Read link ECC disable (default)",
+        "01": "Read link ECC enable",
+        "10": "Reserved",
+        "11": "Reserved"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR23_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR23",
+    "attributes": {
+      "bits": "[7:0]",
+      "description": "PASR Segment Mask | Encoding: 0: Segment Refresh Enable (default); 1: Segment Refresh Disable",
+      "encoding": {
+        "0": "Segment Refresh Enable (default)",
+        "1": "Segment Refresh Disable"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR24_OP_2_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DFE Quantity for Lower Byte"
+    ],
+    "parent_register": "MR24",
+    "attributes": {
+      "bits": "OP[2:0]",
+      "description": "DFEQL | Encoding: 000: DFE disabled (Default); 001: Minimum negative feedback quantity, ...; 111: Maximum negative feedback quantity",
+      "encoding": {
+        "000": "DFE disabled (Default)",
+        "001": "Minimum negative feedback quantity, ...",
+        "111": "Maximum negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR24_OP_3",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR24",
+    "attributes": {
+      "bits": "OP[3]",
+      "description": "Read DCA support | Encoding: 0: Read DCA not supported; 1: Read DCA supported",
+      "encoding": {
+        "0": "Read DCA not supported",
+        "1": "Read DCA supported"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR24_OP_6_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DFE Quantity for Upper Byte"
+    ],
+    "parent_register": "MR24",
+    "attributes": {
+      "bits": "OP[6:4]",
+      "description": "DFEQU | Encoding: 000: DFE disabled (Default); 001: Minimum negative feedback quantity, ...; 111: Maximum negative feedback quantity",
+      "encoding": {
+        "000": "DFE disabled (Default)",
+        "001": "Minimum negative feedback quantity, ...",
+        "111": "Maximum negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR24_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DFE support"
+    ],
+    "parent_register": "MR24",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "DFES | Encoding: 0: DFE is not supported; 1: DFE is supported",
+      "encoding": {
+        "0": "DFE is not supported",
+        "1": "DFE is supported"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR25_OP_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "CK Pair TERM"
+    ],
+    "parent_register": "MR25",
+    "attributes": {
+      "bits": "OP[4]",
+      "description": "Other Shared dies' CK ODT Info | Encoding: 0: All ranks sharing CK Pair are un-terminated (default); 1: One of ranks sharing CK Pair are terminated",
+      "encoding": {
+        "0": "All ranks sharing CK Pair are un-terminated (default)",
+        "1": "One of ranks sharing CK Pair are terminated"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR25_OP_5",
+    "entity_type": "mode_register",
+    "aliases": [
+      "CA Inputs TERM"
+    ],
+    "parent_register": "MR25",
+    "attributes": {
+      "bits": "OP[5]",
+      "description": "Other Shared dies' CA ODT Info | Encoding: 0: All ranks sharing CA Inputs are un-terminated (default); 1: One of ranks sharing CA Inputs are terminated",
+      "encoding": {
+        "0": "All ranks sharing CA Inputs are un-terminated (default)",
+        "1": "One of ranks sharing CA Inputs are terminated"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR25_OP_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Partial Array Refresh Control"
+    ],
+    "parent_register": "MR25",
+    "attributes": {
+      "bits": "OP[6]",
+      "description": "PARC | Encoding: 0: PARC disable (default); 1: PARC enable",
+      "encoding": {
+        "0": "PARC disable (default)",
+        "1": "PARC enable"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR25_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR25",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "Optimized Refresh mode | Encoding: 0: Optimized Refresh mode disabled; 1: Optimized Refresh mode enabled (default)",
+      "encoding": {
+        "0": "Optimized Refresh mode disabled",
+        "1": "Optimized Refresh mode enabled (default)"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR26_OP_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR26",
+    "attributes": {
+      "bits": "OP[0]",
+      "description": "DCM_Start/Stop | Encoding: 0: Stop (default); 1: Start",
+      "encoding": {
+        "0": "Stop (default)",
+        "1": "Start"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR26_OP_1",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Flip inputs to cancel offset"
+    ],
+    "parent_register": "MR26",
+    "attributes": {
+      "bits": "OP[1]",
+      "description": "DCM_Flip | Encoding: 0: No flip (default); 1: Flip",
+      "encoding": {
+        "0": "No flip (default)",
+        "1": "Flip"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR26_OP_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Duty cycle result for lower byte when DCM Flip=0"
+    ],
+    "parent_register": "MR26",
+    "attributes": {
+      "bits": "OP[2]",
+      "description": "DCML0 | Encoding: 0: High duty cycle < 50% for lower byte; 1: High duty cycle >= 50% for lower byte",
+      "encoding": {
+        "0": "High duty cycle < 50% for lower byte",
+        "1": "High duty cycle >= 50% for lower byte"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR26_OP_3",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Duty cycle result for lower byte when DCM Flip=1"
+    ],
+    "parent_register": "MR26",
+    "attributes": {
+      "bits": "OP[3]",
+      "description": "DCML1 | Encoding: 0: High duty cycle < 50% for lower byte; 1: High duty cycle >= 50% for lower byte",
+      "encoding": {
+        "0": "High duty cycle < 50% for lower byte",
+        "1": "High duty cycle >= 50% for lower byte"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR26_OP_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Duty cycle result for upper byte when DCM Flip=0"
+    ],
+    "parent_register": "MR26",
+    "attributes": {
+      "bits": "OP[4]",
+      "description": "DCMU0 | Encoding: 0: High duty cycle < 50% for upper byte; 1: High duty cycle >= 50% for upper byte",
+      "encoding": {
+        "0": "High duty cycle < 50% for upper byte",
+        "1": "High duty cycle >= 50% for upper byte"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR26_OP_5",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Duty cycle result for upper byte when DCM Flip=1"
+    ],
+    "parent_register": "MR26",
+    "attributes": {
+      "bits": "OP[5]",
+      "description": "DCMU1 | Encoding: 0: High duty cycle < 50% for upper byte; 1: High duty cycle >= 50% for upper byte",
+      "encoding": {
+        "0": "High duty cycle < 50% for upper byte",
+        "1": "High duty cycle >= 50% for upper byte"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR26_OP_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "RD/WR-based WCK-RDQS_t Training mode support"
+    ],
+    "parent_register": "MR26",
+    "attributes": {
+      "bits": "OP[6]",
+      "description": "RDQSTFS | Encoding: 0: SDRAM does not support RD/WR-based WCK-RDQS_t Training mode; 1: SDRAM supports RD/WR-based WCK-RDQS_t Training mode",
+      "encoding": {
+        "0": "SDRAM does not support RD/WR-based WCK-RDQS_t Training mode",
+        "1": "SDRAM supports RD/WR-based WCK-RDQS_t Training mode"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR26_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [
+      "RD/WR-based WCK-RDQS_t Training mode Enable"
+    ],
+    "parent_register": "MR26",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "RDQSTFE | Encoding: 0: SDRAM does not support RD/WR-based WCK-RDQS_t Training Disable (Default); 1: SDRAM supports RD/WR-based WCK-RDQS_t Training Enable",
+      "encoding": {
+        "0": "SDRAM does not support RD/WR-based WCK-RDQS_t Training Disable (Default)",
+        "1": "SDRAM supports RD/WR-based WCK-RDQS_t Training Enable"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR27_OP_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "RFM Required"
+    ],
+    "parent_register": "MR27",
+    "attributes": {
+      "bits": "OP[0]",
+      "description": "RFM | Encoding: 0: RFM not required; 1: RFM required",
+      "encoding": {
+        "0": "RFM not required",
+        "1": "RFM required"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR27_OP_5_1",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Rolling Accumulated ACT Initial Management Threshold"
+    ],
+    "parent_register": "MR27",
+    "attributes": {
+      "bits": "OP[5:1]",
+      "description": "RAAIMT | Encoding: 00000: Invalid; 00001: 8; 00010: 16, .... (step +8); 11110: 240; 11111: 248",
+      "encoding": {
+        "00000": "Invalid",
+        "00001": "8",
+        "00010": "16, .... (step +8)",
+        "11110": "240",
+        "11111": "248"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR27_OP_7_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Rolling Accumulated ACT Multiplier"
+    ],
+    "parent_register": "MR27",
+    "attributes": {
+      "bits": "OP[7:6]",
+      "description": "RAAMULT | Encoding: 00: 2X; 01: 4X; 10: 6X; 11: 8X",
+      "encoding": {
+        "00": "2X",
+        "01": "4X",
+        "10": "6X",
+        "11": "8X"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR28_OP_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR28",
+    "attributes": {
+      "bits": "OP[0]",
+      "description": "ZQ Reset | Encoding: 0: Normal Operation (Default); 1: ZQ Reset",
+      "encoding": {
+        "0": "Normal Operation (Default)",
+        "1": "ZQ Reset"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR28_OP_1",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR28",
+    "attributes": {
+      "bits": "OP[1]",
+      "description": "ZQ Stop | Encoding: 0: Normal Operation (Default); 1: Background ZQ Calibration is halted after tZQSTOP",
+      "encoding": {
+        "0": "Normal Operation (Default)",
+        "1": "Background ZQ Calibration is halted after tZQSTOP"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR28_OP_3_2",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR28",
+    "attributes": {
+      "bits": "OP[3:2]",
+      "description": "ZQ Interval | Encoding: 00: Background Cal Interval <=32ms; 01: Background Cal Interval <=64ms (default); 10: Background Cal Interval <=128ms; 11: Background Cal Interval <=256ms",
+      "encoding": {
+        "00": "Background Cal Interval <=32ms",
+        "01": "Background Cal Interval <=64ms (default)",
+        "10": "Background Cal Interval <=128ms",
+        "11": "Background Cal Interval <=256ms"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR28_OP_5",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR28",
+    "attributes": {
+      "bits": "OP[5]",
+      "description": "ZQ Mode | Encoding: 0: Background ZQ Calibration (Default); 1: Command-Based ZQ Calibration",
+      "encoding": {
+        "0": "Background ZQ Calibration (Default)",
+        "1": "Command-Based ZQ Calibration"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR29_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR29",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "PPR Resource Bank 7 | Encoding: 0: PPR Resource is not available; 1: PPR Resource is available",
+      "encoding": {
+        "0": "PPR Resource is not available",
+        "1": "PPR Resource is available"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR29_OP_6",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR29",
+    "attributes": {
+      "bits": "OP[6]",
+      "description": "PPR Resource Bank 6 | Encoding: 0: PPR Resource is not available; 1: PPR Resource is available",
+      "encoding": {
+        "0": "PPR Resource is not available",
+        "1": "PPR Resource is available"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR29_OP_5",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR29",
+    "attributes": {
+      "bits": "OP[5]",
+      "description": "PPR Resource Bank 5 | Encoding: 0: PPR Resource is not available; 1: PPR Resource is available",
+      "encoding": {
+        "0": "PPR Resource is not available",
+        "1": "PPR Resource is available"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR29_OP_4",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR29",
+    "attributes": {
+      "bits": "OP[4]",
+      "description": "PPR Resource Bank 4 | Encoding: 0: PPR Resource is not available; 1: PPR Resource is available",
+      "encoding": {
+        "0": "PPR Resource is not available",
+        "1": "PPR Resource is available"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR29_OP_3",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR29",
+    "attributes": {
+      "bits": "OP[3]",
+      "description": "PPR Resource Bank 3 | Encoding: 0: PPR Resource is not available; 1: PPR Resource is available",
+      "encoding": {
+        "0": "PPR Resource is not available",
+        "1": "PPR Resource is available"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR29_OP_2",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR29",
+    "attributes": {
+      "bits": "OP[2]",
+      "description": "PPR Resource Bank 2 | Encoding: 0: PPR Resource is not available; 1: PPR Resource is available",
+      "encoding": {
+        "0": "PPR Resource is not available",
+        "1": "PPR Resource is available"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR29_OP_1",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR29",
+    "attributes": {
+      "bits": "OP[1]",
+      "description": "PPR Resource Bank 1 | Encoding: 0: PPR Resource is not available; 1: PPR Resource is available",
+      "encoding": {
+        "0": "PPR Resource is not available",
+        "1": "PPR Resource is available"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR29_OP_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR29",
+    "attributes": {
+      "bits": "OP[0]",
+      "description": "PPR Resource Bank 0 | Encoding: 0: PPR Resource is not available; 1: PPR Resource is available",
+      "encoding": {
+        "0": "PPR Resource is not available",
+        "1": "PPR Resource is available"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR30_OP_3_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DCA for Lower Byte"
+    ],
+    "parent_register": "MR30",
+    "attributes": {
+      "bits": "OP[3:0]",
+      "description": "DCAL | Encoding: 0000: 0 Steps (default no adjustment); 0001: -1 Steps; 0010: -2 Steps; 0011: -3 Steps; 0100: -4 Steps; 0101: -5 Steps; 0110: -6 Steps; 0111: -7 Steps; 1000: RFU; 1001: +1 Step; 1010: +2 Steps; 1011: +3 Steps; 1100: +4 Steps; 1101: +5 Steps; 1110: +6 Steps; 1111: +7 Steps",
+      "encoding": {
+        "0000": "0 Steps (default no adjustment)",
+        "0001": "-1 Steps",
+        "0010": "-2 Steps",
+        "0011": "-3 Steps",
+        "0100": "-4 Steps",
+        "0101": "-5 Steps",
+        "0110": "-6 Steps",
+        "0111": "-7 Steps",
+        "1000": "RFU",
+        "1001": "+1 Step",
+        "1010": "+2 Steps",
+        "1011": "+3 Steps",
+        "1100": "+4 Steps",
+        "1101": "+5 Steps",
+        "1110": "+6 Steps",
+        "1111": "+7 Steps"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR30_OP_7_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DCA for Upper Byte"
+    ],
+    "parent_register": "MR30",
+    "attributes": {
+      "bits": "OP[7:4]",
+      "description": "DCAU | Encoding: 0000: 0 Steps (default no adjustment); 0001: -1 Steps; 0010: -2 Steps; 0011: -3 Steps; 0100: -4 Steps; 0101: -5 Steps; 0110: -6 Steps; 0111: -7 Steps; 1000: RFU; 1001: +1 Step; 1010: +2 Steps; 1011: +3 Steps; 1100: +4 Steps; 1101: +5 Steps; 1110: +6 Steps; 1111: +7 Steps",
+      "encoding": {
+        "0000": "0 Steps (default no adjustment)",
+        "0001": "-1 Steps",
+        "0010": "-2 Steps",
+        "0011": "-3 Steps",
+        "0100": "-4 Steps",
+        "0101": "-5 Steps",
+        "0110": "-6 Steps",
+        "0111": "-7 Steps",
+        "1000": "RFU",
+        "1001": "+1 Step",
+        "1010": "+2 Steps",
+        "1011": "+3 Steps",
+        "1100": "+4 Steps",
+        "1101": "+5 Steps",
+        "1110": "+6 Steps",
+        "1111": "+7 Steps"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR31_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR31",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "Lower-byte per-bit control for DQ Calibration | Encoding: 0: Do not apply low-fix; 1: Data pattern is low-fixed), Default value for OP[7:0]=55H",
+      "encoding": {
+        "0": "Do not apply low-fix",
+        "1": "Data pattern is low-fixed), Default value for OP[7:0]=55H"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR32_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR32",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "Upper-byte per-bit control for DQ Calibration | Encoding: 0: Do not apply low-fix; 1: Data pattern is low-fixed), Default value for OP[7:0] = 55H",
+      "encoding": {
+        "0": "Do not apply low-fix",
+        "1": "Data pattern is low-fixed), Default value for OP[7:0] = 55H"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR33_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR33",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "Return DQ Calibration Pattern MR33 + MR34 | Encoding: raw: XB: DQ Calibration Pattern A \"5AH\" (default)",
+      "encoding": {
+        "raw": "XB: DQ Calibration Pattern A \"5AH\" (default)"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR34_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR34",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "Return DQ Calibration Pattern MR33 + MR34 | Encoding: raw: XB: DQ Calibration Pattern B \"3CH\" (Default)",
+      "encoding": {
+        "raw": "XB: DQ Calibration Pattern B \"3CH\" (Default)"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR35_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "WCK2DQI Oscillator"
+    ],
+    "parent_register": "MR35",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "DQ input Training WCK Oscillator | Encoding: raw: 0 - 255 LSB DRAM WCK2DQI Oscillator Count",
+      "encoding": {
+        "raw": "0 - 255 LSB DRAM WCK2DQI Oscillator Count"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR36_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "WCK2DQI Oscillator"
+    ],
+    "parent_register": "MR36",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "DQ input Training WCK Oscillator | Encoding: raw: 0 - 255 MSB DRAM WCK2DQI Oscillator Count",
+      "encoding": {
+        "raw": "0 - 255 MSB DRAM WCK2DQI Oscillator Count"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR37_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR37",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "WCK2DQI interval timer run time | Encoding: 00000000: WCK2DQI interval timer stop via MPC Command (Default); 00000001: WCK2DQI timer stops automatically at 16th clocks after timer start; 00000010: WCK2DQI timer stops automatically at 32nd clocks after timer start; 00000011: WCK2DQI timer stops automatically at 48th clocks after timer start; 00000100: WCK2DQI timer stops automatically at 64th clocks after timer start, ---------- Thru ----------; 00111111: WCK2DQI timer stops automatically at (63X16) the clocks after timer start, 01XXXXXXB: WCK2DQI timer stops automatically at 2048th clocks after timer start, 10XXXXXXB: WCK2DQI timer stops automatically at 4096th clocks after timer start, 11XXXXXXB: WCK2DQI timer stops automatically at 8192nd clocks after timer start",
+      "encoding": {
+        "00000000": "WCK2DQI interval timer stop via MPC Command (Default)",
+        "00000001": "WCK2DQI timer stops automatically at 16th clocks after timer start",
+        "00000010": "WCK2DQI timer stops automatically at 32nd clocks after timer start",
+        "00000011": "WCK2DQI timer stops automatically at 48th clocks after timer start",
+        "00000100": "WCK2DQI timer stops automatically at 64th clocks after timer start, ---------- Thru ----------",
+        "00111111": "WCK2DQI timer stops automatically at (63X16) the clocks after timer start, 01XXXXXXB: WCK2DQI timer stops automatically at 2048th clocks after timer start, 10XXXXXXB: WCK2DQI timer stops automatically at 4096th clocks after timer start, 11XXXXXXB: WCK2DQI timer stops automatically at 8192nd clocks after timer start"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR38_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "WCK2DQO Oscillator"
+    ],
+    "parent_register": "MR38",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "DQ output Training WCK Oscillator | Encoding: raw: 0 - 255 LSB DRAM WCK2DQO Oscillator Count",
+      "encoding": {
+        "raw": "0 - 255 LSB DRAM WCK2DQO Oscillator Count"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR39_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "WCK2DQO Oscillator"
+    ],
+    "parent_register": "MR39",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "DQ output Training WCK Oscillator | Encoding: raw: 0 - 255 MSB DRAM WCK2DQO Oscillator Count",
+      "encoding": {
+        "raw": "0 - 255 MSB DRAM WCK2DQO Oscillator Count"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR40_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR40",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "WCK2DQO interval timer run time | Encoding: 00000000: WCK2DQO interval timer stop via MPC Command (Default); 00000001: WCK2DQO timer stops automatically at 16th clocks after timer start; 00000010: WCK2DQO timer stops automatically at 32nd clocks after timer start; 00000011: WCK2DQO timer stops automatically at 48th clocks after timer start; 00000100: WCK2DQO timer stops automatically at 64th clocks after timer start, ---------- Thru ----------; 00111111: WCK2DQO timer stops automatically at (63X16)th clocks after timer start, 01XXXXXXB: WCK2DQO timer stops automatically at 2048th clocks after timer start, 10XXXXXXB: WCK2DQO timer stops automatically at 4096th clocks after timer start, 11XXXXXXB: WCK2DQO timer stops automatically at 8192nd clocks after timer start",
+      "encoding": {
+        "00000000": "WCK2DQO interval timer stop via MPC Command (Default)",
+        "00000001": "WCK2DQO timer stops automatically at 16th clocks after timer start",
+        "00000010": "WCK2DQO timer stops automatically at 32nd clocks after timer start",
+        "00000011": "WCK2DQO timer stops automatically at 48th clocks after timer start",
+        "00000100": "WCK2DQO timer stops automatically at 64th clocks after timer start, ---------- Thru ----------",
+        "00111111": "WCK2DQO timer stops automatically at (63X16)th clocks after timer start, 01XXXXXXB: WCK2DQO timer stops automatically at 2048th clocks after timer start, 10XXXXXXB: WCK2DQO timer stops automatically at 4096th clocks after timer start, 11XXXXXXB: WCK2DQO timer stops automatically at 8192nd clocks after timer start"
+      },
+      "access": "R/W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR41_OP_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Per-pin DFE Control"
+    ],
+    "parent_register": "MR41",
+    "attributes": {
+      "bits": "OP[0]",
+      "description": "PDFEC | Encoding: 0: Per-pin DFE disable (default); 1: Per-pin DFE enable",
+      "encoding": {
+        "0": "Per-pin DFE disable (default)",
+        "1": "Per-pin DFE enable"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR41_OP_2_1",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DVFSC/E-DVFSC Support"
+    ],
+    "parent_register": "MR41",
+    "attributes": {
+      "bits": "OP[2:1]",
+      "description": "DVFSC/Enhanced-DVFSC Support | Encoding: 00: Only DVFSC Mode supported; 01: Only Enhanced DVFSC Mode supported; 10: Both DVFSC and Enhanced DVFSC Mode supported; 11: RFU",
+      "encoding": {
+        "00": "Only DVFSC Mode supported",
+        "01": "Only Enhanced DVFSC Mode supported",
+        "10": "Both DVFSC and Enhanced DVFSC Mode supported",
+        "11": "RFU"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR41_OP_3",
+    "entity_type": "mode_register",
+    "aliases": [
+      "E-DVFSC ODT Option Support"
+    ],
+    "parent_register": "MR41",
+    "attributes": {
+      "bits": "OP[3]",
+      "description": "Enhanced DVFSC ODT Option Support | Encoding: 0: Enhanced DVFSC ODT option not supported; 1: Enhanced DVFSC ODT option supported",
+      "encoding": {
+        "0": "Enhanced DVFSC ODT option not supported",
+        "1": "Enhanced DVFSC ODT option supported"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR41_OP_4",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR41",
+    "attributes": {
+      "bits": "OP[4]",
+      "description": "PPRE | Encoding: 0: PPR Disable (default); 1: PPR Enable",
+      "encoding": {
+        "0": "PPR Disable (default)",
+        "1": "PPR Enable"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR41_OP_7_5",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Non-Target DQ Bus Receiver On-Die-Termination"
+    ],
+    "parent_register": "MR41",
+    "attributes": {
+      "bits": "OP[7:5]",
+      "description": "NT DQ ODT | Encoding: 000: Disable; 001: RZQ/1; 010: RZQ/2; 011: RZQ/3 (default); 100: RZQ/4; 101: RZQ/5; 110: RZQ/6; 111: RFU",
+      "encoding": {
+        "000": "Disable",
+        "001": "RZQ/1",
+        "010": "RZQ/2",
+        "011": "RZQ/3 (default)",
+        "100": "RZQ/4",
+        "101": "RZQ/5",
+        "110": "RZQ/6",
+        "111": "RFU"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR42_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR42",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "PPR Key Protection | Encoding: raw: PPR Key Protection code",
+      "encoding": {
+        "raw": "PPR Key Protection code"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR43_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR43",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "DBE_flag | Encoding: 0: No double-bit errors have occurred on the DRAM interface; 1: One or more double-bit errors have occurred on the DRAM interface",
+      "encoding": {
+        "0": "No double-bit errors have occurred on the DRAM interface",
+        "1": "One or more double-bit errors have occurred on the DRAM interface"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR43_OP_6",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR43",
+    "attributes": {
+      "bits": "OP[6]",
+      "description": "SBEC_Rule | Encoding: 0: Simultaneous SBE on each DQ byte and DMI are counted as one error; 1: Simultaneous SBE on each DQ byte and DMI are independently counted",
+      "encoding": {
+        "0": "Simultaneous SBE on each DQ byte and DMI are counted as one error",
+        "1": "Simultaneous SBE on each DQ byte and DMI are independently counted"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR43_OP_5_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR43",
+    "attributes": {
+      "bits": "OP[5:0]",
+      "description": "SBE_count | Encoding: raw: The number of times a single-bit error or errors have occurred on the DRAM interface",
+      "encoding": {
+        "raw": "The number of times a single-bit error or errors have occurred on the DRAM interface"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR44_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR44",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "Data ECC Syndrome [7:0] | Encoding: raw: Bits 7:0 of the data ECC syndrome from the most recent single-bit error",
+      "encoding": {
+        "raw": "Bits 7:0 of the data ECC syndrome from the most recent single-bit error"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR45_OP_7",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Data ECC Syndrome[8]"
+    ],
+    "parent_register": "MR45",
+    "attributes": {
+      "bits": "OP[7]",
+      "description": "S[8] | Encoding: raw: Bit 8 of the data ECC syndrome from the most recent single-bit error",
+      "encoding": {
+        "raw": "Bit 8 of the data ECC syndrome from the most recent single-bit error"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR45_OP_6",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR45",
+    "attributes": {
+      "bits": "OP[6]",
+      "description": "Error Byte Lane | Encoding: 0: The most recent single bit error occurred on DQ[7:0] or DMI0; 1: The most recent single bit error occurred on DQ[15:8] or DMI1",
+      "encoding": {
+        "0": "The most recent single bit error occurred on DQ[7:0] or DMI0",
+        "1": "The most recent single bit error occurred on DQ[15:8] or DMI1"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR45_OP_5_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DMI ECC Syndrome"
+    ],
+    "parent_register": "MR45",
+    "attributes": {
+      "bits": "OP[5:0]",
+      "description": "DS[5:0] | Encoding: raw: The DMI ECC syndrome from the most recent single-bit error",
+      "encoding": {
+        "raw": "The DMI ECC syndrome from the most recent single-bit error"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR46_OP_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Enhanced RDQS"
+    ],
+    "parent_register": "MR46",
+    "attributes": {
+      "bits": "OP[0]",
+      "description": "Enhanced RDQS training mode | Encoding: 0: Disabled (default); 1: Enhanced RDQS training mode Enabled",
+      "encoding": {
+        "0": "Disabled (default)",
+        "1": "Enhanced RDQS training mode Enabled"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR46_OP_1",
+    "entity_type": "mode_register",
+    "aliases": [
+      "RDQS Toggle"
+    ],
+    "parent_register": "MR46",
+    "attributes": {
+      "bits": "OP[1]",
+      "description": "RDQS toggle mode | Encoding: 0: Disabled (default); 1: RDQS toggle mode Enabled",
+      "encoding": {
+        "0": "Disabled (default)",
+        "1": "RDQS toggle mode Enabled"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR46_OP_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "FIFO RDQS Training"
+    ],
+    "parent_register": "MR46",
+    "attributes": {
+      "bits": "OP[2]",
+      "description": "WCK-RDQS_t/Parity Training | Encoding: 0: Disabled (default); 1: WCK-RDQS_t/Parity Training Enabled",
+      "encoding": {
+        "0": "Disabled (default)",
+        "1": "WCK-RDQS_t/Parity Training Enabled"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR47_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR47",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "LPDDR5 Serial ID-1 | Encoding: raw: Serial ID-1",
+      "encoding": {
+        "raw": "Serial ID-1"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR48_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR48",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "LPDDR5 Serial ID-2 | Encoding: raw: Serial ID-2",
+      "encoding": {
+        "raw": "Serial ID-2"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR49_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR49",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "LPDDR5 Serial ID-3 | Encoding: raw: Serial ID-3",
+      "encoding": {
+        "raw": "Serial ID-3"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR50_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR50",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "LPDDR5 Serial ID-4 | Encoding: raw: Serial ID-4",
+      "encoding": {
+        "raw": "Serial ID-4"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR51_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR51",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "LPDDR5 Serial ID-5 | Encoding: raw: Serial ID-5",
+      "encoding": {
+        "raw": "Serial ID-5"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR52_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR52",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "LPDDR5 Serial ID-6 | Encoding: raw: Serial ID-6",
+      "encoding": {
+        "raw": "Serial ID-6"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR53_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR53",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "LPDDR5 Serial ID-7 | Encoding: raw: Serial ID-7",
+      "encoding": {
+        "raw": "Serial ID-7"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR54_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR54",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "LPDDR5 Serial ID-8 | Encoding: raw: Serial ID-8",
+      "encoding": {
+        "raw": "Serial ID-8"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR56_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR56",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "SDRAM will ignore | Encoding: raw: Don't Care",
+      "encoding": {
+        "raw": "Don't Care"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR57_OP_1_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "RAA Count Decrement per RFM Command"
+    ],
+    "parent_register": "MR57",
+    "attributes": {
+      "bits": "OP[1:0]",
+      "description": "RAADEC | Encoding: 00: RAAIMT; 01: RAAIMT*1.5; 10: RAAIMT*2; 11: RAAIMT*4",
+      "encoding": {
+        "00": "RAAIMT",
+        "01": "RAAIMT*1.5",
+        "10": "RAAIMT*2",
+        "11": "RAAIMT*4"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR57_OP_3_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "RFM Allowable Single-Banks"
+    ],
+    "parent_register": "MR57",
+    "attributes": {
+      "bits": "OP[3:2]",
+      "description": "RFMSB | Encoding: 00: Not support Single-bank mode; 01: Support Single-bank mode; 10: RFU; 11: RFU",
+      "encoding": {
+        "00": "Not support Single-bank mode",
+        "01": "Support Single-bank mode",
+        "10": "RFU",
+        "11": "RFU"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR57_OP_5_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "RFM Single-Bank Counters Implemented"
+    ],
+    "parent_register": "MR57",
+    "attributes": {
+      "bits": "OP[5:4]",
+      "description": "RFMSBC | Encoding: 00: One RAA counter per two banks (1 of 8) (Default); 01: One RAA counter per one bank (1 of 16); 10: RFU; 11: RFU",
+      "encoding": {
+        "00": "One RAA counter per two banks (1 of 8) (Default)",
+        "01": "One RAA counter per one bank (1 of 16)",
+        "10": "RFU",
+        "11": "RFU"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR57_OP_7_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Adaptive RFM"
+    ],
+    "parent_register": "MR57",
+    "attributes": {
+      "bits": "OP[7:6]",
+      "description": "ARFM | Encoding: 00: Default; 01: Level A; 10: Level B; 11: Level C",
+      "encoding": {
+        "00": "Default",
+        "01": "Level A",
+        "10": "Level B",
+        "11": "Level C"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR58_OP_1_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DQ Up Emphasis LB"
+    ],
+    "parent_register": "MR58",
+    "attributes": {
+      "bits": "OP[1:0]",
+      "description": "DQ pull-up pre-emphasis lower Byte | Encoding: 00: Disabled (Default); 01: Week strength; 10: Middle strength; 11: Strong strength",
+      "encoding": {
+        "00": "Disabled (Default)",
+        "01": "Week strength",
+        "10": "Middle strength",
+        "11": "Strong strength"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR58_OP_3_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DQ Dn Emphasis LB"
+    ],
+    "parent_register": "MR58",
+    "attributes": {
+      "bits": "OP[3:2]",
+      "description": "DQ pull-down pre-emphasis lower Byte | Encoding: 00: Disabled (Default); 01: Week strength; 10: Middle strength; 11: Strong strength",
+      "encoding": {
+        "00": "Disabled (Default)",
+        "01": "Week strength",
+        "10": "Middle strength",
+        "11": "Strong strength"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR58_OP_5_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DQ Up Emphasis UB"
+    ],
+    "parent_register": "MR58",
+    "attributes": {
+      "bits": "OP[5:4]",
+      "description": "DQ pull-up pre-emphasis upper Byte | Encoding: 00: Disabled (Default); 01: Week strength; 10: Middle strength; 11: Strong strength",
+      "encoding": {
+        "00": "Disabled (Default)",
+        "01": "Week strength",
+        "10": "Middle strength",
+        "11": "Strong strength"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR58_OP_7_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DQ Dn Emphasis UB"
+    ],
+    "parent_register": "MR58",
+    "attributes": {
+      "bits": "OP[7:6]",
+      "description": "DQ pull-down pre-emphasis upper Byte | Encoding: 00: Disabled (Default); 01: Week strength; 10: Middle strength; 11: Strong strength",
+      "encoding": {
+        "00": "Disabled (Default)",
+        "01": "Week strength",
+        "10": "Middle strength",
+        "11": "Strong strength"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR60_OP_7_0",
+    "entity_type": "mode_register",
+    "aliases": [],
+    "parent_register": "MR60",
+    "attributes": {
+      "bits": "OP[7:0]",
+      "description": "SDRAM will ignore | Encoding: raw: Don't Care",
+      "encoding": {
+        "raw": "Don't Care"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR69_OP_3_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Read DCA for Lower Byte"
+    ],
+    "parent_register": "MR69",
+    "attributes": {
+      "bits": "OP[3:0]",
+      "description": "RDCAL | Encoding: 0000: 0 Steps (default no adjustment); 0001: -1 Steps; 0010: -2 Steps; 0011: -3 Steps; 0100: -4 Steps; 0101: -5 Steps; 0110: -6 Steps; 0111: -7 Steps; 1000: RFU; 1001: +1 Step; 1010: +2 Steps; 1011: +3 Steps; 1100: +4 Steps; 1101: +5 Steps; 1110: +6 Steps; 1111: +7 Steps",
+      "encoding": {
+        "0000": "0 Steps (default no adjustment)",
+        "0001": "-1 Steps",
+        "0010": "-2 Steps",
+        "0011": "-3 Steps",
+        "0100": "-4 Steps",
+        "0101": "-5 Steps",
+        "0110": "-6 Steps",
+        "0111": "-7 Steps",
+        "1000": "RFU",
+        "1001": "+1 Step",
+        "1010": "+2 Steps",
+        "1011": "+3 Steps",
+        "1100": "+4 Steps",
+        "1101": "+5 Steps",
+        "1110": "+6 Steps",
+        "1111": "+7 Steps"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR69_OP_7_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Read DCA for Upper Byte"
+    ],
+    "parent_register": "MR69",
+    "attributes": {
+      "bits": "OP[7:4]",
+      "description": "RDCAU | Encoding: 0000: 0 Steps (default no adjustment); 0001: -1 Steps; 0010: -2 Steps; 0011: -3 Steps; 0100: -4 Steps; 0101: -5 Steps; 0110: -6 Steps; 0111: -7 Steps; 1000: RFU; 1001: +1 Step; 1010: +2 Steps; 1011: +3 Steps; 1100: +4 Steps; 1101: +5 Steps; 1110: +6 Steps; 1111: +7 Steps",
+      "encoding": {
+        "0000": "0 Steps (default no adjustment)",
+        "0001": "-1 Steps",
+        "0010": "-2 Steps",
+        "0011": "-3 Steps",
+        "0100": "-4 Steps",
+        "0101": "-5 Steps",
+        "0110": "-6 Steps",
+        "0111": "-7 Steps",
+        "1000": "RFU",
+        "1001": "+1 Step",
+        "1010": "+2 Steps",
+        "1011": "+3 Steps",
+        "1100": "+4 Steps",
+        "1101": "+5 Steps",
+        "1110": "+6 Steps",
+        "1111": "+7 Steps"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR70_OP_1_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ0"
+    ],
+    "parent_register": "MR70",
+    "attributes": {
+      "bits": "OP[1:0]",
+      "description": "DFEDQ0 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR70_OP_3_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ1"
+    ],
+    "parent_register": "MR70",
+    "attributes": {
+      "bits": "OP[3:2]",
+      "description": "DFEDQ1 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR70_OP_5_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ2"
+    ],
+    "parent_register": "MR70",
+    "attributes": {
+      "bits": "OP[5:4]",
+      "description": "DFEDQ2 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR70_OP_7_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ3"
+    ],
+    "parent_register": "MR70",
+    "attributes": {
+      "bits": "OP[7:6]",
+      "description": "DFEDQ3 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR71_OP_1_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ4"
+    ],
+    "parent_register": "MR71",
+    "attributes": {
+      "bits": "OP[1:0]",
+      "description": "DFEDQ4 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR71_OP_3_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ5"
+    ],
+    "parent_register": "MR71",
+    "attributes": {
+      "bits": "OP[3:2]",
+      "description": "DFEDQ5 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR71_OP_5_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ6"
+    ],
+    "parent_register": "MR71",
+    "attributes": {
+      "bits": "OP[5:4]",
+      "description": "DFEDQ6 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR71_OP_7_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ7"
+    ],
+    "parent_register": "MR71",
+    "attributes": {
+      "bits": "OP[7:6]",
+      "description": "DFEDQ7 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR72_OP_1_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ8"
+    ],
+    "parent_register": "MR72",
+    "attributes": {
+      "bits": "OP[1:0]",
+      "description": "DFEDQ8 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR72_OP_3_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ9"
+    ],
+    "parent_register": "MR72",
+    "attributes": {
+      "bits": "OP[3:2]",
+      "description": "DFEDQ9 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR72_OP_5_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ10"
+    ],
+    "parent_register": "MR72",
+    "attributes": {
+      "bits": "OP[5:4]",
+      "description": "DFEDQ10 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR72_OP_7_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ11"
+    ],
+    "parent_register": "MR72",
+    "attributes": {
+      "bits": "OP[7:6]",
+      "description": "DFEDQ11 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR73_OP_1_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ12"
+    ],
+    "parent_register": "MR73",
+    "attributes": {
+      "bits": "OP[1:0]",
+      "description": "DFEDQ12 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR73_OP_3_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ13"
+    ],
+    "parent_register": "MR73",
+    "attributes": {
+      "bits": "OP[3:2]",
+      "description": "DFEDQ13 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR73_OP_5_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ14"
+    ],
+    "parent_register": "MR73",
+    "attributes": {
+      "bits": "OP[5:4]",
+      "description": "DFEDQ14 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR73_OP_7_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DQ15"
+    ],
+    "parent_register": "MR73",
+    "attributes": {
+      "bits": "OP[7:6]",
+      "description": "DFEDQ15 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR74_OP_1_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DMI0"
+    ],
+    "parent_register": "MR74",
+    "attributes": {
+      "bits": "OP[1:0]",
+      "description": "DFEDMI0 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR74_OP_3_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for DMI1"
+    ],
+    "parent_register": "MR74",
+    "attributes": {
+      "bits": "OP[3:2]",
+      "description": "DFEDMI1 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR74_OP_5_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for RDQS0"
+    ],
+    "parent_register": "MR74",
+    "attributes": {
+      "bits": "OP[5:4]",
+      "description": "DFERDQS0 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR74_OP_7_6",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Offset DFE Quantity for RDQS1"
+    ],
+    "parent_register": "MR74",
+    "attributes": {
+      "bits": "OP[7:6]",
+      "description": "DFERDQS1 | Encoding: 00: No offset negative feedback quantity (default); 01: Add 1-step offset negative feedback quantity; 10: Add 2-step offset negative feedback quantity; 11: Add 3-step offset negative feedback quantity",
+      "encoding": {
+        "00": "No offset negative feedback quantity (default)",
+        "01": "Add 1-step offset negative feedback quantity",
+        "10": "Add 2-step offset negative feedback quantity",
+        "11": "Add 3-step offset negative feedback quantity"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR75_OP_0",
+    "entity_type": "mode_register",
+    "aliases": [
+      "BRC support"
+    ],
+    "parent_register": "MR75",
+    "attributes": {
+      "bits": "OP[0]",
+      "description": "BRCS | Encoding: 0: BRC is not supported; 1: BRC is supported",
+      "encoding": {
+        "0": "BRC is not supported",
+        "1": "BRC is supported"
+      },
+      "access": "R"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR75_OP_2",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DRFM enable"
+    ],
+    "parent_register": "MR75",
+    "attributes": {
+      "bits": "OP[2]",
+      "description": "DRFE | Encoding: 0: DRFM disable (default); 1: DRFM enable",
+      "encoding": {
+        "0": "DRFM disable (default)",
+        "1": "DRFM enable"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR75_OP_3",
+    "entity_type": "mode_register",
+    "aliases": [
+      "DRFM auto precharge sampling"
+    ],
+    "parent_register": "MR75",
+    "attributes": {
+      "bits": "OP[3]",
+      "description": "DRAPS | Encoding: 0: DRFM auto precharge sampling disable (default); 1: DRFM auto precharge sampling enable",
+      "encoding": {
+        "0": "DRFM auto precharge sampling disable (default)",
+        "1": "DRFM auto precharge sampling enable"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MR75_OP_5_4",
+    "entity_type": "mode_register",
+    "aliases": [
+      "Blast-Radius Configuration"
+    ],
+    "parent_register": "MR75",
+    "attributes": {
+      "bits": "OP[5:4]",
+      "description": "BRC | Encoding: 00: BRC 2 (default); 01: BRC 3; 10: BRC 4; 11: RFU",
+      "encoding": {
+        "00": "BRC 2 (default)",
+        "01": "BRC 3",
+        "10": "BRC 4",
+        "11": "RFU"
+      },
+      "access": "W"
+    },
+    "sampleable": true
+  }
+]

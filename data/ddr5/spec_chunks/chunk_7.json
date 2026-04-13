@@ -1,0 +1,49 @@
+{
+    "spec": "The minimum external Read command to Precharge command spacing to the same bank is equal to tRTP with tRTP being the Internal Read Command to Precharge Command Delay. Note that the minimum ACT to PRE timing, tRAS, must be satisfied as well.",
+    "entities": [
+      {
+        "name": "RDA",
+        "entity_type": "command"
+      },
+      {
+        "name": "ACT",
+        "entity_type": "command"
+      },
+      {
+        "name": "PREpb",
+        "entity_type": "command"
+      },
+      {
+        "name": "tRTP",
+        "entity_type": "parameter"
+      },
+      {
+        "name": "tRAS",
+        "entity_type": "parameter"
+      },
+      {
+        "name": "BG",
+        "entity_type": "protocol_field"
+      },
+      {
+        "name": "BG",
+        "entity_type": "protocol_field"
+      }
+    ],
+    "page": 199,
+    "checkpoints": [
+      {
+        "checkpoint": "check that minimum external Read command to Precharge command spacing to the same bank is equal to tRTP",
+        "relation_type": "temporal"
+      },
+      {
+        "checkpoint": "check that the minimum ACT to PRE timing, tRAS.",
+        "relation_type": "temporal"
+      }
+    ],
+    "relevant_chunks":
+    {
+      "command_truth_table": "| Function | Abbreviation | CS_n | CA0 | CA1 | CA2 | CA3 | CA4 | CA5 | CA6 | CA7 | CA8 | CA9 | CA10 | CA11 | CA12 | CA13 | NOTES |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Activate | ACT | L | L | L | R0 | R1 | R2 | R3 | BA0 | BA1 | BG0 | BG1 | BG2 | CID0 | CID1 | CID2 | 11, 17, 20 |\n| Activate | ACT | H | R4 | R5 | R6 | R7 | R8 | R9 | R10 | R11 | R12 | R13 | R14 | R15 | R16 | CID3/R17 | |\n| RFU | RFU | L | H | L | L | L | L | V | V | V | V | V | V | V | V | V | |\n| RFU | RFU | H | V | V | V | V | V | V | V | V | V | V | V | V | V | V | |\n| RFU | RFU | L | H | L | L | L | H | V | V | V | V | V | V | V | V | V | |\n| RFU | RFU | H | V | V | V | V | V | V | V | V | V | V | V | V | V | V | |\n| Write Pattern | WRP | L | H | L | L | H | L | H | BA0 | BA1 | BG0 | BG1 | BG2 | CID0 | CID1 | CID2 | 11, 15, 18, 19, 20 |\n| Write Pattern | WRP | H | V | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | V | H | H | V | CID3 | |\n| Write Pattern w/ Auto Precharge | WRPA | L | H | L | L | H | L | H | BA0 | BA1 | BG0 | BG1 | BG2 | CID0 | CID1 | CID2 | 11, 15, 18, 19, 20 |\n| Write Pattern w/ Auto Precharge | WRPA | H | V | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | V or DRFM=L | AP=L | H | V | CID3 | |\n| RFU | RFU | L | H | L | L | H | H | V | V | V | V | V | V | V | V | V | |\n| RFU | RFU | H | V | V | V | V | V | V | V | V | V | V | V | V | V | V | |\n| Mode Register Write | MRW | L | H | L | H | L | L | MRA0 | MRA1 | MRA2 | MRA3 | MRA4 | MRA5 | MRA6 | MRA7 | V | 8, 11, 13, 20 |\n| Mode Register Write | MRW | H | OP0 | OP1 | OP2 | OP3 | OP4 | OP5 | OP6 | OP7 | V | V | CW | V | V | V | |\n| Mode Register Read | MRR | L | H | L | H | L | H | MRA0 | MRA1 | MRA2 | MRA3 | MRA4 | MRA5 | MRA6 | MRA7 | V | 8, 13, 21, 20 |\n| Mode Register Read | MRR | H | L | L | V | V | V | V | V | V | V | V | CW | V | V | V | |\n| Write | WR | L | H | L | H | H | L | BL*=L | BA0 | BA1 | BG0 | BG1 | BG2 | CID0 | CID1 | CID2 | 8, 12, 15, 19, 20 |\n| Write | WR | H | V | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | V | H | WR_Partial=L | V | CID3 | |\n| Write w/Auto Precharge | WRA | L | H | L | H | H | L | BL*=L | BA0 | BA1 | BG0 | BG1 | BG2 | CID0 | CID1 | CID2 | 8, 12, 15, 19, 20 |\n| Write w/Auto Precharge | WRA | H | V | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | V or DRFM=L | AP=L | WR_Partial=L | V | CID3 | |\n| Read | RD | L | H | L | H | H | H | BL*=L | BA0 | BA1 | BG0 | BG1 | BG2 | CID0 | CID1 | CID2 | 8, 15, 19, 20 |\n| Read | RD | H | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | V | H | V | V | CID3 | |\n| Read w/Auto Precharge | RDA | L | H | L | H | H | H | BL*=L | BA0 | BA1 | BG0 | BG1 | BG2 | CID0 | CID1 | CID2 | 8, 15, 19, 20 |\n| Read w/Auto Precharge | RDA | H | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | V or DRFM=L | AP=L | V | V | CID3 | |\n| VrefCA Command | VrefCA | L | H | H | L | L | L | OP0 | OP1 | OP2 | OP3 | OP4 | OP5 | OP6 | L | V | |\n| VrefCS Command | VrefCS | L | H | H | L | L | L | OP0 | OP1 | OP2 | OP3 | OP4 | OP5 | OP6 | H | V | |\n| Refresh All | REFab | L | H | H | L | L | H | CID3 | V | V | V or RIR | V or H | L | CID0 | CID1 | CID2 | 3, 23, 24 |\n| Refresh Management All | RFMab | L | H | H | L | L | H | CID3 or DRFM=L | V | V | V | L | L | CID0 | CID1 | CID2 | 3, 20 |\n| Refresh Same Bank | REFsb | L | H | H | L | L | H | CID3 | BA0 | BA1 | V or RIR | V or H | H | CID0 | CID1 | CID2 | 4, 20, 23, 24 |\n| Refresh Management Same Bank | RFMsb | L | H | H | L | L | H | CID3 or DRFM=L | BA0 | BA1 | V | L | H | CID0 | CID1 | CID2 | 4, 20 |\n| Precharge All | PREab | L | H | H | L | H | L | CID3 | V | V | V | V | L | CID0 | CID1 | CID2 | 5, 20 |\n| Precharge Same Bank | PREsb | L | H | H | L | H | L | CID3 | BA0 | BA1 | V | V | H | CID0 | CID1 | CID2 | 6, 20 |\n| Precharge | PREpb | L | H | H | L | H | H | CID3 or DRFM=L | BA0 | BA1 | BG0 | BG1 | BG2 | CID0 | CID1 | CID2 | 7, 20 |\n| RFU | RFU | L | H | H | H | L | L | V | V | V | V | V | V | V | V | V | |\n| Self Refresh Entry | SRE | L | H | H | H | L | H | V | V | V | V | H | L | V | V | V | 9 |\n| Self Refresh Entry w/Frequency Change | SREF | L | H | H | H | L | H | V | V | V | V | L | L | V | V | V | 9 |\n| Power Down Entry | PDE | L | H | H | H | L | H | V | V | V | V | V | H | ODT=L | V | V | 10,16 |\n| MPC | MPC | L | H | H | H | H | L | OP0 | OP1 | OP2 | OP3 | OP4 | OP5 | OP6 | OP7 | V | 20 |\n| NOP | NOP | L | H | H | H | H | H | V | V | V | V | V | V | V | V | V | 26 |\n| Power Down Exit | PDX | L | H | H | H | H | H | V | V | V | V | V | V | V | V | V | |\n| Deselect | DES | H | X | X | X | X | X | X | X | X | X | X | X | X | X | X | |\n| Reserved | | L | L | H | Reserved | Reserved | Reserved | Reserved | Reserved | Reserved | Reserved | Reserved | Reserved | Reserved | Reserved | Reserved | |",
+      "timing": "tCK(avg)=0.217ns\ntCCD_L=max(RBL/2,5ns)\ntCCD_L_WR=max(32nCK,20ns)\ntCCD_L_WR2=max(16nCK,10ns)\ntCCD_L_RTW=CL-CWL+RBL/2+2tCK-(Read DQS offset)+(tRPST-0.5tCK)+tWPRE\ntCCD_L_WTR=CWL+WBL/2+Max(16nCK,10ns)\ntCCD_M=max(8nCK,3.863ns)\ntCCD_M_WR=max(32nCK,14.782ns)\ntCCD_M_WTR=CWL+WBL/2+Max(16nCK,6.956ns)\ntCCD_S=RBL/2\ntCCD_S_WR=WBL/2\ntCCD_S_RTW=CL-CWL+RBL/2+2tCK-(Read DQS offset)+(tRPST-0.5tCK)+tWPRE\ntCCD_S_WTR=CWL+WBL/2+Max(4nCK,1.739ns)\ntCCD_WTRA=CWL+WBL/2+tWR-tRTP\ntRRD_L(1K)=max(8nCK,3.695ns)\ntRRD_L(2K)=max(8nCK,3.695ns)\ntRRD_S(1K)=8nCK\ntRRD_S(2K)=8nCK\ntFAW(1K)=Max(32nCK,6.956ns)\ntFAW(2K)=Max(40nCK,8.695ns)\ntRTP=Max(12nCK,7.5ns)\ntPPD=4nCK\ntWR=30ns"
+    }
+  }

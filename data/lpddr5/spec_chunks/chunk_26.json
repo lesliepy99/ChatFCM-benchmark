@@ -1,0 +1,19 @@
+{
+  "spec": "RDQS mode configuration can also be changed by MR20 OP[1:0]. When OP[1:0]=00 at MR20, RDQS mode will not be supported and SOC should latch the read data with its own internal clock. Single-ended RDQS mode and differential RDQS mode can be selected by setting OP[1:0] to 01, 10, and 11 each.",
+  "entities": [
+    {
+      "name": "MR20_OP_1_0",
+      "entity_type": "mode_register"
+    }
+  ],
+  "page": 260,
+  "checkpoints": [
+    {
+      "checkpoint": "check that the length and type of RDQS pre-amble are determined by MR20_OP_1_0 according to the specification",
+      "relation_type": "enumeration"
+    }
+  ],
+   "relevant_chunks": {
+        "mr20": "Table 105 — MR20 Definition | Function | Register Type | Operand | Data | Notes | RDQS (Read DQS) | Write-only | OP[1:0] | 00<sub>B</sub>: RDQS_t and RDQS_c disabled, 01<sub>B</sub>: RDQS_t enabled and RDQS_c disabled (default), 10<sub>B</sub>: RDQS_t and RDQS_c enabled, 11<sub>B</sub>: RDQS_t disabled and RDQS_c enabled | 1,2,3,6,7,9 | WCK mode | Write-only | OP[3:2] | 00<sub>B</sub>: differential (default), 01<sub>B</sub>: single-ended from WCK_t, 10<sub>B</sub>: single-ended from WCK_c, 11<sub>B</sub>: reserved | 1,2,4,5,8 | MRWDL (Mode Register Write Disable Lower byte) | Write-only | OP | 0<sub>B</sub>: Lower Byte MRW is enabled (default), 1<sub>B</sub>: Lower Byte MRW is disabled | 10 | MRWDU (Mode Register Write Disable Upper byte) | Write-only | OP | 0<sub>B</sub>: Upper Byte MRW is enabled (default), 1<sub>B</sub>: Upper Byte MRW is disabled | 10 | RDC DMI mode | Write-only | OP | In Read DQ Calibration, DMI output pattern is controlled as: 0<sub>B</sub>: DMI pattern will be decided by MR33/34 (default), 1<sub>B</sub>: DMI pattern will be low-fixed | | RDC DQ mode | Write-only | OP | In Read DQ Calibration, DQ output pattern is controlled by MR33/34 (pattern) and MR31/32 (per-bit control), where, MR31/32 function is defined as: 0<sub>B</sub>: MR31/32 decides whether “invert” or not. (default), 1<sub>B</sub>: MR31/32 decides whether “low-fix” or not. |"
+    }
+}

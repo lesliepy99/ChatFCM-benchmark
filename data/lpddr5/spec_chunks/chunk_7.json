@@ -1,0 +1,23 @@
+{
+  "spec": "In Background Calibration mode, a ZQ Stop function is provided to enable another device or devices to share the ZQ resistor. This function is enabled by MR28 OP[1]=ZQ Stop.",
+  "entities": [
+    {
+      "name": "zq_stop",
+      "entity_type": "mode"
+    },
+    {
+      "name": "zq_mode",
+      "entity_type": "mode"
+    }
+  ],
+  "page": 45,
+  "checkpoints": [
+    {
+      "checkpoint": "check that In Background Calibration mode, the ZQ Stop function is enabled to allow sharing of the ZQ resistor. ",
+      "relation_type": "implication"
+    }
+  ],
+  "relevant_chunks": {
+        "MR_28": "Table 122 — MR28 | Function | Register Type | Operand | Data | Notes |\n|---|---|---|---|---|\n| ZQ Reset | Write-only | OP | 0B: Normal Operation (Default)<br>1B: ZQ Reset | 1,2 |\n| ZQ Stop | Write-only | OP | 0B: Normal Operation (Default)<br>1B: Background ZQ Calibration is halted after tZQSTOP | 3,4 |\n| ZQ Interval | Write-only | OP[3:2] | 00B: Background Cal Interval ≤32ms<br>01B: Background Cal Interval ≤64ms (default)<br>10B: Background Cal Interval ≤128ms<br>11B: Background Cal Interval ≤256ms | 5 |\n| ZQ Mode | Write-only | OP | 0B: Background ZQ Calibration (Default)<br>1B: Command-Based ZQ Calibration | 5 |\n| NOTE 1 See Table 24 for calibration latency and timing.<br>NOTE 2 Asserting ZQ Reset will set the calibration values to their default setting.<br>NOTE 3 When ZQ Stop is enabled, the ZQ resource is available for use by other devices. See 4.2.1.2.<br>NOTE 4 In Command-Based Calibration mode ZQCal Start commands are ignored when MR28 OP=1B.<br>NOTE 5 ZQ Interval and ZQ Mode MR settings are only applicable to ZQ Initiator die. These settings will be ignored by ZQ Target die | NOTE 1 See Table 24 for calibration latency and timing.<br>NOTE 2 Asserting ZQ Reset will set the calibration values to their default setting.<br>NOTE 3 When ZQ Stop is enabled, the ZQ resource is available for use by other devices. See 4.2.1.2.<br>NOTE 4 In Command-Based Calibration mode ZQCal Start commands are ignored when MR28 OP=1B.<br>NOTE 5 ZQ Interval and ZQ Mode MR settings are only applicable to ZQ Initiator die. These settings will be ignored by ZQ Target die | NOTE 1 See Table 24 for calibration latency and timing.<br>NOTE 2 Asserting ZQ Reset will set the calibration values to their default setting.<br>NOTE 3 When ZQ Stop is enabled, the ZQ resource is available for use by other devices. See 4.2.1.2.<br>NOTE 4 In Command-Based Calibration mode ZQCal Start commands are ignored when MR28 OP=1B.<br>NOTE 5 ZQ Interval and ZQ Mode MR settings are only applicable to ZQ Initiator die. These settings will be ignored by ZQ Target die | NOTE 1 See Table 24 for calibration latency and timing.<br>NOTE 2 Asserting ZQ Reset will set the calibration values to their default setting.<br>NOTE 3 When ZQ Stop is enabled, the ZQ resource is available for use by other devices. See 4.2.1.2.<br>NOTE 4 In Command-Based Calibration mode ZQCal Start commands are ignored when MR28 OP=1B.<br>NOTE 5 ZQ Interval and ZQ Mode MR settings are only applicable to ZQ Initiator die. These settings will be ignored by ZQ Target die | NOTE 1 See Table 24 for calibration latency and timing.<br>NOTE 2 Asserting ZQ Reset will set the calibration values to their default setting.<br>NOTE 3 When ZQ Stop is enabled, the ZQ resource is available for use by other devices. See 4.2.1.2.<br>NOTE 4 In Command-Based Calibration mode ZQCal Start commands are ignored when MR28 OP=1B.<br>NOTE 5 ZQ Interval and ZQ Mode MR settings are only applicable to ZQ Initiator die. These settings will be ignored by ZQ Target die |"
+    }
+}

@@ -1,0 +1,118 @@
+[
+  {
+    "name": "BA",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "BA0",
+      "BA1",
+      "BA0-BA1",
+      "BA0~BA1",
+      "Bank Address in a BG"
+    ],
+    "attributes": {
+      "name": "BA",
+      "category": "address_field",
+      "bit_width": 2,
+      "description": "Bank Address bits BA[1:0] used to select the bank within a bank group."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "BG",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "BG0",
+      "BG1",
+      "BG2",
+      "BG0-BG1",
+      "BG0~BG1",
+      "BG0-BG2",
+      "BG0~BG2",
+      "BG Address"
+    ],
+    "attributes": {
+      "name": "BG",
+      "category": "address_field",
+      "bit_width": 3,
+      "description": "Bank Group Address bits BG[2:0]. BG[1:0] used in x16 configurations; BG[2:0] used in x4 and x8 configurations."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "C",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "C0",
+      "C1",
+      "C2",
+      "C3",
+      "C10",
+      "C0~C9",
+      "C0~C10",
+      "Column Address"
+    ],
+    "attributes": {
+      "name": "C",
+      "category": "address_field",
+      "bit_width": 11,
+      "description": "Column Address bits C[10:0]. C[9:0] for x8/x16 configurations; C[10:0] for x4 configurations."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "R",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "R0~R15",
+      "R0-R17",
+      "R0~R17",
+      "Row Address"
+    ],
+    "attributes": {
+      "name": "R",
+      "category": "address_field",
+      "bit_width": 18,
+      "description": "Row Address bits R[17:0] used to select the row. R[15:0] for most configurations; R[17:0] for high-density parts."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "CA10",
+    "entity_type": "protocol_field",
+    "aliases": [],
+    "attributes": {
+      "name": "CA10",
+      "category": "address_field",
+      "bit_width": 1,
+      "description": "determine if the auto precharge command is to be issued (CA10=L)"
+    },
+    "sampleable": true
+  },
+  {
+    "name": "CID",
+    "entity_type": "protocol_field",
+    "aliases": [
+      "CID0~2",
+      "CID0~3"
+    ],
+    "attributes": {
+      "name": "CID",
+      "category": "address_field",
+      "bit_width": 4,
+      "description": "Chip ID bits used to select the logical rank in 3DS stacks. CID[2:0] for max stack height 8H; CID[3:0] for max stack height 16H."
+    },
+    "sampleable": true
+  },
+  {
+    "name": "WR_Partial",
+    "entity_type": "protocol_field",
+    "aliases": [],
+    "attributes": {
+      "name": "WR_Partial",
+      "category": "command_field",
+      "bit_width": 1,
+      "description": "Write Partial flag. When set (H), indicates a partial write operation."
+    },
+    "sampleable": true
+  }
+]

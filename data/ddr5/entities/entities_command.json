@@ -1,0 +1,4217 @@
+[
+  {
+    "name": "ACT",
+    "entity_type": "command",
+    "aliases": [
+      "Activate"
+    ],
+    "attributes": {
+      "name": "ACTIVATE",
+      "abbreviation": "ACT",
+      "kind": "row",
+      "scope": "bank-level",
+      "carried_fields": [
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "BG2",
+        "CID0",
+        "CID1",
+        "CID2",
+        "CID3",
+        "R17"
+      ],
+      "description": "The ACTIVATE command opens a row in a specified bank for subsequent access. Bank selection uses Bank Group (BG) and Bank Address (BA) inputs, with Row Address (R) provided on CA pins; 3DS DDR5 devices also require Chip ID (CID) selection. The row remains active until a precharge command is issued to that bank or all banks, and a bank must be precharged before opening a different row in the same bank.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "R0",
+              "CA3": "R1",
+              "CA4": "R2",
+              "CA5": "R3",
+              "CA6": "BA0",
+              "CA7": "BA1",
+              "CA8": "BG0",
+              "CA9": "BG1",
+              "CA10": "BG2",
+              "CA11": "CID0",
+              "CA12": "CID1",
+              "CA13": "CID2"
+            }
+          },
+          {
+            "phase": "C1",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "H",
+              "CA0": "R4",
+              "CA1": "R5",
+              "CA2": "R6",
+              "CA3": "R7",
+              "CA4": "R8",
+              "CA5": "R9",
+              "CA6": "R10",
+              "CA7": "R11",
+              "CA8": "R12",
+              "CA9": "R13",
+              "CA10": "R14",
+              "CA11": "R15",
+              "CA12": "R16",
+              "CA13": "CID3/R17"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "All_Bank_Refresh",
+    "entity_type": "command",
+    "aliases": [
+      "REF"
+    ],
+    "attributes": {
+      "name": "All-Bank Refresh",
+      "abbreviation": "",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [
+        "CA9"
+      ],
+      "description": "If MR58 OP[0]=0, CA9 is only required to be valid (\"V\"). If MR58 OP[0]=1, requires CA9=H.",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "DES",
+    "entity_type": "command",
+    "aliases": [
+      "DES"
+    ],
+    "attributes": {
+      "name": "Deselect",
+      "abbreviation": "DES",
+      "kind": "maintenance",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Deselect command. CS_n=HIGH with all CA pins as don't care (X means don't care in which case the signal may be floated per Note 1).",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "H",
+              "CA0": "X",
+              "CA1": "X",
+              "CA2": "X",
+              "CA3": "X",
+              "CA4": "X",
+              "CA5": "X",
+              "CA6": "X",
+              "CA7": "X",
+              "CA8": "X",
+              "CA9": "X",
+              "CA10": "X",
+              "CA11": "X",
+              "CA12": "X",
+              "CA13": "X"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "DES",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Deselect DES",
+      "abbreviation": "DES",
+      "kind": "",
+      "scope": "",
+      "carried_fields": [],
+      "description": "",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MRR",
+    "entity_type": "command",
+    "aliases": [
+      "Read"
+    ],
+    "attributes": {
+      "name": "Mode Register Read",
+      "abbreviation": [
+        "MRR",
+        "RD"
+      ],
+      "kind": "mode_register",
+      "scope": "rank-level",
+      "carried_fields": [
+        "MRA0",
+        "MRA1",
+        "MRA2",
+        "MRA3",
+        "MRA4",
+        "MRA5",
+        "MRA6",
+        "MRA7",
+        "CW",
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "BG2",
+        "CID0",
+        "CID1",
+        "CID2",
+        "CID3",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "BL"
+      ],
+      "description": "Reads data from the specified mode register",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "L",
+              "CA2": "H",
+              "CA3": "L",
+              "CA4": "H",
+              "CA5": "MRA0",
+              "CA6": "MRA1",
+              "CA7": "MRA2",
+              "CA8": "MRA3",
+              "CA9": "MRA4",
+              "CA10": "MRA5",
+              "CA11": "MRA6",
+              "CA12": "MRA7",
+              "CA13": "V"
+            }
+          },
+          {
+            "phase": "C1",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "H",
+              "CA0": "L",
+              "CA1": "L",
+              "CA2": "V",
+              "CA3": "V",
+              "CA4": "V",
+              "CA5": "V",
+              "CA6": "V",
+              "CA7": "V",
+              "CA8": "V",
+              "CA9": "V",
+              "CA10": "CW",
+              "CA11": "V",
+              "CA12": "V",
+              "CA13": "V"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MRW",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Mode Register Write",
+      "abbreviation": "MRW",
+      "kind": "mode_register",
+      "scope": "rank-level",
+      "carried_fields": [
+        "MRA0",
+        "MRA1",
+        "MRA2",
+        "MRA3",
+        "MRA4",
+        "MRA5",
+        "MRA6",
+        "MRA7",
+        "OP0",
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP4",
+        "OP5",
+        "OP6",
+        "OP7",
+        "CW"
+      ],
+      "description": "Writes data to mode register",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "L",
+              "CA2": "H",
+              "CA3": "L",
+              "CA4": "L",
+              "CA5": "MRA0",
+              "CA6": "MRA1",
+              "CA7": "MRA2",
+              "CA8": "MRA3",
+              "CA9": "MRA4",
+              "CA10": "MRA5",
+              "CA11": "MRA6",
+              "CA12": "MRA7",
+              "CA13": "V"
+            }
+          },
+          {
+            "phase": "C1",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "H",
+              "CA0": "OP0",
+              "CA1": "OP1",
+              "CA2": "OP2",
+              "CA3": "OP3",
+              "CA4": "OP4",
+              "CA5": "OP5",
+              "CA6": "OP6",
+              "CA7": "OP7",
+              "CA8": "V",
+              "CA9": "V",
+              "CA10": "CW",
+              "CA11": "V",
+              "CA12": "V",
+              "CA13": "V"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "MPC",
+    "entity_type": "command",
+    "aliases": [
+      "MPC"
+    ],
+    "attributes": {
+      "name": "Multi-Purpose Command",
+      "abbreviation": "MPC",
+      "kind": "maintenance",
+      "scope": "",
+      "carried_fields": [
+        "OP0",
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP4",
+        "OP5",
+        "OP6",
+        "OP7"
+      ],
+      "description": "The Multi-Purpose Command (MPC) is a DDR5 DRAM command listed in the Command Truth Table used to issue commands associated with interface initialization, training, and periodic calibration. It employs eight operands (OP[7:0]) decoded to execute specific commands in the SDRAM, where the CA13 state depends on device density and stacking configuration per Note 20.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "H",
+              "CA3": "H",
+              "CA4": "L",
+              "CA5": "OP0",
+              "CA6": "OP1",
+              "CA7": "OP2",
+              "CA8": "OP3",
+              "CA9": "OP4",
+              "CA10": "OP5",
+              "CA11": "OP6",
+              "CA12": "OP7",
+              "CA13": "V"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PDE",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Power Down Entry",
+      "abbreviation": "PDE",
+      "kind": "power",
+      "scope": "rank-level",
+      "carried_fields": [
+        "ODT"
+      ],
+      "description": "Enter power down mode",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "H",
+              "CA3": "L",
+              "CA4": "H",
+              "CA5": "V",
+              "CA6": "V",
+              "CA7": "V",
+              "CA8": "V",
+              "CA9": "V",
+              "CA10": "H",
+              "CA11": "ODT",
+              "CA12": "V",
+              "CA13": "V"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "NOP",
+    "entity_type": "command",
+    "aliases": [
+      "NOP",
+      "PDX"
+    ],
+    "attributes": {
+      "name": "Power Down Exit",
+      "abbreviation": [
+        "NOP",
+        "PDX"
+      ],
+      "kind": "power",
+      "scope": "",
+      "carried_fields": [],
+      "description": "The Power Down Exit (PDX) is a DDR5 DRAM command listed in the Command Truth Table used to exit the power down state.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "H",
+              "CA3": "H",
+              "CA4": "H",
+              "CA5": "V",
+              "CA6": "V",
+              "CA7": "V",
+              "CA8": "V",
+              "CA9": "V",
+              "CA10": "V",
+              "CA11": "V",
+              "CA12": "V",
+              "CA13": "V"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PDX",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Power Down Exit PDX",
+      "abbreviation": "PDX",
+      "kind": "power",
+      "scope": "",
+      "carried_fields": [],
+      "description": "",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PREpb",
+    "entity_type": "command",
+    "aliases": [
+      "PREpb"
+    ],
+    "attributes": {
+      "name": "Precharge",
+      "abbreviation": "PREpb",
+      "kind": "row",
+      "scope": "bank-level",
+      "carried_fields": [
+        "CID3",
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "BG2",
+        "CID0",
+        "CID1",
+        "CID2",
+        "DRFM"
+      ],
+      "description": "The Precharge command (PREpb) applies precharge to a specific bank defined by BA[1:0] within a specific bank group defined by BG[2:0]. For 3DS DDR5 SDRAM devices, CID[3:0] must also be selected to identify the target die.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "H",
+              "CA5": "CID3 or DRFM=L",
+              "CA6": "BA0",
+              "CA7": "BA1",
+              "CA8": "BG0",
+              "CA9": "BG1",
+              "CA10": "BG2",
+              "CA11": "CID0",
+              "CA12": "CID1",
+              "CA13": "CID2"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PREab",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Precharge All",
+      "abbreviation": "PREab",
+      "kind": "row",
+      "scope": "channel-level",
+      "carried_fields": [
+        "CID3",
+        "CID0",
+        "CID1",
+        "CID2"
+      ],
+      "description": "Applies precharge to all banks in all bank groups within the channel. For 3DS DDR5 SDRAM devices, CID[3:0] must also be selected to identify the target die.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "L",
+              "CA5": "CID3",
+              "CA6": "V",
+              "CA7": "V",
+              "CA8": "V",
+              "CA9": "V",
+              "CA10": "L",
+              "CA11": "CID0",
+              "CA12": "CID1",
+              "CA13": "CID2"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PREsb",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Precharge Same Bank",
+      "abbreviation": "PREsb",
+      "kind": "row",
+      "scope": "bank-level",
+      "carried_fields": [
+        "CID3",
+        "BA0",
+        "BA1",
+        "CID0",
+        "CID1",
+        "CID2"
+      ],
+      "description": "Applies precharge to a specific bank address defined by BA[1:0] across all bank groups. In the case of a 3DS DDR5 SDRAM device, CID[3:0] shall also be selected to identify the target die.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "L",
+              "CA5": "CID3",
+              "CA6": "BA0",
+              "CA7": "BA1",
+              "CA8": "V",
+              "CA9": "V",
+              "CA10": "H",
+              "CA11": "CID0",
+              "CA12": "CID1",
+              "CA13": "CID2"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "RDA",
+    "entity_type": "command",
+    "aliases": [
+      "RDA"
+    ],
+    "attributes": {
+      "name": "Read w/Auto Precharge",
+      "abbreviation": "RDA",
+      "kind": "column",
+      "scope": "bank-level",
+      "carried_fields": [
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "BG2",
+        "CID0",
+        "CID1",
+        "CID2",
+        "CID3",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "AP",
+        "BL",
+        "DRFM",
+        "BL*"
+      ],
+      "description": "Reads data with automatic precharge.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "L",
+              "CA2": "H",
+              "CA3": "H",
+              "CA4": "H",
+              "CA5": "BL*=L",
+              "CA6": "BA0",
+              "CA7": "BA1",
+              "CA8": "BG0",
+              "CA9": "BG1",
+              "CA10": "BG2",
+              "CA11": "CID0",
+              "CA12": "CID1",
+              "CA13": "CID2"
+            }
+          },
+          {
+            "phase": "C1",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "H",
+              "CA0": "C2",
+              "CA1": "C3",
+              "CA2": "C4",
+              "CA3": "C5",
+              "CA4": "C6",
+              "CA5": "C7",
+              "CA6": "C8",
+              "CA7": "C9",
+              "CA8": "C10",
+              "CA9": "V or DRFM=L",
+              "CA10": "AP=L",
+              "CA11": "V",
+              "CA12": "V",
+              "CA13": "CID3"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "REFab",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Refresh All",
+      "abbreviation": "REFab",
+      "kind": "refresh",
+      "scope": "channel-level",
+      "carried_fields": [
+        "CID0",
+        "CID1",
+        "CID2",
+        "CID3",
+        "RIR"
+      ],
+      "description": "Refreshes all banks in the channel",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "H",
+              "CA5": "CID3",
+              "CA6": "V",
+              "CA7": "V",
+              "CA8": "V or RIR",
+              "CA9": "V or H",
+              "CA10": "L",
+              "CA11": "CID0",
+              "CA12": "CID1",
+              "CA13": "CID2"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "RFM",
+    "entity_type": "command",
+    "aliases": [
+      "RFM"
+    ],
+    "attributes": {
+      "name": "Refresh Management",
+      "abbreviation": "RFM",
+      "kind": "refresh",
+      "scope": "rank-level",
+      "carried_fields": [
+        "CA9"
+      ],
+      "description": "The Refresh Management (RFM) command uses the same command bits as the REF command, except for CA9. Its function depends on the Refresh Management Required bit (MR58 OP[0]). When MR58 OP[0]=0, the DRAM treats an RFM command as a REF command. When MR58 OP[0]=1, CA9 differentiates the operations: CA9=H executes a REF command, and CA9=L executes an RFM command (RFMab or RFMsb based on CA10), which decrements the RAA counter by the RAAIMT value.",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "RFMab",
+    "entity_type": "command",
+    "aliases": [
+      "RFMab"
+    ],
+    "attributes": {
+      "name": "Refresh Management All",
+      "abbreviation": "RFMab",
+      "kind": "refresh",
+      "scope": "rank-level",
+      "carried_fields": [
+        "CID0",
+        "CID1",
+        "CID2",
+        "CID3",
+        "DRFM"
+      ],
+      "description": "Refresh Management All (RFMab) command performs refresh management for all banks. Executed when CA9=L and CA10=L (if MR58 OP[0]=1). Duration is dependent on Normal or FGR (Fine Granularity Refresh) refresh mode. Decrements RAA (Refresh Administered Accumulator) count in all banks by the RAAIMT value.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "H",
+              "CA5": "CID3 or DRFM=L",
+              "CA6": "V",
+              "CA7": "V",
+              "CA8": "V",
+              "CA9": "L",
+              "CA10": "L",
+              "CA11": "CID0",
+              "CA12": "CID1",
+              "CA13": "CID2"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "RFMsb",
+    "entity_type": "command",
+    "aliases": [
+      "RFMsb"
+    ],
+    "attributes": {
+      "name": "Refresh Management Same Bank",
+      "abbreviation": "RFMsb",
+      "kind": "refresh",
+      "scope": "bank-level",
+      "carried_fields": [
+        "BA0",
+        "BA1",
+        "CID0",
+        "CID1",
+        "CID2",
+        "CID3",
+        "DRFM"
+      ],
+      "description": "Refresh Management Same Bank (RFMsb) is executed when CA9=L and CA10=H (if MR58 OP[0]=1). Only allowed in Fine Granularity Refresh (FGR) mode, this command decrements the RAA count only for the specified bank address across all bank groups.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "H",
+              "CA5": "CID3 or DRFM=L",
+              "CA6": "BA0",
+              "CA7": "BA1",
+              "CA8": "V",
+              "CA9": "L",
+              "CA10": "H",
+              "CA11": "CID0",
+              "CA12": "CID1",
+              "CA13": "CID2"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "REFsb",
+    "entity_type": "command",
+    "aliases": [
+      "REFsb"
+    ],
+    "attributes": {
+      "name": "Refresh Same Bank",
+      "abbreviation": "REFsb",
+      "kind": "refresh",
+      "scope": "bank-level",
+      "carried_fields": [
+        "BA0",
+        "BA1",
+        "CID0",
+        "CID1",
+        "CID2",
+        "CID3",
+        "RIR"
+      ],
+      "description": "Refreshes the same bank, specifically refreshing physically adjacent neighboring rows to the DRFM sampled address within the same bank. The DRAM applies a refresh ratio to the outermost rows being refreshed to protect the DRAM from excessive refreshes.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "H",
+              "CA5": "CID3",
+              "CA6": "BA0",
+              "CA7": "BA1",
+              "CA8": "V or RIR",
+              "CA9": "V or H",
+              "CA10": "H",
+              "CA11": "CID0",
+              "CA12": "CID1",
+              "CA13": "CID2"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Reserved",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Reserved",
+      "abbreviation": "Reserved",
+      "kind": "maintenance",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Reserved command codes. These combinations are reserved and should not be used.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "L",
+              "CA1": "H",
+              "CA2": "Reserved",
+              "CA3": "Reserved",
+              "CA4": "Reserved",
+              "CA5": "Reserved",
+              "CA6": "Reserved",
+              "CA7": "Reserved",
+              "CA8": "Reserved",
+              "CA9": "Reserved",
+              "CA10": "Reserved",
+              "CA11": "Reserved",
+              "CA12": "Reserved",
+              "CA13": "Reserved"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "SRE",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Self Refresh Entry",
+      "abbreviation": "SRE",
+      "kind": "power",
+      "scope": "rank-level",
+      "carried_fields": [],
+      "description": "Enter self refresh mode",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "H",
+              "CA3": "L",
+              "CA4": "H",
+              "CA5": "V",
+              "CA6": "V",
+              "CA7": "V",
+              "CA8": "V",
+              "CA9": "H",
+              "CA10": "L",
+              "CA11": "V",
+              "CA12": "V",
+              "CA13": "V"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "SREF",
+    "entity_type": "command",
+    "aliases": [
+      "Self Refresh Entry with Frequency Change"
+    ],
+    "attributes": {
+      "name": "Self Refresh Entry w/Frequency Change",
+      "abbreviation": "SREF",
+      "kind": "power",
+      "scope": "rank-level",
+      "carried_fields": [],
+      "description": "Enters self-refresh mode with frequency change. After tXS_DLL, normal operations resume and all commands are legal.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "H",
+              "CA3": "L",
+              "CA4": "H",
+              "CA5": "V",
+              "CA6": "V",
+              "CA7": "V",
+              "CA8": "V",
+              "CA9": "L",
+              "CA10": "L",
+              "CA11": "V",
+              "CA12": "V",
+              "CA13": "V"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "VrefCA",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "VrefCA Command",
+      "abbreviation": "VrefCA",
+      "kind": "maintenance",
+      "scope": "rank-level",
+      "carried_fields": [
+        "OP0",
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP4",
+        "OP5",
+        "OP6"
+      ],
+      "description": "The VrefCA Command sets the VrefCA reference voltage. It is a 1-cycle command supported by DDR5-SDRAMs specifically for setting the VrefCA prior to training CS_n and CA bus timings relative to CK. This avoids timing and/or default VrefCA setting issues associated with sending a 2-cycle MRW command by enabling the host to extend the setup and hold time for the CA signals. Additionally, the command supports multiple cycles of CS_n assertion to ensure the DRAM captures the command during at least one rising CK_t/CK_c edge.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "L",
+              "CA5": "OP0",
+              "CA6": "OP1",
+              "CA7": "OP2",
+              "CA8": "OP3",
+              "CA9": "OP4",
+              "CA10": "OP5",
+              "CA11": "OP6",
+              "CA12": "L",
+              "CA13": "V"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "VrefCS",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "VrefCS Command",
+      "abbreviation": "VrefCS",
+      "kind": "maintenance",
+      "scope": "rank-level",
+      "carried_fields": [
+        "OP0",
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP4",
+        "OP5",
+        "OP6"
+      ],
+      "description": "Sets the VrefCS reference voltage.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "H",
+              "CA2": "L",
+              "CA3": "L",
+              "CA4": "L",
+              "CA5": "OP0",
+              "CA6": "OP1",
+              "CA7": "OP2",
+              "CA8": "OP3",
+              "CA9": "OP4",
+              "CA10": "OP5",
+              "CA11": "OP6",
+              "CA12": "H",
+              "CA13": "V"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "WR",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Write",
+      "abbreviation": "WR",
+      "kind": "column",
+      "scope": "bank-level",
+      "carried_fields": [
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "BG2",
+        "CID0",
+        "CID1",
+        "CID2",
+        "CID3",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "BL",
+        "WR_Partial"
+      ],
+      "description": "write command",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "L",
+              "CA2": "H",
+              "CA3": "H",
+              "CA4": "L",
+              "CA5": "BL*=L",
+              "CA6": "BA0",
+              "CA7": "BA1",
+              "CA8": "BG0",
+              "CA9": "BG1",
+              "CA10": "BG2",
+              "CA11": "CID0",
+              "CA12": "CID1",
+              "CA13": "CID2"
+            }
+          },
+          {
+            "phase": "C1",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "H",
+              "CA0": "V",
+              "CA1": "C3",
+              "CA2": "C4",
+              "CA3": "C5",
+              "CA4": "C6",
+              "CA5": "C7",
+              "CA6": "C8",
+              "CA7": "C9",
+              "CA8": "C10",
+              "CA9": "V",
+              "CA10": "H",
+              "CA11": "WR_Partial=L",
+              "CA12": "V",
+              "CA13": "CID3"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "WRP",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Write Pattern",
+      "abbreviation": "WRP",
+      "kind": "column",
+      "scope": "bank-level",
+      "carried_fields": [
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "BG2",
+        "CID0",
+        "CID1",
+        "CID2",
+        "CID3",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10"
+      ],
+      "description": "Writes a pattern to specified bank",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "L",
+              "CA5": "H",
+              "CA6": "BA0",
+              "CA7": "BA1",
+              "CA8": "BG0",
+              "CA9": "BG1",
+              "CA10": "BG2",
+              "CA11": "CID0",
+              "CA12": "CID1",
+              "CA13": "CID2"
+            }
+          },
+          {
+            "phase": "C1",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "H",
+              "CA0": "V",
+              "CA1": "C3",
+              "CA2": "C4",
+              "CA3": "C5",
+              "CA4": "C6",
+              "CA5": "C7",
+              "CA6": "C8",
+              "CA7": "C9",
+              "CA8": "C10",
+              "CA9": "V",
+              "CA10": "H",
+              "CA11": "H",
+              "CA12": "V",
+              "CA13": "CID3"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "WRPA",
+    "entity_type": "command",
+    "aliases": [
+      "WRPA"
+    ],
+    "attributes": {
+      "name": "Write Pattern w/Auto Precharge",
+      "abbreviation": "WRPA",
+      "kind": "column",
+      "scope": "bank-level",
+      "carried_fields": [
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "BG2",
+        "CID0",
+        "CID1",
+        "CID2",
+        "CID3",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "AP",
+        "DRFM"
+      ],
+      "description": "Writes a pattern with Auto Precharge",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "L",
+              "CA2": "L",
+              "CA3": "H",
+              "CA4": "L",
+              "CA5": "H",
+              "CA6": "BA0",
+              "CA7": "BA1",
+              "CA8": "BG0",
+              "CA9": "BG1",
+              "CA10": "BG2",
+              "CA11": "CID0",
+              "CA12": "CID1",
+              "CA13": "CID2"
+            }
+          },
+          {
+            "phase": "C1",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "H",
+              "CA0": "V",
+              "CA1": "C3",
+              "CA2": "C4",
+              "CA3": "C5",
+              "CA4": "C6",
+              "CA5": "C7",
+              "CA6": "C8",
+              "CA7": "C9",
+              "CA8": "C10",
+              "CA9": "V or DRFM=L",
+              "CA10": "AP=L",
+              "CA11": "H",
+              "CA12": "V",
+              "CA13": "CID3"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "WRA",
+    "entity_type": "command",
+    "aliases": [
+      "WRA"
+    ],
+    "attributes": {
+      "name": "Write w/Auto Precharge",
+      "abbreviation": "WRA",
+      "kind": "column",
+      "scope": "bank-level",
+      "carried_fields": [
+        "BA0",
+        "BA1",
+        "BG0",
+        "BG1",
+        "BG2",
+        "CID0",
+        "CID1",
+        "CID2",
+        "CID3",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "AP",
+        "BL",
+        "WR_Partial",
+        "DRFM",
+        "BL*"
+      ],
+      "description": "Writes data with automatic precharge",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "L",
+              "CA0": "H",
+              "CA1": "L",
+              "CA2": "H",
+              "CA3": "H",
+              "CA4": "L",
+              "CA5": "BL*=L",
+              "CA6": "BA0",
+              "CA7": "BA1",
+              "CA8": "BG0",
+              "CA9": "BG1",
+              "CA10": "BG2",
+              "CA11": "CID0",
+              "CA12": "CID1",
+              "CA13": "CID2"
+            }
+          },
+          {
+            "phase": "C1",
+            "condition": "Any",
+            "pins": {
+              "CS_n": "H",
+              "CA0": "V",
+              "CA1": "C3",
+              "CA2": "C4",
+              "CA3": "C5",
+              "CA4": "C6",
+              "CA5": "C7",
+              "CA6": "C8",
+              "CA7": "C9",
+              "CA8": "C10",
+              "CA9": "V or DRFM=L",
+              "CA10": "AP=L",
+              "CA11": "WR_Partial=L",
+              "CA12": "V",
+              "CA13": "CID3"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Apply_VrefCA_VrefCS_and_RTT_CA_CS_CK",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Apply VrefCA, VrefCS and RTT_CA/CS/CK",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Applies settings previously sent via VrefCA, VrefCS, or MPC Set RTT_CA/CS/CK commands from shadow registers. Execution requires all banks to be in an Idle state (for 3DS, all banks on all logical ranks must be idle).",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0001 1111B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "CATM_Enter",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "CATM (Enter)",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. MPC Functions Requiring All Banks Idle State. For 3DS, MPC commands for All Banks Idle cases require all banks to be idle on all logical ranks.",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Configure_Group_A_B_RTT_CA_CS_CK",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Configure Group A/B RTT_CA/CS/CK",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. ",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Configure_tDLLK_tCCD_L",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Configure tDLLK/tCCD_L",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. ",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Configure_tDLLK_tCCD_L_xxxx",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Configure tDLLK/tCCD_L = xxxx",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Configure tDLLK/tCCD_L timing. Sets settings to MR13 shadow registers and applies when MPC command DLL RESET or SRE with CA9=L is encountered.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "1000 xxxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "CS_Geardown_Enable",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "CS Geardown Enable",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Enables CS Geardown mode. This MPC function belongs to Initialization and Training Modes and requires all banks to be in an Idle state. For 3DS, all banks must be idle on all logical ranks.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "1001 0001B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "10010001B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "CSTM_Enter_Exit",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "CSTM (Enter/Exit)",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. MPC Functions Requiring All Banks Idle State. For 3DS, MPC commands for All Banks Idle cases require all banks to be idle on all logical ranks.",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "DLL_RESET",
+    "entity_type": "command",
+    "aliases": [
+      "DLL Reset"
+    ],
+    "attributes": {
+      "name": "DLL RESET",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. The DLL RESET MPC function requires all banks to be in an Idle state (for 3DS, all banks on all logical ranks). It requires tMPC_delay prior to commands that do not require a locked DLL, and tDLLK_min must be satisfied before issuing any commands that require a locked DLL.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 0010B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "DQS_Interval_Calibration_Oscillator_Start_Stop",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "DQS Interval Calibration Oscillator (Start/Stop)",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. ",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "ECS_Operation",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "ECS Operation",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Generates the following internally self-timed command sequence: ACT->RD->WR->PRE. All banks shall be precharged and in an idle state prior to executing.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 1100B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Enter_CA_Training_Mode",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Enter CA Training Mode",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Enter CA Training Mode.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 0011B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Enter_CS_Training_Mode",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Enter CS Training Mode",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Enter CS Training Mode.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 0001B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Enter_PDA_Enumerate_Programming_Mode",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Enter PDA Enumerate Programming Mode",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Enter PDA Enumerate Programming Mode.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 1011B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Exit_CS_Training_Mode",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Exit CS Training Mode",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Exit CS Training Mode.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 0000B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Exit_PDA_Enumerate_Programming_Mode",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Exit PDA Enumerate Programming Mode",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Exit PDA Enumerate Programming Mode.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 1010B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Exit_PDA_Enumerate_Programming_Mode_MPC_command",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Exit PDA Enumerate Programming Mode MPC command",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Never qualified by the DQ settings and is applied to all DRAMs in the rank",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 1010B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Exit_PDA_Enumerate_Programming_MPC_command",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Exit PDA Enumerate Programming MPC command",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. To remove the DRAM from PDA Enumerate Programming Mode",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 1010B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Group_A_RTT_CA",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Group A RTT_CA",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Group A RTT_CA = xxx (See MR33:OP[2:0] for encoding)",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0100 0xxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Group_A_RTT_CA_xxx",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Group A RTT_CA = xxx",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Set Group A RTT_CA termination value. See MR33:OP[2:0] for encoding.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0100 0xxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Group_A_RTT_CK",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Group A RTT_CK",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Group A RTT_CK = xxx (See MR32:OP[2:0] for encoding)",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0010 0xxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Group_A_RTT_CK_xxx",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Group A RTT_CK = xxx",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Group A RTT_CK configuration. See MR32:OP[2:0] for encoding.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0010 0xxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Group_A_RTT_CS",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Group A RTT_CS",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Group A RTT_CS = xxx (See MR32:OP[5:3] for encoding)",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0011 0xxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Group_A_RTT_CS_xxx",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Group A RTT_CS = xxx",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Set Group A RTT_CS termination value. See MR32:OP[5:3] for encoding.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0011 0xxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Group_B_RTT_CA",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Group B RTT_CA",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Group B RTT_CA = xxx (See MR33:OP[2:0] for encoding)",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0100 1xxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Group_B_RTT_CA_xxx",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Group B RTT_CA = xxx",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Set Group B RTT_CA termination value. See MR33:OP[2:0] for encoding.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0100 1xxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Group_B_RTT_CK",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Group B RTT_CK",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Group B RTT_CK = xxx (See MR32:OP[2:0] for encoding)",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0010 1xxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Group_B_RTT_CK_xxx",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Group B RTT_CK = xxx",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Set Group B RTT_CK termination value. See MR32:OP[2:0] for encoding.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0010 1xxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Group_B_RTT_CS",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Group B RTT_CS",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Group B RTT_CS = xxx (See MR32:OP[5:3] for encoding)",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0011 1xxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Group_B_RTT_CS_xxx",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Group B RTT_CS = xxx",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Set Group B RTT_CS termination value. See MR32:OP[5:3] for encoding.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0011 1xxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Manual_ECS_Operation",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Manual ECS Operation",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Manual ECS Operation is an MPC function under Initialization and Training Modes that requires all banks to be in an Idle state when issued. For 3DS devices, this command requires all banks to be idle on all logical ranks.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 1100B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PDA_Enumerate_ID",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "PDA Enumerate ID",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. PDA Enumerate ID function.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 0000B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 0001B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 0010B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 0011B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 0100B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 0101B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 0110B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 0111B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 1000B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 1001B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 1010B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 1011B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 1100B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 1101B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 1110B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 1111B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PDA_Enumerate_ID_xxxx",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "PDA Enumerate ID = xxxx",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Set PDA Enumerate ID. The 4-bit value (xxxxB) is programmed into the MR. Can only be changed while in PDA Enumerate Programming Mode.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0110 xxxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PDA_Enumerate_Select_ID",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "PDA Enumerate/Select ID",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. MPC Functions Requiring All Banks Idle State. For 3DS, MPC commands for All Banks Idle cases require all banks to be idle on all logical ranks.",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PDA_Enumeration_Programming_Enter_Exit",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "PDA Enumeration Programming (Enter/Exit)",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. MPC Functions Requiring All Banks Idle State. For 3DS, MPC commands for All Banks Idle cases require all banks to be idle on all logical ranks.",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PDA_Select_ID",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "PDA Select ID",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. PDA Select ID function.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 0000B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 0001B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 0010B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 0011B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 0100B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 0101B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 0110B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 0111B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 1000B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 1001B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 1010B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 1011B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 1100B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 1101B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 1110B"
+            }
+          },
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 1111B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "PDA_Select_ID_xxxx",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "PDA Select ID = xxxx",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Set PDA Select ID. The 4-bit value (xxxxB) is programmed into the MR.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0111 xxxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Set_1N_Command_Timing",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Set 1N Command Timing",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Set 1N Command Timing.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 1001B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Set_1N_2N_Command",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Set 1N/2N Command",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. ",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Set_2N_Command_Timing",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Set 2N Command Timing",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Set 2N Command Timing.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 1000B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Set_DQS_RTT_PARK_xxx",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Set DQS _RTT_PARK = xxx",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Set DQS RTT_PARK termination value. See MR33:OP[5:3] for encoding.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0101 0xxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Set_DQS_RTT_PARK",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Set DQS_RTT_PARK",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. MPC Functions Requiring All Banks Idle State. For 3DS, MPC commands for All Banks Idle cases require all banks to be idle on all logical ranks.",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "SET_RTT_PARK",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "SET RTT_PARK",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. MPC Functions Requiring All Banks Idle State. For 3DS, MPC commands for All Banks Idle cases require all banks to be idle on all logical ranks.",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Set_RTT_PARK_xxx",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Set RTT_PARK = xxx",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Set RTT_PARK termination value. See MR34:OP[2:0] for encoding.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0101 1xxxB"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Start_DQS_Interval_Oscillator",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Start DQS Interval Oscillator",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Start DQS Interval Oscillator.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 0111B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "Stop_DQS_Interval_Oscillator",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "Stop DQS Interval Oscillator",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. Stop DQS Interval Oscillator.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 0110B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "ZQ_Calibration_Start",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "ZQ Calibration Start",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. ",
+      "syntax": {
+        "items": []
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "ZQCal_Latch",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "ZQCal Latch",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. ZQCal Latch.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 0100B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "ZQCal_Start",
+    "entity_type": "command",
+    "aliases": [],
+    "attributes": {
+      "name": "ZQCal Start",
+      "abbreviation": "",
+      "kind": "subcommand",
+      "scope": "",
+      "carried_fields": [],
+      "description": "Parent: MPC. ZQCal Start.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": "0000 0101B"
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  },
+  {
+    "name": "NT_ODT",
+    "entity_type": "command",
+    "aliases": [
+      "Non-Target ODT",
+      "NT ODT"
+    ],
+    "attributes": {
+      "name": "NT_ODT",
+      "abbreviation": "NT_ODT",
+      "kind": "command",
+      "scope": "rank",
+      "carried_fields": [],
+      "description": "Non-Target ODT command. Used to enable ODT termination on a non-target rank during read or write operations.",
+      "syntax": {
+        "items": [
+          {
+            "phase": "C0",
+            "condition": "Any",
+            "pins": {
+              "encoding": ""
+            }
+          }
+        ]
+      },
+      "to_do_with_data": false,
+      "input_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_payload": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "to_do_with_control": true,
+      "input_control": {
+        "signals": [],
+        "valid_condition": ""
+      },
+      "output_control": {
+        "signals": [],
+        "valid_condition": ""
+      }
+    },
+    "sampleable": true
+  }
+]

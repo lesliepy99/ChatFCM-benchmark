@@ -1,0 +1,257 @@
+[
+  {
+    "name": "CK_t",
+    "entity_type": "signal",
+    "aliases": ["CK"],
+    "attributes": {
+      "name": "CK_t",
+      "direction": "input",
+      "width": 1,
+      "description": "Positive differential clock input. Command/Address inputs are sampled on both crossing points of CK_t and CK_c.",
+      "signal_class": "cmd_clk",
+      "clk_domain": "CK_t",
+      "clk_role": "main",
+      "sampling_edge": "N/A"
+    }
+  },
+  {
+    "name": "CK_c",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "CK_c",
+      "direction": "input",
+      "width": 1,
+      "description": "Negative differential clock input. Command/Address inputs are sampled on both crossing points of CK_t and CK_c.",
+      "signal_class": "cmd_clk",
+      "clk_domain": "CK_t",
+      "clk_role": "complement",
+      "sampling_edge": "N/A"
+    }
+  },
+  {
+    "name": "CS_n",
+    "entity_type": "signal",
+    "aliases": ["CS"],
+    "attributes": {
+      "name": "CS_n",
+      "direction": "input",
+      "width": 1,
+      "description": "Chip Select (active LOW). Enables the command decoder when asserted. Commands are registered on the rising edge of CK_t when CS_n is LOW.",
+      "signal_class": "control",
+      "clk_domain": "CK_t",
+      "clk_role": null,
+      "sampling_edge": "RISING"
+    }
+  },
+  {
+    "name": "CA",
+    "entity_type": "signal",
+    "aliases": ["CA0", "CA1", "CA2", "CA3", "CA4", "CA5", "CA6", "CA7", "CA8", "CA9", "CA10", "CA11", "CA12", "CA13"],
+    "attributes": {
+      "name": "CA[13:0]",
+      "direction": "input",
+      "width": 14,
+      "description": "Command/Address inputs. Provide command, address, and mode register data. Sampled on both rising and falling edges of CK_t (DDR) when CS_n is LOW.",
+      "signal_class": "control",
+      "clk_domain": "CK_t",
+      "clk_role": null,
+      "sampling_edge": "DDR"
+    }
+  },
+  {
+    "name": "DQ[7:0]",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "DQ[7:0]",
+      "direction": "bidirectional",
+      "width": 8,
+      "description": "Data I/O for lower byte. Bidirectional data bus used for read and write data transfer.",
+      "signal_class": "data",
+      "clk_domain": "DQS_t",
+      "clk_role": null,
+      "sampling_edge": "DDR"
+    }
+  },
+  {
+    "name": "DQ[15:8]",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "DQ[15:8]",
+      "direction": "bidirectional",
+      "width": 8,
+      "description": "Data I/O for upper byte. Bidirectional data bus used for read and write data transfer.",
+      "signal_class": "data",
+      "clk_domain": "DQS_t",
+      "clk_role": null,
+      "sampling_edge": "DDR"
+    }
+  },
+  {
+    "name": "DQS_t[1:0]",
+    "entity_type": "signal",
+    "aliases": ["DQS_t0", "DQS_t1"],
+    "attributes": {
+      "name": "DQS_t[1:0]",
+      "direction": "bidirectional",
+      "width": 2,
+      "description": "Positive differential data strobe. Used to capture write data and to output read data. One strobe per byte lane.",
+      "signal_class": "data_clk",
+      "clk_domain": "DQS_t",
+      "clk_role": "main",
+      "sampling_edge": "N/A"
+    }
+  },
+  {
+    "name": "DQS_c[1:0]",
+    "entity_type": "signal",
+    "aliases": ["DQS_c0", "DQS_c1"],
+    "attributes": {
+      "name": "DQS_c[1:0]",
+      "direction": "bidirectional",
+      "width": 2,
+      "description": "Negative differential data strobe. Complement of DQS_t used for differential data strobe signaling.",
+      "signal_class": "data_clk",
+      "clk_domain": "DQS_t",
+      "clk_role": "complement",
+      "sampling_edge": "N/A"
+    }
+  },
+  {
+    "name": "DM_n",
+    "entity_type": "signal",
+    "aliases": ["DM_n0", "DM_n1", "DBI_n", "DM"],
+    "attributes": {
+      "name": "DM_n[1:0]",
+      "direction": "bidirectional",
+      "width": 2,
+      "description": "Data Mask (active LOW) / Data Bus Inversion. Masks write data when asserted during a WRITE; indicates data bus inversion during READ when DBI is enabled. One per byte lane.",
+      "signal_class": "data",
+      "clk_domain": "DQS_t",
+      "clk_role": null,
+      "sampling_edge": "DDR"
+    }
+  },
+  {
+    "name": "RESET_n",
+    "entity_type": "signal",
+    "aliases": ["RESET"],
+    "attributes": {
+      "name": "RESET_n",
+      "direction": "input",
+      "width": 1,
+      "description": "Asynchronous reset (active LOW). When asserted LOW, initializes the device and resets all mode registers to their default state.",
+      "signal_class": "reset",
+      "clk_domain": null,
+      "clk_role": null,
+      "sampling_edge": "async"
+    }
+  },
+  {
+    "name": "ALERT_n",
+    "entity_type": "signal",
+    "aliases": ["ALERT"],
+    "attributes": {
+      "name": "ALERT_n",
+      "direction": "output",
+      "width": 1,
+      "description": "Alert output (active LOW, open-drain). Asserted by the DRAM to signal a CRC error on write data, parity error on command/address, or other error conditions.",
+      "signal_class": "status",
+      "clk_domain": null,
+      "clk_role": null,
+      "sampling_edge": "async"
+    }
+  },
+  {
+    "name": "TEN",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "TEN",
+      "direction": "input",
+      "width": 1,
+      "description": "Test Enable. When asserted HIGH, enables connectivity test (CT) mode. The device operates asynchronously in CT mode.",
+      "signal_class": "test",
+      "clk_domain": null,
+      "clk_role": null,
+      "sampling_edge": "async"
+    }
+  },
+  {
+    "name": "ZQ",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "ZQ",
+      "direction": "input",
+      "width": 1,
+      "description": "ZQ calibration reference pin. Connected to an external precision resistor to ground for output driver and ODT impedance calibration.",
+      "signal_class": "analog",
+      "clk_domain": null,
+      "clk_role": null,
+      "sampling_edge": "N/A"
+    }
+  },
+  {
+    "name": "VDD",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "VDD",
+      "direction": "supply",
+      "width": 1,
+      "description": "Core power supply voltage.",
+      "signal_class": "power",
+      "clk_domain": null,
+      "clk_role": null,
+      "sampling_edge": "N/A"
+    }
+  },
+  {
+    "name": "VDDQ",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "VDDQ",
+      "direction": "supply",
+      "width": 1,
+      "description": "I/O power supply voltage for DQ, DQS, and DM signals.",
+      "signal_class": "power",
+      "clk_domain": null,
+      "clk_role": null,
+      "sampling_edge": "N/A"
+    }
+  },
+  {
+    "name": "VPP",
+    "entity_type": "signal",
+    "aliases": [],
+    "attributes": {
+      "name": "VPP",
+      "direction": "supply",
+      "width": 1,
+      "description": "DRAM activating power supply. Higher voltage supply used for array activation.",
+      "signal_class": "power",
+      "clk_domain": null,
+      "clk_role": null,
+      "sampling_edge": "N/A"
+    }
+  },
+  {
+    "name": "VSS",
+    "entity_type": "signal",
+    "aliases": ["GND"],
+    "attributes": {
+      "name": "VSS",
+      "direction": "supply",
+      "width": 1,
+      "description": "Ground reference.",
+      "signal_class": "power",
+      "clk_domain": null,
+      "clk_role": null,
+      "sampling_edge": "N/A"
+    }
+  }
+]

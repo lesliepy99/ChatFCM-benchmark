@@ -1,0 +1,24 @@
+{
+  "spec": "Supporting optimized refresh is an optional feature in LPDDR5 specification. LPDDR5 SDRAM set by MR0 OP[3]=1B, supports Optimized Refresh and LPDDR5 SDRAM controller can manage Optimized Refresh mode enable and disable by MR25 OP[7].",
+  "entities": [
+    {
+      "name": "MR0_OP_3",
+      "entity_type": "mode_register"
+    },
+    {
+      "name": "MR25_OP_7",
+      "entity_type": "mode_register"
+    }
+  ],
+  "page": 296,
+  "checkpoints": [
+    {
+      "checkpoint": "check that MR0 OP[3]=1B to indicate the LPDDR5 SDRAM supports Optimized Refresh, and MR25 OP[7] to manage Optimized Refresh mode enable and disable",
+      "relation_type": "enumeration"
+    }
+  ],
+    "relevant_chunks": {
+        "mr0": "Table 61 — MR0 Definition | Function | Register Type | Operand | Data | Notes | NT-ODT DQ/RDQS Timing Separation | Read only | OP | 0<sub>B</sub>: Device supports same DQ/RDQS NT-ODT Timing, 1<sub>B</sub>: Device supports separated DQ/RDQS NT-ODT Timing | 2 | Latency Mode | Read only | OP | 0<sub>B</sub>: Device supports X16 mode latency, 1<sub>B</sub>: Device supports byte mode latency | 1 | Enhanced WCK Always-On Mode | Read only | OP | 0<sub>B</sub>: Device does not support Enhanced WCK Always-ON mode., 1<sub>B</sub>: Device supports Enhanced WCK Always-ON mode. | 3 | Optimized Refresh Mode | Read only | OP | 0<sub>B</sub>: Device does not support Optimized Refresh mode, 1<sub>B</sub>: Device supports Optimized Refresh mode. | 4 | DMI Output Behavior Mode | Read only | OP | 0<sub>B</sub>: Device only supports DMI Behavior mode1, 1<sub>B</sub>: Device supports both DMI Behavior mode1, 2 and mode selection. | 5 | Unified NT-ODT Behavior | Read only | OP | 0<sub>B</sub>: The NT-ODT behavior does not follow the unified NT-ODT behavior., 1<sub>B</sub>: The NT-ODT behavior follows the unified NT-ODT behavior. | 6 | Pre-Emphasis | Read only | OP | 0<sub>B</sub>: Pre-Emphasis mode not supported, 1<sub>B</sub>: Pre-Emphasis mode supported | | Per-pin DFE | Read only | OP | 0<sub>B</sub>: Per-pin DFE mode not supported, 1<sub>B</sub>: Per-pin DFE mode supported | | NOTE 1 Byte mode devices only support byte mode latency. NOTE 2 LPDDR5 SDRAM supports Separate DQ/RDQS NT-ODT timing as an optional feature. See “NT-ODT behavior for Read Operation” section. NOTE 3 Enhanced WCK Always On mode is an optional feature. See “Enhanced WCK Always On Mode” section. NOTE 4 Optimized Refresh is an optional feature for Self Refresh mode. See “Optimized Refresh” section. NOTE 5 DMI Behavior Mode 2 and DMI Behavior Mode selection at Read FIFO and Read DQ Calibration is an optional feature. DMI Behavior Mode can be selected by MR13 OP. See “DMI Output Behavior Mode” section. NOTE 6 Unified NT-ODT behavior is an optional feature. See “NT-ODT behavior unification” section.",
+        "mr25": "Table 117 — MR25 Definition | Function | Register Type | Operand | Data | Notes | CK Pair TERM (Other Shared dies' CK ODT Info) | Write-only | OP | 0<sub>B</sub>: All ranks sharing CK Pair are un-terminated (default), 1<sub>B</sub>: One of ranks sharing CK Pair are terminated | 1,2 | CA Inputs TERM (Other Shared dies' CA ODT Info) | Write-only | OP | 0<sub>B</sub>: All ranks sharing CA Inputs are un-terminated (default), 1<sub>B</sub>: One of ranks sharing CA Inputs are terminated | 1,2 | PARC (Partial Array Refresh Control) | Write-only | OP | 0<sub>B</sub>: PARC disable (default), 1<sub>B</sub>: PARC enable | 3,4 | Optimized Refresh mode | Write-only | OP | 0<sub>B</sub>: Optimized Refresh mode disabled, 1<sub>B</sub>: Optimized Refresh mode enabled (default) | 5,6"}
+  
+}

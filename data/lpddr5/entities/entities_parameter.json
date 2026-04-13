@@ -1,0 +1,2031 @@
+[
+  {
+    "name": "WL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR1_OP_7_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "WL",
+      "config_register": "MR1",
+      "values": [],
+      "unit": "nCK",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR2_OP_3_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "RL",
+      "config_register": "MR2",
+      "values": [
+        "(RL Set 0: 5, RL Set 1: 5, RL Set 2: 5, nRBTP: 0)",
+        "(RL Set 0: 7, RL Set 1: 7, RL Set 2: 7, nRBTP: 0)",
+        "(RL Set 0: 8, RL Set 1: 8, RL Set 2: 10, nRBTP: 1)",
+        "(RL Set 0: 10, RL Set 1: 10, RL Set 2: 12, nRBTP: 2)",
+        "(RL Set 0: 12, RL Set 1: 12, RL Set 2: 14, nRBTP: 2)}]; RL and nRBTP (Link ECC on case, DVFSC disable, Enhanced DVFSC disable): [WCK:CK 4:1: {",
+        "(RL Set 0: 3, RL Set 1: 3, RL Set 2: 3, nRBTP: 0)",
+        "(RL Set 0: 12, RL Set 1: 13, RL Set 2: 14, nRBTP: 2)",
+        "(RL Set 0: 13, RL Set 1: 14, RL Set 2: 16, nRBTP: 2)",
+        "(RL Set 0: 15, RL Set 1: 16, RL Set 2: 18, nRBTP: 3)",
+        "(RL Set 0: 17, RL Set 1: 18, RL Set 2: 20, nRBTP: 4)",
+        "(RL Set 0: 18, RL Set 1: 20, RL Set 2: 22, nRBTP: 4)",
+        "(RL Set 0: 19, RL Set 1: 21, RL Set 2: 24, nRBTP: 4)",
+        "(RL Set 0: 23, RL Set 1: 24, RL Set 2: 28, nRBTP: 6)",
+        "(RL Set 0: 26, RL Set 1: 28, RL Set 2: 32, nRBTP: 6)}]; All others are RFU",
+        "RFU"
+      ],
+      "unit": "nCK",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Write recovery",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR2_OP_7_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Write recovery",
+      "config_register": "MR2",
+      "values": [],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "PDDS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR3_OP_2_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "PDDS",
+      "config_register": "MR3",
+      "values": [
+        "RFU",
+        "RZQ/1",
+        "RZQ/2",
+        "RZQ/3",
+        "RZQ/4",
+        "RZQ/5",
+        "RZQ/6 (default)",
+        "Reserved"
+      ],
+      "unit": "ohm",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RM",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR4_OP_4_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "RM",
+      "config_register": "MR4",
+      "values": [
+        "SDRAM Low temperature operating limit exceeded",
+        "8x",
+        "6x",
+        "4x",
+        "3.3x",
+        "2.5x",
+        "2.0x",
+        "1.7x",
+        "1.3x",
+        "1x (default)",
+        "0.7x",
+        "0.5x",
+        "0.25x, no de-rating",
+        "0.25x, with de-rating",
+        "0.125x, no de-rating",
+        "0.125x, with de-rating",
+        "SDRAM High temperature operating limit exceeded, All others are reserved",
+        "reserved"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "WCK PST",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR10_OP_3_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "WCK PST",
+      "config_register": "MR10",
+      "values": [
+        "2.5*tWCK (default)",
+        "4.5*tWCK",
+        "6.5*tWCK",
+        "Reserved"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RDQS PRE-1",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR10_OP_5_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "RDQS PRE-1",
+      "config_register": "MR10",
+      "values": [
+        "Static:4*tWCK,Toggle:0 (Default)",
+        "Static:2*tWCK,Toggle:2*tWCK",
+        "Static:0,Toggle:4*tWCK",
+        "Static:tRDQS_PRE, Toggle:4*tWCK"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RDQS PST",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR10_OP_7_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "RDQS PST",
+      "config_register": "MR10",
+      "values": [
+        "0.5*tWCK (Default)",
+        "2.5*tWCK",
+        "4.5*tWCK",
+        "Reserved"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DQ ODT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR11_OP_2_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DQ ODT",
+      "config_register": "MR11",
+      "values": [
+        "Disable (Default)",
+        "RZQ/1",
+        "RZQ/2",
+        "RZQ/3",
+        "RZQ/4",
+        "RZQ/5",
+        "RZQ/6",
+        "RFU"
+      ],
+      "unit": "ohm",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CA ODT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR11_OP_6_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "CA ODT",
+      "config_register": "MR11",
+      "values": [
+        "Disable (Default)",
+        "RZQ/1",
+        "RZQ/2",
+        "RZQ/3",
+        "RZQ/4",
+        "RZQ/5",
+        "RZQ/6",
+        "RFU"
+      ],
+      "unit": "ohm",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CS ODT OP",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR11_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "CS ODT OP",
+      "config_register": "MR11",
+      "values": [
+        "Basic CS ODT behavior (default)",
+        "CS ODT behavior option"
+      ],
+      "unit": "ohm",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VREF",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR12_OP_6_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "VREF",
+      "config_register": "MR12",
+      "values": [
+        "10.0%",
+        "10.5%",
+        "11.0%",
+        "11.5%",
+        "12.0%",
+        "12.5%",
+        "13.0%",
+        "13.5%",
+        "14.0%",
+        "14.5%",
+        "15.0%",
+        "15.5%",
+        "16.0%",
+        "16.5%",
+        "17.0%",
+        "17.5%",
+        "18.0%",
+        "18.5%",
+        "19.0%",
+        "19.5%",
+        "20.0%",
+        "20.5%",
+        "21.0%",
+        "21.5%",
+        "22.0%",
+        "22.5%",
+        "23.0%",
+        "23.5%",
+        "24.0%",
+        "24.5%",
+        "25.0%",
+        "25.5%",
+        "26.0%",
+        "26.5%",
+        "27.0%",
+        "27.5%",
+        "28.0%",
+        "28.5%",
+        "29.0%",
+        "29.5%",
+        "30.0%",
+        "30.5%",
+        "31.0%",
+        "31.5%",
+        "32.0%",
+        "32.5%",
+        "33.0%",
+        "33.5%",
+        "34.0%",
+        "34.5%",
+        "35.0%",
+        "35.5%",
+        "36.0%",
+        "36.5%",
+        "37.0%",
+        "37.5%",
+        "38.0%",
+        "38.5%",
+        "39.0%",
+        "39.5%",
+        "40.0%",
+        "40.5%",
+        "41.0%",
+        "41.5%",
+        "42.0%",
+        "42.5%",
+        "43.0%",
+        "43.5%",
+        "44.0%",
+        "44.5%",
+        "45.0%",
+        "45.5%",
+        "46.0%",
+        "46.5%",
+        "47.0%",
+        "47.5%",
+        "48.0%",
+        "48.5%",
+        "49.0%",
+        "49.5%",
+        "50.0% (default)",
+        "50.5%",
+        "51.0%",
+        "51.5%",
+        "52.0%",
+        "52.5%",
+        "53.0%",
+        "53.5%",
+        "54.0%",
+        "54.5%",
+        "55.0%",
+        "55.5%",
+        "56.0%",
+        "56.5%",
+        "57.0%",
+        "57.5%",
+        "58.0%",
+        "58.5%",
+        "59.0%",
+        "59.5%",
+        "60.0%",
+        "60.5%",
+        "61.0%",
+        "61.5%",
+        "62.0%",
+        "62.5%",
+        "63.0%",
+        "63.5%",
+        "64.0%",
+        "64.5%",
+        "65.0%",
+        "65.5%",
+        "66.0%",
+        "66.5%",
+        "67.0%",
+        "67.5%",
+        "68.0%",
+        "68.5%",
+        "69.0%",
+        "69.5%",
+        "70.0%",
+        "70.5%",
+        "71.0%",
+        "71.5%",
+        "72.0%",
+        "72.5%",
+        "73.0%",
+        "73.5%"
+      ],
+      "unit": "mV",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "Thermal Offset",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR13_OP_1_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "Thermal Offset",
+      "config_register": "MR13",
+      "values": [
+        "No offset, 0-5 °C gradient (default)",
+        "5 °C offset, 5-10 °C gradient",
+        "10 °C offset, 10-15 °C gradient",
+        "Reserved"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VREF",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR14_OP_6_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "VREF",
+      "config_register": "MR14",
+      "values": [
+        "10.0%",
+        "10.5%",
+        "11.0%",
+        "11.5%",
+        "12.0%",
+        "12.5%",
+        "13.0%",
+        "13.5%",
+        "14.0%",
+        "14.5%",
+        "15.0%",
+        "15.5%",
+        "16.0%",
+        "16.5%",
+        "17.0%",
+        "17.5%",
+        "18.0%",
+        "18.5%",
+        "19.0%",
+        "19.5%",
+        "20.0%",
+        "20.5%",
+        "21.0%",
+        "21.5%",
+        "22.0%",
+        "22.5%",
+        "23.0%",
+        "23.5%",
+        "24.0%",
+        "24.5%",
+        "25.0%",
+        "25.5%",
+        "26.0%",
+        "26.5%",
+        "27.0%",
+        "27.5%",
+        "28.0%",
+        "28.5%",
+        "29.0%",
+        "29.5%",
+        "30.0%",
+        "30.5%",
+        "31.0%",
+        "31.5%",
+        "32.0%",
+        "32.5%",
+        "33.0%",
+        "33.5%",
+        "34.0%",
+        "34.5%",
+        "35.0%",
+        "35.5%",
+        "36.0%",
+        "36.5%",
+        "37.0%",
+        "37.5%",
+        "38.0%",
+        "38.5%",
+        "39.0%",
+        "39.5%",
+        "40.0%",
+        "40.5%",
+        "41.0%",
+        "41.5%",
+        "42.0%",
+        "42.5%",
+        "43.0%",
+        "43.5%",
+        "44.0%",
+        "44.5%",
+        "45.0%",
+        "45.5%",
+        "46.0%",
+        "46.5%",
+        "47.0%",
+        "47.5%",
+        "48.0%",
+        "48.5%",
+        "49.0%",
+        "49.5%",
+        "50.0% (default)",
+        "50.5%",
+        "51.0%",
+        "51.5%",
+        "52.0%",
+        "52.5%",
+        "53.0%",
+        "53.5%",
+        "54.0%",
+        "54.5%",
+        "55.0%",
+        "55.5%",
+        "56.0%",
+        "56.5%",
+        "57.0%",
+        "57.5%",
+        "58.0%",
+        "58.5%",
+        "59.0%",
+        "59.5%",
+        "60.0%",
+        "60.5%",
+        "61.0%",
+        "61.5%",
+        "62.0%",
+        "62.5%",
+        "63.0%",
+        "63.5%",
+        "64.0%",
+        "64.5%",
+        "65.0%",
+        "65.5%",
+        "66.0%",
+        "66.5%",
+        "67.0%",
+        "67.5%",
+        "68.0%",
+        "68.5%",
+        "69.0%",
+        "69.5%",
+        "70.0%",
+        "70.5%",
+        "71.0%",
+        "71.5%",
+        "72.0%",
+        "72.5%",
+        "73.0%",
+        "73.5%"
+      ],
+      "unit": "mV",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "VREF",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR15_OP_6_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "VREF",
+      "config_register": "MR15",
+      "values": [
+        "10.0%",
+        "10.5%",
+        "11.0%",
+        "11.5%",
+        "12.0%",
+        "12.5%",
+        "13.0%",
+        "13.5%",
+        "14.0%",
+        "14.5%",
+        "15.0%",
+        "15.5%",
+        "16.0%",
+        "16.5%",
+        "17.0%",
+        "17.5%",
+        "18.0%",
+        "18.5%",
+        "19.0%",
+        "19.5%",
+        "20.0%",
+        "20.5%",
+        "21.0%",
+        "21.5%",
+        "22.0%",
+        "22.5%",
+        "23.0%",
+        "23.5%",
+        "24.0%",
+        "24.5%",
+        "25.0%",
+        "25.5%",
+        "26.0%",
+        "26.5%",
+        "27.0%",
+        "27.5%",
+        "28.0%",
+        "28.5%",
+        "29.0%",
+        "29.5%",
+        "30.0%",
+        "30.5%",
+        "31.0%",
+        "31.5%",
+        "32.0%",
+        "32.5%",
+        "33.0%",
+        "33.5%",
+        "34.0%",
+        "34.5%",
+        "35.0%",
+        "35.5%",
+        "36.0%",
+        "36.5%",
+        "37.0%",
+        "37.5%",
+        "38.0%",
+        "38.5%",
+        "39.0%",
+        "39.5%",
+        "40.0%",
+        "40.5%",
+        "41.0%",
+        "41.5%",
+        "42.0%",
+        "42.5%",
+        "43.0%",
+        "43.5%",
+        "44.0%",
+        "44.5%",
+        "45.0%",
+        "45.5%",
+        "46.0%",
+        "46.5%",
+        "47.0%",
+        "47.5%",
+        "48.0%",
+        "48.5%",
+        "49.0%",
+        "49.5%",
+        "50.0% (default)",
+        "50.5%",
+        "51.0%",
+        "51.5%",
+        "52.0%",
+        "52.5%",
+        "53.0%",
+        "53.5%",
+        "54.0%",
+        "54.5%",
+        "55.0%",
+        "55.5%",
+        "56.0%",
+        "56.5%",
+        "57.0%",
+        "57.5%",
+        "58.0%",
+        "58.5%",
+        "59.0%",
+        "59.5%",
+        "60.0%",
+        "60.5%",
+        "61.0%",
+        "61.5%",
+        "62.0%",
+        "62.5%",
+        "63.0%",
+        "63.5%",
+        "64.0%",
+        "64.5%",
+        "65.0%",
+        "65.5%",
+        "66.0%",
+        "66.5%",
+        "67.0%",
+        "67.5%",
+        "68.0%",
+        "68.5%",
+        "69.0%",
+        "69.5%",
+        "70.0%",
+        "70.5%",
+        "71.0%",
+        "71.5%",
+        "72.0%",
+        "72.5%",
+        "73.0%",
+        "73.5%"
+      ],
+      "unit": "mV",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "SOC ODT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR17_OP_2_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "SOC ODT",
+      "config_register": "MR17",
+      "values": [
+        "Disable (default)",
+        "RZQ/1",
+        "RZQ/2",
+        "RZQ/3",
+        "RZQ/4",
+        "RZQ/5",
+        "RZQ/6",
+        "RFU"
+      ],
+      "unit": "ohm",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "WCK ODT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR18_OP_2_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "WCK ODT",
+      "config_register": "MR18",
+      "values": [
+        "ODT disable (default)",
+        "RZQ/1",
+        "RZQ/2",
+        "RZQ/3",
+        "RZQ/4",
+        "RZQ/5",
+        "RZQ/6",
+        "RFU"
+      ],
+      "unit": "ohm",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CKR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR18_OP_7",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "CKR",
+      "config_register": "MR18",
+      "values": [
+        "4:1 ratio (default)",
+        "2:1 ratio (default)"
+      ],
+      "encoding": {
+        "0": "4:1 ratio",
+        "1": "2:1 ratio"
+      },
+      "unit": "ratio",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DVFSQ",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR19_OP_3_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DVFSQ",
+      "config_register": "MR19",
+      "values": [
+        "VDDQ = 0.5V (default)",
+        "VDDQ = 0.3V, All others: reserved"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "CS ODT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR19_OP_7_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "CS ODT",
+      "config_register": "MR19",
+      "values": [
+        "RZQ/3 (default)",
+        "RZQ/2",
+        "RZQ/1",
+        "RFU"
+      ],
+      "unit": "ohm",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEQL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR24_OP_2_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEQL",
+      "config_register": "MR24",
+      "values": [
+        "DFE disabled (Default)",
+        "Minimum negative feedback quantity, ...",
+        "Maximum negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEQU",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR24_OP_6_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEQU",
+      "config_register": "MR24",
+      "values": [
+        "DFE disabled (Default)",
+        "Minimum negative feedback quantity, ...",
+        "Maximum negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RAAIMT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR27_OP_5_1",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "RAAIMT",
+      "config_register": "MR27",
+      "values": [
+        "Invalid",
+        "8",
+        "16, .... (step +8)",
+        "240",
+        "248"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RAAMULT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR27_OP_7_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "RAAMULT",
+      "config_register": "MR27",
+      "values": [
+        "2X",
+        "4X",
+        "6X",
+        "8X"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "ZQ Interval",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR28_OP_3_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "ZQ Interval",
+      "config_register": "MR28",
+      "values": [
+        "Background Cal Interval <=32ms",
+        "Background Cal Interval <=64ms (default)",
+        "Background Cal Interval <=128ms",
+        "Background Cal Interval <=256ms"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DCAL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR30_OP_3_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DCAL",
+      "config_register": "MR30",
+      "values": [
+        "0 Steps (default no adjustment)",
+        "-1 Steps",
+        "-2 Steps",
+        "-3 Steps",
+        "-4 Steps",
+        "-5 Steps",
+        "-6 Steps",
+        "-7 Steps",
+        "RFU",
+        "+1 Step",
+        "+2 Steps",
+        "+3 Steps",
+        "+4 Steps",
+        "+5 Steps",
+        "+6 Steps",
+        "+7 Steps"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DCAU",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR30_OP_7_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DCAU",
+      "config_register": "MR30",
+      "values": [
+        "0 Steps (default no adjustment)",
+        "-1 Steps",
+        "-2 Steps",
+        "-3 Steps",
+        "-4 Steps",
+        "-5 Steps",
+        "-6 Steps",
+        "-7 Steps",
+        "RFU",
+        "+1 Step",
+        "+2 Steps",
+        "+3 Steps",
+        "+4 Steps",
+        "+5 Steps",
+        "+6 Steps",
+        "+7 Steps"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "WCK2DQI interval timer run time",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR37_OP_7_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "WCK2DQI interval timer run time",
+      "config_register": "MR37",
+      "values": [
+        "WCK2DQI interval timer stop via MPC Command (Default)",
+        "WCK2DQI timer stops automatically at 16th clocks after timer start",
+        "WCK2DQI timer stops automatically at 32nd clocks after timer start",
+        "WCK2DQI timer stops automatically at 48th clocks after timer start",
+        "WCK2DQI timer stops automatically at 64th clocks after timer start, ---------- Thru ----------",
+        "WCK2DQI timer stops automatically at (63X16) the clocks after timer start, 01XXXXXXB: WCK2DQI timer stops automatically at 2048th clocks after timer start, 10XXXXXXB: WCK2DQI timer stops automatically at 4096th clocks after timer start, 11XXXXXXB: WCK2DQI timer stops automatically at 8192nd clocks after timer start"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "WCK2DQO interval timer run time",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR40_OP_7_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "WCK2DQO interval timer run time",
+      "config_register": "MR40",
+      "values": [
+        "WCK2DQO interval timer stop via MPC Command (Default)",
+        "WCK2DQO timer stops automatically at 16th clocks after timer start",
+        "WCK2DQO timer stops automatically at 32nd clocks after timer start",
+        "WCK2DQO timer stops automatically at 48th clocks after timer start",
+        "WCK2DQO timer stops automatically at 64th clocks after timer start, ---------- Thru ----------",
+        "WCK2DQO timer stops automatically at (63X16)th clocks after timer start, 01XXXXXXB: WCK2DQO timer stops automatically at 2048th clocks after timer start, 10XXXXXXB: WCK2DQO timer stops automatically at 4096th clocks after timer start, 11XXXXXXB: WCK2DQO timer stops automatically at 8192nd clocks after timer start"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "NT DQ ODT",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR41_OP_7_5",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "NT DQ ODT",
+      "config_register": "MR41",
+      "values": [
+        "Disable",
+        "RZQ/1",
+        "RZQ/2",
+        "RZQ/3 (default)",
+        "RZQ/4",
+        "RZQ/5",
+        "RZQ/6",
+        "RFU"
+      ],
+      "unit": "ohm",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DQ pull-up pre-emphasis lower Byte",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR58_OP_1_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DQ pull-up pre-emphasis lower Byte",
+      "config_register": "MR58",
+      "values": [
+        "Disabled (Default)",
+        "Week strength",
+        "Middle strength",
+        "Strong strength"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DQ pull-down pre-emphasis lower Byte",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR58_OP_3_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DQ pull-down pre-emphasis lower Byte",
+      "config_register": "MR58",
+      "values": [
+        "Disabled (Default)",
+        "Week strength",
+        "Middle strength",
+        "Strong strength"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DQ pull-up pre-emphasis upper Byte",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR58_OP_5_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DQ pull-up pre-emphasis upper Byte",
+      "config_register": "MR58",
+      "values": [
+        "Disabled (Default)",
+        "Week strength",
+        "Middle strength",
+        "Strong strength"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DQ pull-down pre-emphasis upper Byte",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR58_OP_7_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DQ pull-down pre-emphasis upper Byte",
+      "config_register": "MR58",
+      "values": [
+        "Disabled (Default)",
+        "Week strength",
+        "Middle strength",
+        "Strong strength"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RDCAL",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR69_OP_3_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "RDCAL",
+      "config_register": "MR69",
+      "values": [
+        "0 Steps (default no adjustment)",
+        "-1 Steps",
+        "-2 Steps",
+        "-3 Steps",
+        "-4 Steps",
+        "-5 Steps",
+        "-6 Steps",
+        "-7 Steps",
+        "RFU",
+        "+1 Step",
+        "+2 Steps",
+        "+3 Steps",
+        "+4 Steps",
+        "+5 Steps",
+        "+6 Steps",
+        "+7 Steps"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RDCAU",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR69_OP_7_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "RDCAU",
+      "config_register": "MR69",
+      "values": [
+        "0 Steps (default no adjustment)",
+        "-1 Steps",
+        "-2 Steps",
+        "-3 Steps",
+        "-4 Steps",
+        "-5 Steps",
+        "-6 Steps",
+        "-7 Steps",
+        "RFU",
+        "+1 Step",
+        "+2 Steps",
+        "+3 Steps",
+        "+4 Steps",
+        "+5 Steps",
+        "+6 Steps",
+        "+7 Steps"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ0",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR70_OP_1_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ0",
+      "config_register": "MR70",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ1",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR70_OP_3_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ1",
+      "config_register": "MR70",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ2",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR70_OP_5_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ2",
+      "config_register": "MR70",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ3",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR70_OP_7_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ3",
+      "config_register": "MR70",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ4",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR71_OP_1_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ4",
+      "config_register": "MR71",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ5",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR71_OP_3_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ5",
+      "config_register": "MR71",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ6",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR71_OP_5_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ6",
+      "config_register": "MR71",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ7",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR71_OP_7_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ7",
+      "config_register": "MR71",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ8",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR72_OP_1_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ8",
+      "config_register": "MR72",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ9",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR72_OP_3_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ9",
+      "config_register": "MR72",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ10",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR72_OP_5_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ10",
+      "config_register": "MR72",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ11",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR72_OP_7_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ11",
+      "config_register": "MR72",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ12",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR73_OP_1_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ12",
+      "config_register": "MR73",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ13",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR73_OP_3_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ13",
+      "config_register": "MR73",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ14",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR73_OP_5_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ14",
+      "config_register": "MR73",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDQ15",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR73_OP_7_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDQ15",
+      "config_register": "MR73",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDMI0",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR74_OP_1_0",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDMI0",
+      "config_register": "MR74",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFEDMI1",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR74_OP_3_2",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFEDMI1",
+      "config_register": "MR74",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFERDQS0",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR74_OP_5_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFERDQS0",
+      "config_register": "MR74",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "DFERDQS1",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR74_OP_7_6",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "DFERDQS1",
+      "config_register": "MR74",
+      "values": [
+        "No offset negative feedback quantity (default)",
+        "Add 1-step offset negative feedback quantity",
+        "Add 2-step offset negative feedback quantity",
+        "Add 3-step offset negative feedback quantity"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "RZQ",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "RZQ",
+      "config_register": "",
+      "values": [
+        "240"
+      ],
+      "unit": "ohm",
+      "description": "",
+      "default_value": "240",
+      "value": "240"
+    },
+    "sampleable": "N/A"
+  },
+  {
+    "name": "tWCKENL_FS",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWCKENL_FS",
+      "config_register": "",
+      "values": [
+        "1"
+      ],
+      "unit": "nCK",
+      "description": "",
+      "default_value": "1",
+      "value": "1"
+    },
+    "sampleable": "N/A"
+  },
+  {
+    "name": "tWCKPRE_static",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWCKPRE_static",
+      "config_register": "",
+      "values": [
+        "4"
+      ],
+      "unit": "nCK",
+      "description": "",
+      "default_value": "4",
+      "value": "4"
+    },
+    "sampleable": "N/A"
+  },
+  {
+    "name": "BRC",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [
+      {
+        "name": "MR75_OP_5_4",
+        "entity_type": "mode_register"
+      }
+    ],
+    "attributes": {
+      "name": "BRC",
+      "config_register": "MR75",
+      "values": [
+        "BRC 2 (default)",
+        "BRC 3",
+        "BRC 4",
+        "RFU"
+      ],
+      "unit": "",
+      "description": "",
+      "default_value": ""
+    },
+    "sampleable": false
+  },
+  {
+    "name": "tRCD",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRCD",
+      "config_register": "",
+      "values": [
+        "2"
+      ],
+      "unit": "nCK",
+      "description": "",
+      "default_value": "2",
+      "value": "2"
+    },
+    "sampleable": "N/A"
+  },
+  {
+    "name": "tCCDMW",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tCCDMW",
+      "config_register": "",
+      "values": [
+        "4"
+      ],
+      "unit": "nCK",
+      "description": "",
+      "default_value": "4",
+      "value": "4"
+    },
+    "sampleable": "N/A"
+  },
+  {
+    "name": "tREFI",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tREFI",
+      "config_register": "",
+      "values": [
+        "3.906"
+      ],
+      "unit": "us",
+      "description": "",
+      "default_value": "3.906",
+      "value": "3.906"
+    },
+    "sampleable": "N/A"
+  },
+  {
+    "name": "tRBTP",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tRBTP",
+      "config_register": "",
+      "values": [
+        "4"
+      ],
+      "unit": "nCK",
+      "description": "",
+      "default_value": "4",
+      "value": "4"
+    },
+    "sampleable": "N/A"
+  },
+  {
+    "name": "tWTR",
+    "entity_type": "parameter",
+    "aliases": [],
+    "governed_by": [],
+    "attributes": {
+      "name": "tWTR",
+      "config_register": "",
+      "values": [
+        "4"
+      ],
+      "unit": "nCK",
+      "description": "",
+      "default_value": "4",
+      "value": "4"
+    },
+    "sampleable": "N/A"
+  }
+]

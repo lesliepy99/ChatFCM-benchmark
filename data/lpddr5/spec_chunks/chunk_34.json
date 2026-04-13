@@ -1,0 +1,26 @@
+{
+  "spec": "Read Link ECC: MR22 OP[7:6] and RDCFE MR21 OP[5] are mutually exclusive.",
+  "entities": [
+    {
+      "name": "MR22_OP_7_6",
+      "entity_type": "mode_register"
+    },
+    {
+      "name": "MR21_OP_5",
+      "entity_type": "mode_register"
+    }
+    
+  ],
+  "page": 269,
+  "checkpoints": [
+    {
+      "checkpoint": "check that MR22 OP[7:6] and MR21 OP[5] are mutually exclusive",
+      "relation_type": "exclusion"
+    }
+  ],
+  "relevant_chunks":
+  {
+    "mr21":"Table 107 — MR21 Definition | Function | Register Type | Operand | Data | Notes | WDCFS (WRITE Data Copy Function Support) | Read-only | OP | 0<sub>B</sub>: LPDDR5 WRITE data copy function not supported, 1<sub>B</sub>: LPDDR5 WRITE data copy function supported | 4 | RDCFS (READ Data Copy Function Support) | Read-only | OP | 0<sub>B</sub>: LPDDR5 READ data copy function not supported, 1<sub>B</sub>: LPDDR5 READ data copy function supported | 4 | WXFS (Write X Function Support) | Read-only | OP | 0<sub>B</sub>: LPDDR5 Write-X function not supported, 1<sub>B</sub>: LPDDR5 Write-X function supported | 4 | ODTD-CSFS (ODTD-CS Function Support) | Read-only | OP | 0<sub>B</sub>: LPDDR5 ODTD-CS function not supported, 1<sub>B</sub>: LPDDR5 ODTD-CS function supported | 4 | WDCFE (WRITE Data Copy Function Enable) | Write-only | OP | 0<sub>B</sub>: LPDDR5 WRITE data copy function disable (default), 1<sub>B</sub>: LPDDR5 WRITE data copy function enable | 1 | RDCFE (READ Data Copy Function Enable) | Write-only | OP | 0<sub>B</sub>: LPDDR5 READ data copy function disable (default), 1<sub>B</sub>: LPDDR5 READ data copy function enable | 2 | WXFE (Write X Function Enable) | Write-only | OP | 0<sub>B</sub>: LPDDR5 write-X function disable (default), 1<sub>B</sub>: LPDDR5 write-X function enable | 3 | WXS (Selection function of data to be written by Write X) | Read-only | OP | 0<sub>B</sub>: Data to be written is \"0\" only., 1<sub>B</sub>: Data to be written can be selected with \"0\" and \"1 and Byte control\" | 4",
+    "mr22": "Table 109 — MR22 Definition | Function | Register Type | Operand | Data | Notes | WECC (Write link ECC Control) | Write-only | OP[5:4] | 00<sub>B</sub>: Write link ECC disable (default), 01<sub>B</sub>: Write link ECC enable, 10<sub>B</sub>: Reserved, 11<sub>B</sub>: Reserved | 1,2 | RECC (Read link ECC Control) | Write-only | OP[7:6] | 00<sub>B</sub>: Read link ECC disable (default), 01<sub>B</sub>: Read link ECC enable, 10<sub>B</sub>: Reserved, 11<sub>B</sub>: Reserved | 1,2"
+  }
+}
